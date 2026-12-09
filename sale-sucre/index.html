@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ساليه سوكري · المنيو</title>
+<meta name="description" content="منيو ساليه سوكري: التورت والجاتوه، الشوكولاتة، البيتي فور والكحك، الحلويات الشرقية ومنتجات المناسبات.">
+<meta name="theme-color" content="#2a1a2e">
+<meta property="og:title" content="ساليه سوكري · المنيو">
+<meta property="og:description" content="حلويات فاخرة من ١٩٨٩">
+<meta property="og:type" content="restaurant.menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
+  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
+  --maxw:1000px;
+  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700}
+button{font:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
+  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
+.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
+.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
+.topbar.on .brand{color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
+.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
+.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero-grad{position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
+.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
+.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
+.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
+.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
+  border:1px solid transparent;transition:.2s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
+.btn.primary:hover{background:var(--brand-dk)}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- sections ---------- */
+.sec{background:var(--paper);scroll-margin-top:108px}
+.sec.alt{background:var(--band)}
+.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
+.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
+.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
+.item:last-child{border-bottom:0}
+.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
+.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
+.ibody{flex:1;min-width:0}
+.irow{display:flex;align-items:baseline;gap:8px}
+.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
+.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
+.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
+.price.from{font-size:13.5px;color:var(--brand)}
+.price.from i{color:var(--brand);opacity:.7}
+.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
+.vars b{font-weight:600;color:var(--ink)}
+.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.items.dense .item{padding:11px 0}
+.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
+.items.dense .irow h3{font-size:15px}
+
+/* ---------- photo band ---------- */
+.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
+.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
+  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
+@media(min-width:760px){
+  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
+  .band img{aspect-ratio:21/9}
+}
+
+/* ---------- footer ---------- */
+.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
+.foot-in{max-width:var(--maxw);margin:0 auto}
+.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
+.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
+.branches{display:grid;gap:10px}
+@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
+.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
+.branch:hover{background:rgba(255,255,255,.09)}
+.b-name{display:block;font-weight:600;font-size:15px}
+.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
+.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
+  background:var(--brand);padding:9px 14px;border-radius:11px}
+.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+
+/* ---------- order bar ---------- */
+.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08)}
+.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
+.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
+.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+
+/* ---------- search ---------- */
+.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
+  transform:translateY(-105%);transition:transform .22s ease}
+.searchwrap.open{transform:translateY(0)}
+.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
+.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
+.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
+.empty.on{display:block}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .searchwrap{transition:none}
+}
+
+/* ---------- wide ---------- */
+@media(min-width:760px){
+  .sec-in{padding:44px 28px 10px}
+  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
+  .irow h3{font-size:17.5px}
+  .idesc{font-size:13.5px}
+  .strip{gap:12px;padding:0 28px}
+  .hero-in{padding:0 28px 44px}
+  .hero .tag{font-size:17px}
+}
+@media(min-width:1100px){
+  .hero{min-height:600px}
+}
+
+.hero.nophoto{min-height:min(58vh,440px);align-items:flex-end}
+.hero.nophoto .hero-in{padding-top:96px}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="#top"><span>ساليه سوكري</span></a>
+    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">تورت وجاتوه</a><a class="chip" href="#s2">الشوكولاتة</a><a class="chip" href="#s3">بيتي فور وسابليه</a><a class="chip" href="#s4">كحك</a><a class="chip" href="#s5">حلويات شرقية</a><a class="chip" href="#s6">مناسبات</a></nav>
+</div>
+
+<div class="searchwrap" id="searchwrap">
+  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
+  <button id="qclose">إلغاء</button>
+</div>
+
+<header class="hero nophoto" id="top">
+  
+  <div class="hero-grad"></div>
+  <div class="hero-in">
+    <span class="kicker">المنيو</span>
+    <h1>ساليه سوكري</h1>
+    <p class="tag">حلويات فاخرة من ١٩٨٩</p>
+    <div class="hero-meta"><span>80 صنفًا في 6 أقسام</span><span>فرعا طنطا والمنصورة</span><span>تورت وشوكولاتة وحلويات شرقية</span></div>
+    <div class="hero-cta"><a class="btn primary" href="https://www.salesucre.com/ar/branches" target="_blank" rel="noopener">اطلب من طنطا</a><a class="btn ghost" href="https://www.salesucre.com/ar/branches" target="_blank" rel="noopener">اطلب من المنصورة</a></div>
+  </div>
+</header>
+
+<main id="menu">
+<section class="sec" id="s1" data-sec="تورت وجاتوه"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>تورت وجاتوه</h2></div><span class="cnt">38 أصناف</span></div><ul class="items"><li class="item" data-k="جاتوه فاكهة نفسك في جاتوه فواكه؟ جرّب جاتوه فاكهة المحضّرة بمكونات فاخرة وطازة. طبقات من الكيك الإسفنجي محشو بالكريمة الطازجة الخفيفة ومغطاة…"><div class="thumb"><img src="assets/d00.webp" alt="جاتوه فاكهة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جاتوه فاكهة</h3><span class="lead"></span><span class="price">39<i>ج.م</i></span></div><p class=idesc>نفسك في جاتوه فواكه؟ جرّب جاتوه فاكهة المحضّرة بمكونات فاخرة وطازة. طبقات من الكيك الإسفنجي محشو بالكريمة الطازجة الخفيفة ومغطاة…</p></div></li><li class="item" data-k="اكلير شوكولاتة البندق نفسك في اكلير لوتس؟ جرّب اكلير شوكولاتة البندق المحضّرة بمكونات فاخرة وطازة. كلير محشو بكريمة البندق والشوكولاتة ومغطاة بطبقة من…"><div class="thumb"><img src="assets/d01.webp" alt="اكلير شوكولاتة البندق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكلير شوكولاتة البندق</h3><span class="lead"></span><span class="price">39<i>ج.م</i></span></div><p class=idesc>نفسك في اكلير لوتس؟ جرّب اكلير شوكولاتة البندق المحضّرة بمكونات فاخرة وطازة. كلير محشو بكريمة البندق والشوكولاتة ومغطاة بطبقة من…</p></div></li><li class="item" data-k="ميلفي شوكولاتة نفسك في ميلفية؟ جرّب ميلفي شوكولاتة المحضّرة بمكونات فاخرة وطازة. ثلاث طبقات من البف باستري، مع طبقتين من كريمة الحلويات، مغطاة…"><div class="thumb"><img src="assets/d02.webp" alt="ميلفي شوكولاتة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ميلفي شوكولاتة</h3><span class="lead"></span><span class="price">46<i>ج.م</i></span></div><p class=idesc>نفسك في ميلفية؟ جرّب ميلفي شوكولاتة المحضّرة بمكونات فاخرة وطازة. ثلاث طبقات من البف باستري، مع طبقتين من كريمة الحلويات، مغطاة…</p></div></li><li class="item" data-k="مليفى مربى نفسك في ميلفية؟ جرّب مليفى مربى المحضّرة بمكونات فاخرة وطازة. ثلاث طبقات من البف باستري، مع طبقتين من كريمة الحلويات، مغطاة بالمربي.…"><div class="thumb"><img src="assets/d03.webp" alt="مليفى مربى" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مليفى مربى</h3><span class="lead"></span><span class="price">46<i>ج.م</i></span></div><p class=idesc>نفسك في ميلفية؟ جرّب مليفى مربى المحضّرة بمكونات فاخرة وطازة. ثلاث طبقات من البف باستري، مع طبقتين من كريمة الحلويات، مغطاة بالمربي.…</p></div></li><li class="item" data-k="فادج رويال نفسك في جاتوه شوكولاتة؟ جرّب فادج رويال المحضّرة بمكونات فاخرة وطازة. كيكة فادج مليئة بالشوكولاتة الداكنة والجوز. اختيار مثالي لكل اللي…"><div class="thumb"><img src="assets/d04.webp" alt="فادج رويال" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فادج رويال</h3><span class="lead"></span><span class="price">46<i>ج.م</i></span></div><p class=idesc>نفسك في جاتوه شوكولاتة؟ جرّب فادج رويال المحضّرة بمكونات فاخرة وطازة. كيكة فادج مليئة بالشوكولاتة الداكنة والجوز. اختيار مثالي لكل اللي…</p></div></li><li class="item" data-k="شيكولاته بندق نفسك في جاتوه شوكولاتة؟ جرّب شيكولاته بندق المحضّرة بمكونات فاخرة وطازة. طبقات من كيك الشوكولاتة الإسفنجي محشوة بكريمة البندق و البندق.…"><div class="thumb"><img src="assets/d05.webp" alt="شيكولاته بندق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شيكولاته بندق</h3><span class="lead"></span><span class="price">39<i>ج.م</i></span></div><p class=idesc>نفسك في جاتوه شوكولاتة؟ جرّب شيكولاته بندق المحضّرة بمكونات فاخرة وطازة. طبقات من كيك الشوكولاتة الإسفنجي محشوة بكريمة البندق و البندق.…</p></div></li><li class="item" data-k="جاتوه مكسرات نفسك في جاتوه سواريه؟ جرّب جاتوه مكسرات المحضّرة بمكونات فاخرة وطازة. طبقات من الكيك الإسفنجي محشوة بالكريمة الطازجة الخفيفة ومغطاة…"><div class="thumb"><img src="assets/d06.webp" alt="جاتوه مكسرات" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جاتوه مكسرات</h3><span class="lead"></span><span class="price">39<i>ج.م</i></span></div><p class=idesc>نفسك في جاتوه سواريه؟ جرّب جاتوه مكسرات المحضّرة بمكونات فاخرة وطازة. طبقات من الكيك الإسفنجي محشوة بالكريمة الطازجة الخفيفة ومغطاة…</p></div></li><li class="item" data-k="فادچ شوكولاتة بالبندق نفسك في جاتوه نوتيلا؟ جرّب جاتوه شوكلاتة نوتيلا المحضّرة بمكونات فاخرة وطازة. كيك شوكلاته فادج مع حشو كريمه شوكلاته والبندق. اختيار…"><div class="thumb"><img src="assets/d07.webp" alt="فادچ شوكولاتة بالبندق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فادچ شوكولاتة بالبندق</h3><span class="lead"></span><span class="price">58<i>ج.م</i></span></div><p class=idesc>نفسك في جاتوه نوتيلا؟ جرّب جاتوه شوكلاتة نوتيلا المحضّرة بمكونات فاخرة وطازة. كيك شوكلاته فادج مع حشو كريمه شوكلاته والبندق. اختيار…</p></div></li><li class="item" data-k="مليفى سكر "><div class="thumb"><img src="assets/d08.webp" alt="مليفى سكر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مليفى سكر</h3><span class="lead"></span><span class="price">46<i>ج.م</i></span></div></div></li><li class="item" data-k="بول شوكولاتة نفسك في شوكولاته بالبندق؟ جرّب بول شوكولاتة المحضّرة بمكونات فاخرة وطازة. كرة شوكولاتة على قاعدة بسكويت، محشوة بكيكة الفادج الطرية…"><div class="thumb"><img src="assets/d09.webp" alt="بول شوكولاتة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بول شوكولاتة</h3><span class="lead"></span><span class="price">46<i>ج.م</i></span></div><p class=idesc>نفسك في شوكولاته بالبندق؟ جرّب بول شوكولاتة المحضّرة بمكونات فاخرة وطازة. كرة شوكولاتة على قاعدة بسكويت، محشوة بكيكة الفادج الطرية…</p></div></li><li class="item" data-k="بندق ابيض كرانش جاتوه كيندر من ساليه سوكريه، جاتوه سواريه بتتحضر طازة كل يوم في مطابخ الباتيسري. كيك مع كريمه الكيندر مرقائق مقرمشة والبندق. كمّل طلبك…"><div class="thumb"><img src="assets/d10.webp" alt="بندق ابيض كرانش" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بندق ابيض كرانش</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div><p class=idesc>جاتوه كيندر من ساليه سوكريه، جاتوه سواريه بتتحضر طازة كل يوم في مطابخ الباتيسري. كيك مع كريمه الكيندر مرقائق مقرمشة والبندق. كمّل طلبك…</p></div></li><li class="item" data-k="شوكولاتة وكراميل نفسك في جاتوه شوكولاتة؟ جرّب شوكولاتة وكراميل المحضّرة بمكونات فاخرة وطازة. طبقات من كيك الشوكولاتة الإسفنجي محشوة بالكريمة والكراميل…"><div class="thumb"><img src="assets/d11.webp" alt="شوكولاتة وكراميل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكولاتة وكراميل</h3><span class="lead"></span><span class="price">39<i>ج.م</i></span></div><p class=idesc>نفسك في جاتوه شوكولاتة؟ جرّب شوكولاتة وكراميل المحضّرة بمكونات فاخرة وطازة. طبقات من كيك الشوكولاتة الإسفنجي محشوة بالكريمة والكراميل…</p></div></li><li class="item" data-k="دبلومات نفسك في اختيار؟ جرّب دبلومات المحضّرة بمكونات فاخرة وطازة. طبقات من كيك الفانيليا الإسفنجية مغطاة بالكراميل. اختيار مثالي لكل اللي…"><div class="thumb"><img src="assets/d12.webp" alt="دبلومات" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>دبلومات</h3><span class="lead"></span><span class="price">39<i>ج.م</i></span></div><p class=idesc>نفسك في اختيار؟ جرّب دبلومات المحضّرة بمكونات فاخرة وطازة. طبقات من كيك الفانيليا الإسفنجية مغطاة بالكراميل. اختيار مثالي لكل اللي…</p></div></li><li class="item" data-k="جاتوه كرسبي شوكو نفسك في جاتوه شوكولاتة؟ جرّب جاتوه كرسبي شوكو المحضّرة بمكونات فاخرة وطازة. كيك اسفنجية بالشوكلاته وكريمة الشوكاته مع فيوتين مقرمش وصوص…"><div class="thumb"><img src="assets/d13.webp" alt="جاتوه كرسبي شوكو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جاتوه كرسبي شوكو</h3><span class="lead"></span><span class="price">48<i>ج.م</i></span></div><p class=idesc>نفسك في جاتوه شوكولاتة؟ جرّب جاتوه كرسبي شوكو المحضّرة بمكونات فاخرة وطازة. كيك اسفنجية بالشوكلاته وكريمة الشوكاته مع فيوتين مقرمش وصوص…</p></div></li><li class="item" data-k="جاتوه ريد فيلفيت "><div class="thumb"><img src="assets/d14.webp" alt="جاتوه ريد فيلفيت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جاتوه ريد فيلفيت</h3><span class="lead"></span><span class="price">58<i>ج.م</i></span></div></div></li><li class="item" data-k="اكلير لوتس نفسك في اكلير شوكولاته؟ جرّب اكلير لوتس المحضّرة بمكونات فاخرة وطازة. إكلير محشو بكريمة اللوتس ومغطى بكريمة اللوتس. اختيار مثالي لكل…"><div class="thumb"><img src="assets/d15.webp" alt="اكلير لوتس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكلير لوتس</h3><span class="lead"></span><span class="price">39<i>ج.م</i></span></div><p class=idesc>نفسك في اكلير شوكولاته؟ جرّب اكلير لوتس المحضّرة بمكونات فاخرة وطازة. إكلير محشو بكريمة اللوتس ومغطى بكريمة اللوتس. اختيار مثالي لكل…</p></div></li><li class="item" data-k="جاتوه مانجو نفسك في تورتة مانجو؟ جرّب جاتوه مانجو المحضّرة بمكونات فاخرة وطازة. كيكة إسفنجية والحشو بالكريمة والمانجو الطازجة و مغطاة بالمانجو…"><div class="thumb"><img src="assets/d16.webp" alt="جاتوه مانجو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جاتوه مانجو</h3><span class="lead"></span><span class="price">48<i>ج.م</i></span></div><p class=idesc>نفسك في تورتة مانجو؟ جرّب جاتوه مانجو المحضّرة بمكونات فاخرة وطازة. كيكة إسفنجية والحشو بالكريمة والمانجو الطازجة و مغطاة بالمانجو…</p></div></li><li class="item" data-k="لوتس "><div class="thumb"><img src="assets/d17.webp" alt="لوتس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>لوتس</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div></div></li><li class="item" data-k="جاتوه فراولة "><div class="thumb"><img src="assets/d18.webp" alt="جاتوه فراولة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جاتوه فراولة</h3><span class="lead"></span><span class="price">48<i>ج.م</i></span></div></div></li><li class="item" data-k="رز بلبن دولسي ديليتشي نفسك في رز بلبن لوتس؟ جرّب رز بلبن دولسي ديليتشي المحضّرة بمكونات فاخرة وطازة. بودينغ أرز كريمي بطبقة من الكريمة الطازجة ومزين بصوص…"><div class="thumb"><img src="assets/d19.webp" alt="رز بلبن دولسي ديليتشي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>رز بلبن دولسي ديليتشي</h3><span class="lead"></span><span class="price">390<i>ج.م</i></span></div><p class=idesc>نفسك في رز بلبن لوتس؟ جرّب رز بلبن دولسي ديليتشي المحضّرة بمكونات فاخرة وطازة. بودينغ أرز كريمي بطبقة من الكريمة الطازجة ومزين بصوص…</p></div></li><li class="item" data-k="بروفيترول "><div class="thumb"><img src="assets/d20.webp" alt="بروفيترول" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بروفيترول</h3><span class="lead"></span><span class="price">550<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتي شو بلح نفسك في شوكولاته؟ جرّب بيتي شو بلح المحضّرة بمكونات فاخرة وطازة. كيكة التمر الإسفنجية، كريم باتيسيير، الشو، بلح ومغطاة بالكراميل والجوز.…"><div class="thumb"><img src="assets/d21.webp" alt="بيتي شو بلح" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بيتي شو بلح</h3><span class="lead"></span><span class="price">470<i>ج.م</i></span></div><p class=idesc>نفسك في شوكولاته؟ جرّب بيتي شو بلح المحضّرة بمكونات فاخرة وطازة. كيكة التمر الإسفنجية، كريم باتيسيير، الشو، بلح ومغطاة بالكراميل والجوز.…</p></div></li><li class="item" data-k="فادج بندق نفسك في فادج كيك؟ جرّب فادج بندق المحضّرة بمكونات فاخرة وطازة. تورتة شوكولاتة فادج محشوة بسبريد الشوكولاتة والبندق، ومزينة بالبسكويت.…"><div class="thumb"><img src="assets/d22.webp" alt="فادج بندق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فادج بندق</h3><span class="lead"></span><span class="price">280<i>ج.م</i></span></div><p class=idesc>نفسك في فادج كيك؟ جرّب فادج بندق المحضّرة بمكونات فاخرة وطازة. تورتة شوكولاتة فادج محشوة بسبريد الشوكولاتة والبندق، ومزينة بالبسكويت.…</p></div></li><li class="item" data-k="جاتوه سوارية نفسك في جاتو سواريه؟ جرّب جاتوه سوارية المحضّرة بمكونات فاخرة وطازة. Celebrate with Salé Sucré’s Gâteaux Soirée — a platter of 30 · 48…"><div class="thumb"><img src="assets/d23.webp" alt="جاتوه سوارية" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جاتوه سوارية</h3><span class="lead"></span><span class="price">370<i>ج.م</i></span></div><p class=idesc>نفسك في جاتو سواريه؟ جرّب جاتوه سوارية المحضّرة بمكونات فاخرة وطازة. Celebrate with Salé Sucré’s Gâteaux Soirée — a platter of 30 · 48…</p></div></li><li class="item" data-k="ديو شوكولاتة وفاكهة نفسك في تورتة نصين؟ جرّب ديو شوكولاتة وفاكهة المحضّرة بمكونات فاخرة وطازة. استمتع بتجربة تورتة ديو الفريدة، التي تجمع بين الغنى الفاخر…"><div class="thumb"><img src="assets/d24.webp" alt="ديو شوكولاتة وفاكهة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ديو شوكولاتة وفاكهة</h3><span class="lead"></span><span class="price">570<i>ج.م</i></span></div><p class=idesc>نفسك في تورتة نصين؟ جرّب ديو شوكولاتة وفاكهة المحضّرة بمكونات فاخرة وطازة. استمتع بتجربة تورتة ديو الفريدة، التي تجمع بين الغنى الفاخر…</p></div></li><li class="item" data-k="مولتن شوكولاتة بندق كيك (20سم) نفسك في مولتن كيك؟ جرّب مولتن شوكولاتة بندق كيك (20سم) المحضّرة بمكونات فاخرة وطازة. طبقات كيكة فادج غنية مليئة بالشوكولاتة بندق…"><div class="thumb"><img src="assets/d25.webp" alt="مولتن شوكولاتة بندق كيك (20سم)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مولتن شوكولاتة بندق كيك (20سم)</h3><span class="lead"></span><span class="price">440<i>ج.م</i></span></div><p class=idesc>نفسك في مولتن كيك؟ جرّب مولتن شوكولاتة بندق كيك (20سم) المحضّرة بمكونات فاخرة وطازة. طبقات كيكة فادج غنية مليئة بالشوكولاتة بندق…</p></div></li><li class="item" data-k="كيندر مولتن كيك (20سم) نفسك في مولتن كيك؟ جرّب كيندر مولتن كيك (20سم) المحضّرة بمكونات فاخرة وطازة. طبقات إسفنجية ناعمة مليئة بكريمة كيندر الغنية وصوص كيندر…"><div class="thumb"><img src="assets/d26.webp" alt="كيندر مولتن كيك (20سم)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كيندر مولتن كيك (20سم)</h3><span class="lead"></span><span class="price">440<i>ج.م</i></span></div><p class=idesc>نفسك في مولتن كيك؟ جرّب كيندر مولتن كيك (20سم) المحضّرة بمكونات فاخرة وطازة. طبقات إسفنجية ناعمة مليئة بكريمة كيندر الغنية وصوص كيندر…</p></div></li><li class="item" data-k="شارلوت فراولة نفسك في تورتة فراولة؟ جرّب شارلوت فراولة المحضّرة بمكونات فاخرة وطازة. تورتة كلاسيكية لذيذة: كيكة إسفنجية خفيفة محشوة بالكريمة الطازجة…"><div class="thumb"><img src="assets/d27.webp" alt="شارلوت فراولة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شارلوت فراولة</h3><span class="lead"></span><span class="price">540<i>ج.م</i></span></div><p class=idesc>نفسك في تورتة فراولة؟ جرّب شارلوت فراولة المحضّرة بمكونات فاخرة وطازة. تورتة كلاسيكية لذيذة: كيكة إسفنجية خفيفة محشوة بالكريمة الطازجة…</p></div></li><li class="item" data-k="ديو (كريسبي شوكو- فواكه) بيضاوي نفسك في تورته نصين؟ جرّب ديو (كريسبي شوكو · فواكه) بيضاوي المحضّرة بمكونات فاخرة وطازة. نصف كيك شوكولاتة غني محشو بكريمة الشوكولاتة،…"><div class="thumb"><img src="assets/d28.webp" alt="ديو (كريسبي شوكو- فواكه) بيضاوي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ديو (كريسبي شوكو- فواكه) بيضاوي</h3><span class="lead"></span><span class="price">630<i>ج.م</i></span></div><p class=idesc>نفسك في تورته نصين؟ جرّب ديو (كريسبي شوكو · فواكه) بيضاوي المحضّرة بمكونات فاخرة وطازة. نصف كيك شوكولاتة غني محشو بكريمة الشوكولاتة،…</p></div></li><li class="item" data-k="تربيل رويال "><div class="thumb"><img src="assets/d29.webp" alt="تربيل رويال" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تربيل رويال</h3><span class="lead"></span><span class="price">680 / 680<i>ج.م</i></span></div></div></li><li class="item" data-k="كاتر سيزون كيكة رائعة مقسمة لأربعة: فواكه، مانجو ، شوكولاتة، ولو كروكان (شوكولاتة بالمكسرات). كل قطعة فيها مزيج من الفواكه، الطعم الغني، والقرمشة،…"><div class="thumb"><img src="assets/d30.webp" alt="كاتر سيزون" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كاتر سيزون</h3><span class="lead"></span><span class="price">730<i>ج.م</i></span></div><p class=idesc>كيكة رائعة مقسمة لأربعة: فواكه، مانجو ، شوكولاتة، ولو كروكان (شوكولاتة بالمكسرات). كل قطعة فيها مزيج من الفواكه، الطعم الغني، والقرمشة،…</p></div></li><li class="item" data-k="ديو (فراولة / فادج شوكولاتة بالبندق) نفسك في تورته نصين؟ جرّب ديو (فراولة / فادج شوكولاتة بالبندق) المحضّرة بمكونات فاخرة وطازة. نص تورتة إسفنجة طرية بكريمة وفراولة مهروسة…"><div class="thumb empty" aria-hidden="true"><span>د</span></div><div class="ibody"><div class="irow"><h3>ديو (فراولة / فادج شوكولاتة بالبندق)</h3><span class="lead"></span><span class="price">570<i>ج.م</i></span></div><p class=idesc>نفسك في تورته نصين؟ جرّب ديو (فراولة / فادج شوكولاتة بالبندق) المحضّرة بمكونات فاخرة وطازة. نص تورتة إسفنجة طرية بكريمة وفراولة مهروسة…</p></div></li><li class="item" data-k="ديو فراولة \ برالينيه سربريز نفسك في تورته نصين؟ جرّب ديو فراولة \ برالينيه سربريز المحضّرة بمكونات فاخرة وطازة. آلذ نصفيْن: نصف كيكة شوكولاتة غنية مع كريمة البندق…"><div class="thumb empty" aria-hidden="true"><span>د</span></div><div class="ibody"><div class="irow"><h3>ديو فراولة \ برالينيه سربريز</h3><span class="lead"></span><span class="price">530<i>ج.م</i></span></div><p class=idesc>نفسك في تورته نصين؟ جرّب ديو فراولة \ برالينيه سربريز المحضّرة بمكونات فاخرة وطازة. آلذ نصفيْن: نصف كيكة شوكولاتة غنية مع كريمة البندق…</p></div></li><li class="item" data-k="كراميل فانيلا كرانش نفسك في تورتة كراميل؟ جرّب كراميل فانيلا كرانش المحضّرة بمكونات فاخرة وطازة. استمتعوا بكيكة الإسفنج المليئة بالكريمة الطازجة وجاناش…"><div class="thumb"><img src="assets/d31.webp" alt="كراميل فانيلا كرانش" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كراميل فانيلا كرانش</h3><span class="lead"></span><span class="price">420<i>ج.م</i></span></div><p class=idesc>نفسك في تورتة كراميل؟ جرّب كراميل فانيلا كرانش المحضّرة بمكونات فاخرة وطازة. استمتعوا بكيكة الإسفنج المليئة بالكريمة الطازجة وجاناش…</p></div></li><li class="item" data-k="تروبيكال فواكه "><div class="thumb"><img src="assets/d32.webp" alt="تروبيكال فواكه" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تروبيكال فواكه</h3><span class="lead"></span><span class="price">440<i>ج.م</i></span></div></div></li><li class="item" data-k="دبل شوكليت فادج نفسك في فادج كيك؟ جرّب دبل شوكليت فادج المحضّرة بمكونات فاخرة وطازة. استمتعوا بتورتة الفادج الغنية المحشوة بالشوكولاتة الداكنة اللذيذة.…"><div class="thumb"><img src="assets/d33.webp" alt="دبل شوكليت فادج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>دبل شوكليت فادج</h3><span class="lead"></span><span class="price">250<i>ج.م</i></span></div><p class=idesc>نفسك في فادج كيك؟ جرّب دبل شوكليت فادج المحضّرة بمكونات فاخرة وطازة. استمتعوا بتورتة الفادج الغنية المحشوة بالشوكولاتة الداكنة اللذيذة.…</p></div></li><li class="item" data-k="ديو (كريسبي شوكو- مانجو) بيضاوي نفسك في تورته نصين؟ جرّب ديو (كريسبي شوكو · مانجو) بيضاوي المحضّرة بمكونات فاخرة وطازة. نصف كيك شوكولاتة غني محشو بكريمة الشوكولاتة،…"><div class="thumb"><img src="assets/d34.webp" alt="ديو (كريسبي شوكو- مانجو) بيضاوي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ديو (كريسبي شوكو- مانجو) بيضاوي</h3><span class="lead"></span><span class="price">640<i>ج.م</i></span></div><p class=idesc>نفسك في تورته نصين؟ جرّب ديو (كريسبي شوكو · مانجو) بيضاوي المحضّرة بمكونات فاخرة وطازة. نصف كيك شوكولاتة غني محشو بكريمة الشوكولاتة،…</p></div></li><li class="item" data-k="مولتن مانجو (20 سم) نفسك في تورتة مانجو؟ جرّب مولتن مانجو (20 سم) المحضّرة بمكونات فاخرة وطازة. كيكة إسفنجية مليئة بالكريمة الطازجة، مكعبات المانجو الطازجة…"><div class="thumb"><img src="assets/d35.webp" alt="مولتن مانجو (20 سم)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مولتن مانجو (20 سم)</h3><span class="lead"></span><span class="price">410<i>ج.م</i></span></div><p class=idesc>نفسك في تورتة مانجو؟ جرّب مولتن مانجو (20 سم) المحضّرة بمكونات فاخرة وطازة. كيكة إسفنجية مليئة بالكريمة الطازجة، مكعبات المانجو الطازجة…</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="الشوكولاتة"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>الشوكولاتة</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="برطمان سبريد شوكولاتة بالبندق "><div class="thumb"><img src="assets/d36.webp" alt="برطمان سبريد شوكولاتة بالبندق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>برطمان سبريد شوكولاتة بالبندق</h3><span class="lead"></span><span class="price">280<i>ج.م</i></span></div></div></li><li class="item" data-k="بوكس سالِيه روشيه (صغير) (نبيتي) "><div class="thumb"><img src="assets/d37.webp" alt="بوكس سالِيه روشيه (صغير) (نبيتي)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بوكس سالِيه روشيه (صغير) (نبيتي)</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div></div></li><li class="item" data-k="بايتس الشوكولاتة بالبندق (نبيتي) "><div class="thumb"><img src="assets/d38.webp" alt="بايتس الشوكولاتة بالبندق (نبيتي)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بايتس الشوكولاتة بالبندق (نبيتي)</h3><span class="lead"></span><span class="price">700<i>ج.م</i></span></div></div></li><li class="item" data-k="بوكس سالِيه روشيه (صغير) ( اخضر) "><div class="thumb"><img src="assets/d39.webp" alt="بوكس سالِيه روشيه (صغير) ( اخضر)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بوكس سالِيه روشيه (صغير) ( اخضر)</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div></div></li><li class="item" data-k="بايتس الشوكولاتة بالبندق (اخضر) "><div class="thumb"><img src="assets/d40.webp" alt="بايتس الشوكولاتة بالبندق (اخضر)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بايتس الشوكولاتة بالبندق (اخضر)</h3><span class="lead"></span><span class="price">700<i>ج.م</i></span></div></div></li><li class="item" data-k="كون شوكولاتة "><div class="thumb"><img src="assets/d41.webp" alt="كون شوكولاتة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كون شوكولاتة</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s3" data-sec="بيتي فور وسابليه"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>بيتي فور وسابليه</h2></div><span class="cnt">9 أصناف</span></div><ul class="items"><li class="item" data-k="طبق بيتي فور بالمكسرات "><div class="thumb"><img src="assets/d42.webp" alt="طبق بيتي فور بالمكسرات" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق بيتي فور بالمكسرات</h3><span class="lead"></span><span class="price">520<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتي فور بوكس (عادي) "><div class="thumb"><img src="assets/d43.webp" alt="بيتي فور بوكس (عادي)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بيتي فور بوكس (عادي)</h3><span class="lead"></span><span class="price">270<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتي فور بوكس (لوكس) "><div class="thumb"><img src="assets/d44.webp" alt="بيتي فور بوكس (لوكس)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بيتي فور بوكس (لوكس)</h3><span class="lead"></span><span class="price">290<i>ج.م</i></span></div></div></li><li class="item" data-k="سابليه شوكولاتة "><div class="thumb"><img src="assets/d45.webp" alt="سابليه شوكولاتة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سابليه شوكولاتة</h3><span class="lead"></span><span class="price">160<i>ج.م</i></span></div></div></li><li class="item" data-k="سابليه بشوكولاتة البندق "><div class="thumb"><img src="assets/d46.webp" alt="سابليه بشوكولاتة البندق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سابليه بشوكولاتة البندق</h3><span class="lead"></span><span class="price">190<i>ج.م</i></span></div></div></li><li class="item" data-k="سابليه مربي "><div class="thumb"><img src="assets/d47.webp" alt="سابليه مربي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سابليه مربي</h3><span class="lead"></span><span class="price">160<i>ج.م</i></span></div></div></li><li class="item" data-k="علبة بسكويت نشادر "><div class="thumb"><img src="assets/d48.webp" alt="علبة بسكويت نشادر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>علبة بسكويت نشادر</h3><span class="lead"></span><span class="price">260<i>ج.م</i></span></div></div></li><li class="item" data-k="علبة سابليه متنوعة "><div class="thumb"><img src="assets/d49.webp" alt="علبة سابليه متنوعة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>علبة سابليه متنوعة</h3><span class="lead"></span><span class="price">220<i>ج.م</i></span></div></div></li><li class="item" data-k="ديبنج بوكس "><div class="thumb"><img src="assets/d50.webp" alt="ديبنج بوكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ديبنج بوكس</h3><span class="lead"></span><span class="price">270<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="كحك"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>كحك</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="كحك سادة "><div class="thumb"><img src="assets/d51.webp" alt="كحك سادة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كحك سادة</h3><span class="lead"></span><span class="price">210<i>ج.م</i></span></div></div></li><li class="item" data-k="علبه كعك مشكل 3ك "><div class="thumb"><img src="assets/d52.webp" alt="علبه كعك مشكل 3ك" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>علبه كعك مشكل 3ك</h3><span class="lead"></span><span class="price">1250<i>ج.م</i></span></div></div></li><li class="item" data-k="علبه كعك مشكل 1ك "><div class="thumb"><img src="assets/d53.webp" alt="علبه كعك مشكل 1ك" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>علبه كعك مشكل 1ك</h3><span class="lead"></span><span class="price">420<i>ج.م</i></span></div></div></li><li class="item" data-k="كحك عجمية جوز "><div class="thumb"><img src="assets/d54.webp" alt="كحك عجمية جوز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كحك عجمية جوز</h3><span class="lead"></span><span class="price">230<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s5" data-sec="حلويات شرقية"><div class="sec-in"><div class="sec-head"><div><span class="num">05</span><h2>حلويات شرقية</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="تري ليتشي مانجو نفسك في تريليتشا مانجو؟ جرّب تري ليتشي مانجو المحضّرة بمكونات فاخرة وطازة. كيكة رواني مع حليب مكثف، كريمة ومانجو. الحجم: كيكة رواني مع…"><div class="thumb"><img src="assets/d55.webp" alt="تري ليتشي مانجو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تري ليتشي مانجو</h3><span class="lead"></span><span class="price">450<i>ج.م</i></span></div><p class=idesc>نفسك في تريليتشا مانجو؟ جرّب تري ليتشي مانجو المحضّرة بمكونات فاخرة وطازة. كيكة رواني مع حليب مكثف، كريمة ومانجو. الحجم: كيكة رواني مع…</p></div></li><li class="item" data-k="ايس كريم بقلاوة "><div class="thumb"><img src="assets/d56.webp" alt="ايس كريم بقلاوة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ايس كريم بقلاوة</h3><span class="lead"></span><span class="price">150<i>ج.م</i></span></div></div></li><li class="item" data-k="علبة بقلاوه مشكل "><div class="thumb"><img src="assets/d57.webp" alt="علبة بقلاوه مشكل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>علبة بقلاوه مشكل</h3><span class="lead"></span><span class="price">270<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق حلويات شرقية 5 "><div class="thumb"><img src="assets/d58.webp" alt="طبق حلويات شرقية 5" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق حلويات شرقية 5</h3><span class="lead"></span><span class="price">630<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s6" data-sec="مناسبات"><div class="sec-in"><div class="sec-head"><div><span class="num">06</span><h2>مناسبات</h2></div><span class="cnt">18 أصناف</span></div><ul class="items"><li class="item" data-k="بانوفي كرامبل "><div class="thumb"><img src="assets/d59.webp" alt="بانوفي كرامبل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بانوفي كرامبل</h3><span class="lead"></span><span class="price">430<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة اضحي كود 5 "><div class="thumb"><img src="assets/d60.webp" alt="شوكلاتة اضحي كود 5" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة اضحي كود 5</h3><span class="lead"></span><span class="price">140<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة اضحي كود 4 "><div class="thumb"><img src="assets/d61.webp" alt="شوكلاتة اضحي كود 4" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة اضحي كود 4</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة حج كود 2 "><div class="thumb"><img src="assets/d62.webp" alt="شوكلاتة حج كود 2" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة حج كود 2</h3><span class="lead"></span><span class="price">1100<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة حج كود 6 "><div class="thumb"><img src="assets/d63.webp" alt="شوكلاتة حج كود 6" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة حج كود 6</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة اضحي كود 2 "><div class="thumb"><img src="assets/d64.webp" alt="شوكلاتة اضحي كود 2" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة اضحي كود 2</h3><span class="lead"></span><span class="price">450<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة حج كود 5 "><div class="thumb"><img src="assets/d65.webp" alt="شوكلاتة حج كود 5" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة حج كود 5</h3><span class="lead"></span><span class="price">1300<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة اضحي كود 1 "><div class="thumb"><img src="assets/d66.webp" alt="شوكلاتة اضحي كود 1" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة اضحي كود 1</h3><span class="lead"></span><span class="price">1200<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة اضحي كود 6 "><div class="thumb"><img src="assets/d67.webp" alt="شوكلاتة اضحي كود 6" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة اضحي كود 6</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة حج كود 1 "><div class="thumb"><img src="assets/d68.webp" alt="شوكلاتة حج كود 1" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة حج كود 1</h3><span class="lead"></span><span class="price">2100<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة حج كود 4 "><div class="thumb"><img src="assets/d69.webp" alt="شوكلاتة حج كود 4" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة حج كود 4</h3><span class="lead"></span><span class="price">950<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكلاتة حج كود 3 "><div class="thumb"><img src="assets/d70.webp" alt="شوكلاتة حج كود 3" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكلاتة حج كود 3</h3><span class="lead"></span><span class="price">1500<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكولاتة كريسماس 41 165 جرام"><div class="thumb"><img src="assets/d71.webp" alt="شوكولاتة كريسماس 41" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكولاتة كريسماس 41</h3><span class="lead"></span><span class="price">250<i>ج.م</i></span></div><p class=idesc>165 جرام</p></div></li><li class="item" data-k="شوكولاتة كريسماس 49 560 جرام"><div class="thumb"><img src="assets/d72.webp" alt="شوكولاتة كريسماس 49" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكولاتة كريسماس 49</h3><span class="lead"></span><span class="price">1200<i>ج.م</i></span></div><p class=idesc>560 جرام</p></div></li><li class="item" data-k="شوكولاتة كريسماس 47 40 جرام"><div class="thumb"><img src="assets/d73.webp" alt="شوكولاتة كريسماس 47" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكولاتة كريسماس 47</h3><span class="lead"></span><span class="price">140<i>ج.م</i></span></div><p class=idesc>40 جرام</p></div></li><li class="item" data-k="شوكولاتة كريسماس 46 90 جرام"><div class="thumb"><img src="assets/d74.webp" alt="شوكولاتة كريسماس 46" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكولاتة كريسماس 46</h3><span class="lead"></span><span class="price">180<i>ج.م</i></span></div><p class=idesc>90 جرام</p></div></li><li class="item" data-k="شوكولاتة كريسماس 42 150 جرام"><div class="thumb"><img src="assets/d75.webp" alt="شوكولاتة كريسماس 42" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكولاتة كريسماس 42</h3><span class="lead"></span><span class="price">210<i>ج.م</i></span></div><p class=idesc>150 جرام</p></div></li><li class="item" data-k="شوكولاتة كريسماس 48 "><div class="thumb"><img src="assets/d76.webp" alt="شوكولاتة كريسماس 48" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوكولاتة كريسماس 48</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div></div></li></ul></div></section>
+<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
+</main>
+
+<footer class="foot" id="order">
+  <div class="foot-in">
+    <h2>اطلب من فرعك</h2>
+    <p class="sub">الطلب من المتجر الرسمي أو من الفرع مباشرة.</p>
+    <div class="branches"><a class="branch" href="https://www.salesucre.com/ar/branches" target="_blank" rel="noopener"><span class="b-name">فرع طنطا</span><span class="b-addr">شارع الحلو — طنطا</span><span class="b-cta">الفروع والطلب <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a><a class="branch" href="https://www.salesucre.com/ar/branches" target="_blank" rel="noopener"><span class="b-name">فرع المنصورة</span><span class="b-addr">المشاية السفلية — المنصورة</span><span class="b-cta">الفروع والطلب <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
+    <p class="note">الأسعار وأسماء الأصناف منقولة كما هي من متجر ساليه سوكري الرسمي على salesucre.com. الأسعار بالجنيه المصري وقابلة للتغيير من المحل.</p>
+  </div>
+</footer>
+
+<div class="orderbar">
+  <span class="lbl">اطلب من الموقع الرسمي</span>
+  <a href="https://www.salesucre.com/ar/branches" target="_blank" rel="noopener">طنطا</a><a href="https://www.salesucre.com/ar/branches" target="_blank" rel="noopener">المنصورة</a>
+</div>
+
+<script>
+document.body.classList.add('js');
+const topbar=document.getElementById('topbar');
+const hero=document.querySelector('.hero');
+const chips=[...document.querySelectorAll('.chip')];
+const secs=[...document.querySelectorAll('.sec')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function onScroll(){
+  const past=window.scrollY>hero.offsetHeight-90;
+  topbar.classList.toggle('on',past);
+}
+onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+// scroll spy
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const id=e.target.id;
+      chips.forEach(c=>{
+        const on=c.getAttribute('href')==='#'+id;
+        c.classList.toggle('active',on);
+        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
+          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
+      });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+
+// search
+const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
+document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
+document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
+function filter(t){
+  t=t.trim();
+  let hits=0;
+  secs.forEach(s=>{
+    let n=0;
+    s.querySelectorAll('.item').forEach(it=>{
+      const hit=!t||it.dataset.k.includes(t);
+      it.style.display=hit?'':'none';
+      if(hit)n++;
+    });
+    s.style.display=n?'':'none';
+    hits+=n;
+  });
+  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
+  empty.classList.toggle('on',t&&hits===0);
+}
+q.addEventListener('input',e=>filter(e.target.value));
+</script>
+</body>
+</html>
