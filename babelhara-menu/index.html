@@ -2,272 +2,218 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>باب الحارة · المنيو</title>
 <meta name="description" content="منيو باب الحارة: مشويات فحم، شاورما دجاج، منيو التوفير ووجبات صحية.">
-<meta name="theme-color" content="#0f0c0a">
-<meta property="og:title" content="باب الحارة · المنيو">
-<meta property="og:description" content="مشاوي وشاورما على الطريقة الشامية">
-<meta property="og:type" content="restaurant.menu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root{
-  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
-  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
-  --maxw:1000px;
-  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+:root{--paper:#f7f1e6;--ink:#1d1a17;--muted:#7b6f62;--line:#e3d7c5;--brand:#8c2f20;--card:#fffdf9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;padding-bottom:96px}
 img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;font-weight:700}
-button{font:inherit}
-
-/* ---------- top bar ---------- */
-.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
-  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
-.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
-  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
-.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
-.topbar.on .brand{color:var(--ink)}
-.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
-.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
-.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
-.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
-.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
-.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
-.rail::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
-  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
-.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
-.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.hero-grad{position:absolute;inset:0;background:
-  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
-.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
-.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
-.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
-.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
-.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
-.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
-  border:1px solid transparent;transition:.2s}
-.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
-.btn.primary:hover{background:var(--brand-dk)}
-.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
-.btn.ghost:hover{background:rgba(255,255,255,.18)}
-
-/* ---------- sections ---------- */
-.sec{background:var(--paper);scroll-margin-top:108px}
-.sec.alt{background:var(--band)}
-.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
-.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
-.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
-.items{list-style:none;margin:0;padding:0}
-.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
-.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
-.item:last-child{border-bottom:0}
-.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
-.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
-.ibody{flex:1;min-width:0}
-.irow{display:flex;align-items:baseline;gap:8px}
-.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
-.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
-.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
-.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
-.price.from{font-size:13.5px;color:var(--brand)}
-.price.from i{color:var(--brand);opacity:.7}
-.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
-.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
-.vars b{font-weight:600;color:var(--ink)}
-.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
-.items.dense .item{padding:11px 0}
-.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
-.items.dense .irow h3{font-size:15px}
-
-/* ---------- photo band ---------- */
-.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
-.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
-  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
-@media(min-width:760px){
-  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
-  .band img{aspect-ratio:21/9}
-}
-
-/* ---------- footer ---------- */
-.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
-.foot-in{max-width:var(--maxw);margin:0 auto}
-.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
-.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
-.branches{display:grid;gap:10px}
-@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
-.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
-.branch:hover{background:rgba(255,255,255,.09)}
-.b-name{display:block;font-weight:600;font-size:15px}
-.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
-.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
-  background:var(--brand);padding:9px 14px;border-radius:11px}
-.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
-
-/* ---------- order bar ---------- */
-.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
-  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
-  border-top:1px solid rgba(255,255,255,.08)}
-.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
-.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
-.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
-
-/* ---------- search ---------- */
-.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
-  transform:translateY(-105%);transition:transform .22s ease}
-.searchwrap.open{transform:translateY(0)}
-.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
-.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
-.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
-.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
-.empty.on{display:block}
-
-/* ---------- motion ---------- */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .searchwrap{transition:none}
-}
-
-/* ---------- wide ---------- */
-@media(min-width:760px){
-  .sec-in{padding:44px 28px 10px}
-  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
-  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
-  .irow h3{font-size:17.5px}
-  .idesc{font-size:13.5px}
-  .strip{gap:12px;padding:0 28px}
-  .hero-in{padding:0 28px 44px}
-  .hero .tag{font-size:17px}
-}
-@media(min-width:1100px){
-  .hero{min-height:600px}
-}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,241,230,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:760px;margin:0 auto}
+.logo{width:42px;height:42px;border-radius:12px;object-fit:cover;background:#e8ddcd}
+.bname{font-family:Amiri,serif;font-size:20px;font-weight:700;line-height:1.1}
+.bsub{font-size:11.5px;color:var(--muted)}
+.search{margin:8px 0 0;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.search input{border:0;outline:0;background:transparent;font-family:inherit;font-size:14.5px;width:100%;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none;max-width:760px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+h2.cat{font-family:Amiri,serif;font-size:26px;margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+h2.cat small{font-family:"IBM Plex Sans Arabic";font-size:12px;color:var(--muted);font-weight:400}
+.card{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}
+.card .ph{flex:0 0 84px;width:84px;height:84px;border-radius:13px;overflow:hidden;background:#e8ddcd;display:grid;place-items:center}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph .mono{font-family:Amiri,serif;font-size:30px;color:#b9a88f}
+.card .info{flex:1;min-width:0}
+.card h3{margin:0;font-size:15.5px;font-weight:600;line-height:1.45}
+.card p{margin:4px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .row2{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.card .price{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.card .price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
+.add{border:0;background:var(--brand);color:#fff;border-radius:11px;width:34px;height:34px;font-size:20px;line-height:1;display:grid;place-items:center}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+.note{margin:26px 0 8px;padding:14px;border-radius:14px;background:#efe6d6;border:1px solid var(--line);font-size:12.5px;line-height:1.75;color:#5a4a38}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--ink);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.bar .sum{font-size:12.5px;opacity:.85}
+.bar .total{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.bar button{border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14.5px;background:var(--brand);color:#fff}
+.bar button:disabled{opacity:.45}
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.open{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(20,16,12,.5)}
+.sheet .panel{position:absolute;inset-inline:0;bottom:0;max-height:88vh;overflow:auto;background:var(--paper);border-radius:20px 20px 0 0;padding:16px 16px 22px;max-width:760px;margin:0 auto}
+.sheet .grip{width:44px;height:4px;border-radius:99px;background:#d8c9b3;margin:0 auto 12px}
+.sheet .hero{width:100%;height:190px;border-radius:16px;overflow:hidden;background:#e8ddcd;display:grid;place-items:center;margin-bottom:12px}
+.sheet .hero img{width:100%;height:100%;object-fit:cover}
+.sheet .hero .mono{font-family:Amiri,serif;font-size:64px;color:#b9a88f}
+.sheet h3{margin:0 0 6px;font-family:Amiri,serif;font-size:24px}
+.sheet .d{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 14px}
+.opt{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+.opt.on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand) inset}
+.qty{display:flex;align-items:center;gap:14px;justify-content:center;margin:14px 0}
+.qty button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px}
+.qty b{font-size:17px;min-width:24px;text-align:center}
+.sheet .cta{width:100%;border:0;border-radius:14px;padding:15px;background:var(--brand);color:#fff;font-size:15.5px;font-weight:700}
+.line{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.line .n{flex:1;font-size:14px}
+.line .p{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line .rm{border:0;background:transparent;color:#a8432f;font-size:13px}
+.line .q{display:flex;align-items:center;gap:8px}
+.line .q button{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.form label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px}
+.form input,.form textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;font-family:inherit;font-size:14px;color:var(--ink)}
+.form textarea{min-height:70px;resize:vertical}
+.tot{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin:16px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:8px}
+.pill{display:inline-block;font-size:11px;background:#efe6d6;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:#6b5a45;margin-inline-start:6px}
+footer.f{text-align:center;font-size:11.5px;color:var(--muted);padding:18px 0 8px;line-height:1.8}
 </style>
 </head>
 <body>
-<div class="topbar" id="topbar">
-  <div class="tb-in">
-    <a class="brand" href="#top"><span>باب الحارة</span></a>
-    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    </button>
+<header class="top">
+  <div class="topin">
+    
+    <div><div class="bname">باب الحارة</div><div class="bsub">مشاوي وشاورما على الطريقة الشامية</div></div>
   </div>
-  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">مشويات الفحم</a><a class="chip" href="#s2">شاورما الدجاج</a><a class="chip" href="#s3">منيو التوفير</a><a class="chip" href="#s4">الوجبات الصحية</a></nav>
-</div>
-
-<div class="searchwrap" id="searchwrap">
-  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
-  <button id="qclose">إلغاء</button>
-</div>
-
-<header class="hero" id="top">
-  <img class="hero-img" src="assets/hero.webp" alt="باب الحارة" fetchpriority="high" decoding="async">
-  <div class="hero-grad"></div>
-  <div class="hero-in">
-    <span class="kicker">المنيو</span>
-    <h1>باب الحارة</h1>
-    <p class="tag">مشاوي وشاورما على الطريقة الشامية</p>
-    <div class="hero-meta"><span>٤ أقسام من منيو باب الحارة</span><span>التجمع الخامس — دمياط</span><span>الطلب أونلاين</span></div>
-    <div class="hero-cta"><a class="btn primary" href="https://www.babelharaegypt.com/ar/select-branch" target="_blank" rel="noopener">اطلب من الطلب أونلاين</a></div>
-  </div>
+  <div class="wrap"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7b6f62" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="دوّر على صنف…" autocomplete="off"></div></div>
+  <div class="chips" id="chips"></div>
 </header>
+<main class="wrap" id="menu"></main>
+<div class="wrap"><div class="note">الأسعار وأسماء الأصناف منقولة كما هي من منيو باب الحارة الرسمي على الإنترنت (ديسمبر ٢٠٢٦). الصور من صور باب الحارة نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المحل.</div><footer class="f">الأسعار وأسماء الأصناف منقولة كما هي من منيو باب الحارة الرسمي على الإنترنت (ديسمبر ٢٠٢٦). الصور من صور باب الحارة نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المحل.</footer></div>
+<div class="bar"><div><div class="sum" id="sum">السلة فاضية</div><div class="total" id="total"></div></div><button id="cartBtn" disabled>السلة</button></div>
 
-<main id="menu">
-<section class="sec" id="s1" data-sec="مشويات الفحم"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>مشويات الفحم</h2></div><span class="cnt">14 أصناف</span></div><ul class="items"><li class="item" data-k="وجبة ميكس جريل تشكيلة مشويات متنوعة تضم 3 قطع كفتة لحم، وقطعة من صدور الدجاج، وقطعتين شيش طاووق، مشوية على الفحم ومليئة بنكهة"><div class="thumb"><img src="assets/d00.webp" alt="وجبة ميكس جريل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة ميكس جريل</h3><span class="lead"></span><span class="price">282.00<i>ج.م</i></span></div><p class=idesc>تشكيلة مشويات متنوعة تضم 3 قطع كفتة لحم، وقطعة من صدور الدجاج، وقطعتين شيش طاووق، مشوية على الفحم ومليئة بنكهة</p></div></li><li class="item" data-k="وجبة ميكس جريل VIP تشكيلة مشويات لعشاق التنوع، تجمع بين 3 قطع كفتة لحم وقطعة شيش طاووق وقطعة صدر فيليه و3 قطع كباب، كلها مشوية عل"><div class="thumb"><img src="assets/d01.webp" alt="وجبة ميكس جريل VIP" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة ميكس جريل VIP</h3><span class="lead"></span><span class="price">386.00<i>ج.م</i></span></div><p class=idesc>تشكيلة مشويات لعشاق التنوع، تجمع بين 3 قطع كفتة لحم وقطعة شيش طاووق وقطعة صدر فيليه و3 قطع كباب، كلها مشوية عل</p></div></li><li class="item" data-k="وجبة كفتة لحم 6 قطع من الكفتة المتبلة بتوابل مميزة والمشوية على الفحم حتى تكتسب لونًا شهيًا ونكهة غنية، تُقدم مع أرز بسمتي و"><div class="thumb"><img src="assets/d02.webp" alt="وجبة كفتة لحم" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة كفتة لحم</h3><span class="lead"></span><span class="price">284.00<i>ج.م</i></span></div><p class=idesc>6 قطع من الكفتة المتبلة بتوابل مميزة والمشوية على الفحم حتى تكتسب لونًا شهيًا ونكهة غنية، تُقدم مع أرز بسمتي و</p></div></li><li class="item" data-k="وجبة ميكس دجاج تشكيلة دجاج مشوية على الفحم تجمع بين سيخ كفتة الدجاج وقطعة من صدور الدجاج وقطعتين شيش طاووق، بتتبيلة مميزة ونك"><div class="thumb"><img src="assets/d03.webp" alt="وجبة ميكس دجاج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة ميكس دجاج</h3><span class="lead"></span><span class="price">233.00<i>ج.م</i></span></div><p class=idesc>تشكيلة دجاج مشوية على الفحم تجمع بين سيخ كفتة الدجاج وقطعة من صدور الدجاج وقطعتين شيش طاووق، بتتبيلة مميزة ونك</p></div></li><li class="item" data-k="وجبة صدور دجاج 3 قطع من صدور الدجاج المتبلة بتتبيلة باب الحارة الخاصة، والمشوية على الفحم لتكتسب طعمًا مدخنًا وشهيًا، تُقدم م"><div class="thumb"><img src="assets/d04.webp" alt="وجبة صدور دجاج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة صدور دجاج</h3><span class="lead"></span><span class="price">253.00<i>ج.م</i></span></div><p class=idesc>3 قطع من صدور الدجاج المتبلة بتتبيلة باب الحارة الخاصة، والمشوية على الفحم لتكتسب طعمًا مدخنًا وشهيًا، تُقدم م</p></div></li><li class="item" data-k="وجبة باب الحارة 2 فرد تشكيلة مشويات تجمع أحلى النكهات على الفحم، تضم سيخ كفتة لحم وسيخ كفتة دجاج و3 قطع شيش طاووق مع ربع دجاجة مقطع،"><div class="thumb"><img src="assets/d05.webp" alt="وجبة باب الحارة 2 فرد" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة باب الحارة 2 فرد</h3><span class="lead"></span><span class="price">366.00<i>ج.م</i></span></div><p class=idesc>تشكيلة مشويات تجمع أحلى النكهات على الفحم، تضم سيخ كفتة لحم وسيخ كفتة دجاج و3 قطع شيش طاووق مع ربع دجاجة مقطع،</p></div></li><li class="item" data-k="دجاج على الفحم دجاج متبل بخلطة باب الحارة الخاصة، ومشوي على الفحم ليكتسب نكهة مدخنة وطعم مميز، يُقدم مع أرز بسمتي وبطاطس محمر"><div class="thumb"><img src="assets/d06.webp" alt="دجاج على الفحم" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>دجاج على الفحم</h3><span class="lead"></span><span class="price">246.00 - 446.00<i>ج.م</i></span></div><p class=idesc>دجاج متبل بخلطة باب الحارة الخاصة، ومشوي على الفحم ليكتسب نكهة مدخنة وطعم مميز، يُقدم مع أرز بسمتي وبطاطس محمر</p></div></li><li class="item" data-k="وجبة ميكس كباب وكفتة لعشاق المشويات، مزيج يجمع بين 3 قطع كفتة لحم متبلة و3 قطع كباب مشوية على الفحم، بنكهة غنية وطعم أصيل. تُقدم مع"><div class="thumb"><img src="assets/d07.webp" alt="وجبة ميكس كباب وكفتة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة ميكس كباب وكفتة</h3><span class="lead"></span><span class="price">348.00<i>ج.م</i></span></div><p class=idesc>لعشاق المشويات، مزيج يجمع بين 3 قطع كفتة لحم متبلة و3 قطع كباب مشوية على الفحم، بنكهة غنية وطعم أصيل. تُقدم مع</p></div></li><li class="item" data-k="وجبة شيش طاووق 6 قطع من شيش الطاووق من أفخاذ الدجاج، متبلة بخلطة باب الحارة الخاصة ومشوية على الفحم ، تُقدم مع أرز بسمتي وطحي"><div class="thumb"><img src="assets/d08.webp" alt="وجبة شيش طاووق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة شيش طاووق</h3><span class="lead"></span><span class="price">244.00<i>ج.م</i></span></div><p class=idesc>6 قطع من شيش الطاووق من أفخاذ الدجاج، متبلة بخلطة باب الحارة الخاصة ومشوية على الفحم ، تُقدم مع أرز بسمتي وطحي</p></div></li><li class="item" data-k="وجبة التندوري 🌶️ 10 قطع دجاج تندوري متبّلة بالتوابل الحارة على الطريقة الهندية،🌶️ تُقدّم مع أرز بسمتي، طحينة، سلطة، صوص دقوس وخ"><div class="thumb"><img src="assets/d09.webp" alt="وجبة التندوري 🌶️" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة التندوري 🌶️</h3><span class="lead"></span><span class="price">277.00<i>ج.م</i></span></div><p class=idesc>10 قطع دجاج تندوري متبّلة بالتوابل الحارة على الطريقة الهندية،🌶️ تُقدّم مع أرز بسمتي، طحينة، سلطة، صوص دقوس وخ</p></div></li><li class="item" data-k="كباب قطع كباب لحم متبلة بخلطة باب الحارة المميزة، ومشوية على الفحم لتكتسب طعمًا غنيًا ونكهة مشويات أصيلة، تُقدم مع"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كباب</h3><span class="lead"></span><span class="price">537.00 - 799.00<i>ج.م</i></span></div><p class=idesc>قطع كباب لحم متبلة بخلطة باب الحارة المميزة، ومشوية على الفحم لتكتسب طعمًا غنيًا ونكهة مشويات أصيلة، تُقدم مع</p></div></li><li class="item" data-k="كباب وكفتة كفتة لحم متبلة بخلطة باب الحارة المميزة، مع قطع الكباب المشوية على الفحم، بتوليفة تجمع بين نكهتين من أشهر المش"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كباب وكفتة</h3><span class="lead"></span><span class="price">418.00 - 579.00<i>ج.م</i></span></div><p class=idesc>كفتة لحم متبلة بخلطة باب الحارة المميزة، مع قطع الكباب المشوية على الفحم، بتوليفة تجمع بين نكهتين من أشهر المش</p></div></li><li class="item" data-k="كفتة لحم كفتة لحم مشوية على الفحم ومتتبلة بخلطة باب الحارة الخاصة، تُقدم مع الطحينة والسلطة الطازجة وخبز المشويات وصوص"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كفتة لحم</h3><span class="lead"></span><span class="price">320.00 - 425.00<i>ج.م</i></span></div><p class=idesc>كفتة لحم مشوية على الفحم ومتتبلة بخلطة باب الحارة الخاصة، تُقدم مع الطحينة والسلطة الطازجة وخبز المشويات وصوص</p></div></li><li class="item" data-k="نصف كيلو كفتة دجاج نصف كيلو من كفتة الدجاج المتبلة بخلطة باب الحارة المميزة والمشوية على الفحم، تُقدم مع الطحينة والسلطة الطازجة"><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نصف كيلو كفتة دجاج</h3><span class="lead"></span><span class="price">268.00<i>ج.م</i></span></div><p class=idesc>نصف كيلو من كفتة الدجاج المتبلة بخلطة باب الحارة المميزة والمشوية على الفحم، تُقدم مع الطحينة والسلطة الطازجة</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="شاورما الدجاج"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>شاورما الدجاج</h2></div><span class="cnt">10 أصناف</span></div><ul class="items"><li class="item" data-k="سندوتش الشاورما صاج شرائح شاورما الدجاج السورية المميزة مع الثومية والخيار المخلل في خبز الصاج."><div class="thumb"><img src="assets/d10.webp" alt="سندوتش الشاورما صاج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سندوتش الشاورما صاج</h3><span class="lead"></span><span class="price">72.00 - 103.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما الدجاج السورية المميزة مع الثومية والخيار المخلل في خبز الصاج.</p></div></li><li class="item" data-k="سندوتش شاورما فرنساوي شرائح شاورما الدجاج السورية المميزة مع الثومية والخيار المخلل في الخبز الفرنسي."><div class="thumb"><img src="assets/d11.webp" alt="سندوتش شاورما فرنساوي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سندوتش شاورما فرنساوي</h3><span class="lead"></span><span class="price">108.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما الدجاج السورية المميزة مع الثومية والخيار المخلل في الخبز الفرنسي.</p></div></li><li class="item" data-k="شاورما فراخ كيذر شرائح شاورما الدجاج السورية المميزة مع الثومية والخيار المخلل في الخبز الكيذر المدور"><div class="thumb"><img src="assets/d12.webp" alt="شاورما فراخ كيذر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شاورما فراخ كيذر</h3><span class="lead"></span><span class="price">81.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما الدجاج السورية المميزة مع الثومية والخيار المخلل في الخبز الكيذر المدور</p></div></li><li class="item" data-k="شاورما عربي سندوتش شاورما الدجاج في خيز صاج مقطع، يقدم مع البطاطس والثومية والكول سلو وشريحة محمرة والمخلل."><div class="thumb"><img src="assets/d13.webp" alt="شاورما عربي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شاورما عربي</h3><span class="lead"></span><span class="price">145.00 - 231.00<i>ج.م</i></span></div><p class=idesc>سندوتش شاورما الدجاج في خيز صاج مقطع، يقدم مع البطاطس والثومية والكول سلو وشريحة محمرة والمخلل.</p></div></li><li class="item" data-k="شاورما اسكندر شرائح شاورما الدجاج السورية المميزة مع جبنة الموزاريلا والثومية والفلفل والزيتون بين طبقتين من الخيز اللبناني"><div class="thumb"><img src="assets/d14.webp" alt="شاورما اسكندر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شاورما اسكندر</h3><span class="lead"></span><span class="price">199.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما الدجاج السورية المميزة مع جبنة الموزاريلا والثومية والفلفل والزيتون بين طبقتين من الخيز اللبناني</p></div></li><li class="item" data-k="شاورما إسكندر VIP شرائح شاورما الدجاج السورية المميزة والرومي المدخن مع جبنة الموزاريلا والثومية والخيارالمخل بين طبقتين من الخي"><div class="thumb"><img src="assets/d15.webp" alt="شاورما إسكندر VIP" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شاورما إسكندر VIP</h3><span class="lead"></span><span class="price">216.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما الدجاج السورية المميزة والرومي المدخن مع جبنة الموزاريلا والثومية والخيارالمخل بين طبقتين من الخي</p></div></li><li class="item" data-k="فتة شاورما كبير شرائح شاورما الدجاج السورية المتبلة بتوابلها المميزة، فوق طبقة من أرز البسمتي مع صوص الفتة والخبز المحمص، وتُق"><div class="thumb"><img src="assets/d16.webp" alt="فتة شاورما كبير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة شاورما كبير</h3><span class="lead"></span><span class="price">184.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما الدجاج السورية المتبلة بتوابلها المميزة، فوق طبقة من أرز البسمتي مع صوص الفتة والخبز المحمص، وتُق</p></div></li><li class="item" data-k="فتة شاورما صغير شرائح شاورما الدجاج السورية المميزة على الأرز البسمتي وصوص الفتة والخبز المحمص، تقدم مع الثومية."><div class="thumb"><img src="assets/d17.webp" alt="فتة شاورما صغير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة شاورما صغير</h3><span class="lead"></span><span class="price">119.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما الدجاج السورية المميزة على الأرز البسمتي وصوص الفتة والخبز المحمص، تقدم مع الثومية.</p></div></li><li class="item" data-k="أوزان شاورما دجاج شرائح شاورما الدجاج السورية المميزة، تقدم مع البطاطس والثومية والمخلل والخبز والكول سلو وشرايح المحمرة."><div class="thumb"><img src="assets/d18.webp" alt="أوزان شاورما دجاج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>أوزان شاورما دجاج</h3><span class="lead"></span><span class="price">205.00 - 710.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما الدجاج السورية المميزة، تقدم مع البطاطس والثومية والمخلل والخبز والكول سلو وشرايح المحمرة.</p></div></li><li class="item" data-k="تورتة شاورما 5 سندوتشات شاورما الدجاج اللذيذة في خيز صاج مقطعين ل 30 قطعة يقدم معهم بطاطس محمرة و2 ثومية و1 ثومية حارة و 2"><div class="thumb"><img src="assets/d19.webp" alt="تورتة شاورما" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تورتة شاورما</h3><span class="lead"></span><span class="price">562.00<i>ج.م</i></span></div><p class=idesc>5 سندوتشات شاورما الدجاج اللذيذة في خيز صاج مقطعين ل 30 قطعة يقدم معهم بطاطس محمرة و2 ثومية و1 ثومية حارة و 2</p></div></li></ul></div></section><figure class="band"><img src="assets/d10.webp" alt="سندوتش الشاورما صاج" loading="lazy" decoding="async"><figcaption>سندوتش الشاورما صاج</figcaption></figure><section class="sec" id="s3" data-sec="منيو التوفير"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>منيو التوفير</h2></div><span class="cnt">10 أصناف</span></div><ul class="items"><li class="item" data-k="صينية الفرايد تشيكن التوفير وجبة شهية تضم 4 قطع من الدجاج البروست المقرمش مع 4 قطع من الاستربس المقرمش، تُقدم مع البطاطس، صوص التومية، 8 ق"><div class="thumb"><img src="assets/d20.webp" alt="صينية الفرايد تشيكن التوفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية الفرايد تشيكن التوفير</h3><span class="lead"></span><span class="price">434.00<i>ج.م</i></span></div><p class=idesc>وجبة شهية تضم 4 قطع من الدجاج البروست المقرمش مع 4 قطع من الاستربس المقرمش، تُقدم مع البطاطس، صوص التومية، 8 ق</p></div></li><li class="item" data-k="صينية المشويات التوفير نصف دجاجة مشوية على الفحم، تُقدم مع 6 قطع من شيش طاووق و3 أصابع من كفتة الدجاج، إلى جانب أرز بسمتي، صوص الطحين"><div class="thumb"><img src="assets/d21.webp" alt="صينية المشويات التوفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية المشويات التوفير</h3><span class="lead"></span><span class="price">417.00<i>ج.م</i></span></div><p class=idesc>نصف دجاجة مشوية على الفحم، تُقدم مع 6 قطع من شيش طاووق و3 أصابع من كفتة الدجاج، إلى جانب أرز بسمتي، صوص الطحين</p></div></li><li class="item" data-k="وجبة شيش طاووق عربي التوفير سندوتش دجاج شيش طاووق مقطع إلى 6 قطع، يُقدم مع البطاطس المقرمشة، صوص التومية الكريمي، والمخلل لوجبة خفيفة ومتو"><div class="thumb"><img src="assets/d22.webp" alt="وجبة شيش طاووق عربي التوفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة شيش طاووق عربي التوفير</h3><span class="lead"></span><span class="price">125.00<i>ج.م</i></span></div><p class=idesc>سندوتش دجاج شيش طاووق مقطع إلى 6 قطع، يُقدم مع البطاطس المقرمشة، صوص التومية الكريمي، والمخلل لوجبة خفيفة ومتو</p></div></li><li class="item" data-k="وجبة كرانشي عربي التوفير سندوتش دجاج كرانشي مقطع إلى 6 قطع، يُقدم مع البطاطس المقرمشة، صوص التومية الكريمي، والمخلل لتكتمل الوجبة بمزيج"><div class="thumb"><img src="assets/d23.webp" alt="وجبة كرانشي عربي التوفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة كرانشي عربي التوفير</h3><span class="lead"></span><span class="price">119.00<i>ج.م</i></span></div><p class=idesc>سندوتش دجاج كرانشي مقطع إلى 6 قطع، يُقدم مع البطاطس المقرمشة، صوص التومية الكريمي، والمخلل لتكتمل الوجبة بمزيج</p></div></li><li class="item" data-k="وجبة زنجر عربي التوفير 🌶️ سندوتش دجاج زنجر حار 🌶️ مقطع إلى 6 قطع، يُقدم مع البطاطس المقرمشة، صوص التومية الكريمي، والمخلل، ليمنحك مزيجًا"><div class="thumb"><img src="assets/d24.webp" alt="وجبة زنجر عربي التوفير 🌶️" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة زنجر عربي التوفير 🌶️</h3><span class="lead"></span><span class="price">119.00<i>ج.م</i></span></div><p class=idesc>سندوتش دجاج زنجر حار 🌶️ مقطع إلى 6 قطع، يُقدم مع البطاطس المقرمشة، صوص التومية الكريمي، والمخلل، ليمنحك مزيجًا</p></div></li><li class="item" data-k="وجبة شاورما توفير 150 جرام من شرائح شاورما الدجاج السورية المميزة، تُقدم مع البطاطس المقرمشة، صوص التومية الكريمي، المخلل، الخبز"><div class="thumb"><img src="assets/d25.webp" alt="وجبة شاورما توفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة شاورما توفير</h3><span class="lead"></span><span class="price">162.00<i>ج.م</i></span></div><p class=idesc>150 جرام من شرائح شاورما الدجاج السورية المميزة، تُقدم مع البطاطس المقرمشة، صوص التومية الكريمي، المخلل، الخبز</p></div></li><li class="item" data-k="وجبة مسحب 7 قطع التوفير 7 قطع من مسحب الدجاج المقرمش، تُقدم مع البطاطس، صوص التومية الكريمي، وقطعتين من الخبز لوجبة بسيطة ومشبعة."><div class="thumb"><img src="assets/d26.webp" alt="وجبة مسحب 7 قطع التوفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة مسحب 7 قطع التوفير</h3><span class="lead"></span><span class="price">213.00<i>ج.م</i></span></div><p class=idesc>7 قطع من مسحب الدجاج المقرمش، تُقدم مع البطاطس، صوص التومية الكريمي، وقطعتين من الخبز لوجبة بسيطة ومشبعة.</p></div></li><li class="item" data-k="دجاج شواية التوفير دجاج مشوي على الشواية، يُقدم مع أرز بسمتي، المخلل، صوص التومية، صوص الشواية، والخبز، في وجبة متكاملة تجمع بين"><div class="thumb"><img src="assets/d27.webp" alt="دجاج شواية التوفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>دجاج شواية التوفير</h3><span class="lead"></span><span class="price">144.00 - 391.00<i>ج.م</i></span></div><p class=idesc>دجاج مشوي على الشواية، يُقدم مع أرز بسمتي، المخلل، صوص التومية، صوص الشواية، والخبز، في وجبة متكاملة تجمع بين</p></div></li><li class="item" data-k="دجاج عالفحم التوفير دجاج مشوي على الفحم بعناية ليحصل على نكهة غنية ولمسة مدخنة مميزة، يُقدم مع أرز بسمتي مفلفل، طحينة كريمية، وصوص"><div class="thumb"><img src="assets/d28.webp" alt="دجاج عالفحم التوفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>دجاج عالفحم التوفير</h3><span class="lead"></span><span class="price">146.00 - 401.00<i>ج.م</i></span></div><p class=idesc>دجاج مشوي على الفحم بعناية ليحصل على نكهة غنية ولمسة مدخنة مميزة، يُقدم مع أرز بسمتي مفلفل، طحينة كريمية، وصوص</p></div></li><li class="item" data-k="وجبة بروست سوبر التوفير توليفة تجمع بين 2 قطعة من الدجاج البروستيد المقرمش وقطعة استربس ذهبية، مع أرز بسمتي غني بالنكهة، بطاطس مقرمشة،"><div class="thumb"><img src="assets/d29.webp" alt="وجبة بروست سوبر التوفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة بروست سوبر التوفير</h3><span class="lead"></span><span class="price">152.00<i>ج.م</i></span></div><p class=idesc>توليفة تجمع بين 2 قطعة من الدجاج البروستيد المقرمش وقطعة استربس ذهبية، مع أرز بسمتي غني بالنكهة، بطاطس مقرمشة،</p></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="الوجبات الصحية"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>الوجبات الصحية</h2></div><span class="cnt">7 أصناف</span></div><ul class="items"><li class="item" data-k="وجبة تندوري دايت حار 300 جرام من صدور الدجاج المتبلة بتتبيلة التندوري الحارة، مع 200 جرام من أرز البسمتي المطهو على البخار، ويكتمل"><div class="thumb"><img src="assets/d30.webp" alt="وجبة تندوري دايت حار" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة تندوري دايت حار</h3><span class="lead"></span><span class="price">226.00<i>ج.م</i></span></div><p class=idesc>300 جرام من صدور الدجاج المتبلة بتتبيلة التندوري الحارة، مع 200 جرام من أرز البسمتي المطهو على البخار، ويكتمل</p></div></li><li class="item" data-k="وجبة شيش طاووق دايت استمتع بـ270 جرام من شيش الطاووق المتبل والمشوي على الفحم، مع 200 جرام من أرز البسمتي المطهو على البخار، ويُقد"><div class="thumb"><img src="assets/d31.webp" alt="وجبة شيش طاووق دايت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة شيش طاووق دايت</h3><span class="lead"></span><span class="price">190.00<i>ج.م</i></span></div><p class=idesc>استمتع بـ270 جرام من شيش الطاووق المتبل والمشوي على الفحم، مع 200 جرام من أرز البسمتي المطهو على البخار، ويُقد</p></div></li><li class="item" data-k="وجبة الصدور الدايت 175 جرام من صدور الدجاج المتبلة والمشوية على الفحم، مع 200 جرام من أرز البسمتي المطهو على البخار، ويُقدم معها"><div class="thumb"><img src="assets/d32.webp" alt="وجبة الصدور الدايت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة الصدور الدايت</h3><span class="lead"></span><span class="price">203.00<i>ج.م</i></span></div><p class=idesc>175 جرام من صدور الدجاج المتبلة والمشوية على الفحم، مع 200 جرام من أرز البسمتي المطهو على البخار، ويُقدم معها</p></div></li><li class="item" data-k="نصف دجاجة عالفحم دايت نصف دجاجة متبلة ومشوية على الفحم بوزن 700 جرام تقريبًا، مع 200 جرام من أرز البسمتي المطهو على البخار، وتُقدم م"><div class="thumb"><img src="assets/d33.webp" alt="نصف دجاجة عالفحم دايت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>نصف دجاجة عالفحم دايت</h3><span class="lead"></span><span class="price">242.00<i>ج.م</i></span></div><p class=idesc>نصف دجاجة متبلة ومشوية على الفحم بوزن 700 جرام تقريبًا، مع 200 جرام من أرز البسمتي المطهو على البخار، وتُقدم م</p></div></li><li class="item" data-k="وجبة فتة شاورما دجاج دايت 140 جرام من شاورما الدجاج المتبلة بتوابل مميزة، مع 200 جرام من أرز البسمتي المطهو على البخار والخبز المحمص بال"><div class="thumb"><img src="assets/d34.webp" alt="وجبة فتة شاورما دجاج دايت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة فتة شاورما دجاج دايت</h3><span class="lead"></span><span class="price">194.00<i>ج.م</i></span></div><p class=idesc>140 جرام من شاورما الدجاج المتبلة بتوابل مميزة، مع 200 جرام من أرز البسمتي المطهو على البخار والخبز المحمص بال</p></div></li><li class="item" data-k="نصف دجاجة شواية دايت نصف دجاجة متبلة ومشوية على الشواية بوزن 600 جرام تقريبًا، مع 200 جرام من أرز البسمتي المطهو على البخار، وتُقدم"><div class="thumb"><img src="assets/d35.webp" alt="نصف دجاجة شواية دايت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>نصف دجاجة شواية دايت</h3><span class="lead"></span><span class="price">237.00<i>ج.م</i></span></div><p class=idesc>نصف دجاجة متبلة ومشوية على الشواية بوزن 600 جرام تقريبًا، مع 200 جرام من أرز البسمتي المطهو على البخار، وتُقدم</p></div></li><li class="item" data-k="ميكس كباب و شيش دايت مزيج مميز من 135 جرام من شيش الطاووق المشوي على الفحم و105 جرام من الكباب المشوي ، مع 200 جرام من أرز البسمتي"><div class="thumb"><img src="assets/d36.webp" alt="ميكس كباب و شيش دايت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ميكس كباب و شيش دايت</h3><span class="lead"></span><span class="price">286.00<i>ج.م</i></span></div><p class=idesc>مزيج مميز من 135 جرام من شيش الطاووق المشوي على الفحم و105 جرام من الكباب المشوي ، مع 200 جرام من أرز البسمتي</p></div></li></ul></div></section><figure class="band"><img src="assets/d30.webp" alt="وجبة تندوري دايت حار" loading="lazy" decoding="async"><figcaption>وجبة تندوري دايت حار</figcaption></figure>
-<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
-</main>
-
-<footer class="foot" id="order">
-  <div class="foot-in">
-    <h2>اطلب من باب الحارة</h2>
-    <p class="sub">الطلب من موقع باب الحارة الرسمي.</p>
-    <div class="branches"><a class="branch" href="https://www.babelharaegypt.com/ar/select-branch" target="_blank" rel="noopener"><span class="b-name">فرع الطلب أونلاين</span><span class="b-addr">موقع باب الحارة الرسمي</span><span class="b-cta">اطلب أونلاين <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
-    <p class="note">الأسعار وأسماء الأصناف منقولة كما هي من منيو باب الحارة الرسمي على الإنترنت (ديسمبر ٢٠٢٦). الصور من صور باب الحارة نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المحل.</p>
-  </div>
-</footer>
-
-<div class="orderbar">
-  <span class="lbl">اطلب</span>
-  <a href="https://www.babelharaegypt.com/ar/select-branch" target="_blank" rel="noopener">الطلب أونلاين</a>
-</div>
+<div class="sheet" id="itemSheet"><div class="bg" data-close></div><div class="panel" id="itemPanel"></div></div>
+<div class="sheet" id="cartSheet"><div class="bg" data-close></div><div class="panel" id="cartPanel"></div></div>
 
 <script>
-document.body.classList.add('js');
-const topbar=document.getElementById('topbar');
-const hero=document.querySelector('.hero');
-const chips=[...document.querySelectorAll('.chip')];
-const secs=[...document.querySelectorAll('.sec')];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DATA = {"slug": "babelhara-menu", "brand": "باب الحارة", "sections": [{"name": "مشويات الفحم", "items": [{"name": "وجبة ميكس جريل", "price": 282.0, "desc": "", "img": "assets/d00.webp"}, {"name": "وجبة ميكس جريل VIP", "price": 386.0, "desc": "", "img": "assets/d01.webp"}, {"name": "وجبة كفتة لحم", "price": 284.0, "desc": "", "img": "assets/d02.webp"}, {"name": "وجبة ميكس دجاج", "price": 233.0, "desc": "", "img": "assets/d03.webp"}, {"name": "وجبة صدور دجاج", "price": 253.0, "desc": "", "img": "assets/d04.webp"}, {"name": "وجبة باب الحارة 2 فرد", "price": 366.0, "desc": "", "img": "assets/d05.webp"}, {"name": "دجاج على الفحم", "price": 246.0, "desc": "", "img": "assets/d06.webp"}, {"name": "وجبة ميكس كباب وكفتة", "price": 348.0, "desc": "", "img": "assets/d07.webp"}, {"name": "وجبة شيش طاووق", "price": 244.0, "desc": "", "img": "assets/d08.webp"}, {"name": "وجبة التندوري 🌶️", "price": 277.0, "desc": "", "img": "assets/d09.webp"}, {"name": "كباب", "price": 537.0, "desc": "", "img": ""}, {"name": "كباب وكفتة", "price": 418.0, "desc": "", "img": ""}, {"name": "كفتة لحم", "price": 320.0, "desc": "", "img": ""}, {"name": "نصف كيلو كفتة دجاج", "price": 268.0, "desc": "", "img": ""}]}, {"name": "شاورما الدجاج", "items": [{"name": "سندوتش الشاورما صاج", "price": 72.0, "desc": "", "img": "assets/d10.webp"}, {"name": "سندوتش شاورما فرنساوي", "price": 108.0, "desc": "", "img": "assets/d11.webp"}, {"name": "شاورما فراخ كيذر", "price": 81.0, "desc": "", "img": "assets/d12.webp"}, {"name": "شاورما عربي", "price": 145.0, "desc": "", "img": "assets/d13.webp"}, {"name": "شاورما اسكندر", "price": 199.0, "desc": "", "img": "assets/d14.webp"}, {"name": "شاورما إسكندر VIP", "price": 216.0, "desc": "", "img": "assets/d15.webp"}, {"name": "فتة شاورما كبير", "price": 184.0, "desc": "", "img": "assets/d16.webp"}, {"name": "فتة شاورما صغير", "price": 119.0, "desc": "", "img": "assets/d17.webp"}, {"name": "أوزان شاورما دجاج", "price": 205.0, "desc": "", "img": "assets/d18.webp"}, {"name": "تورتة شاورما", "price": 562.0, "desc": "", "img": "assets/d19.webp"}]}, {"name": "منيو التوفير", "items": [{"name": "صينية الفرايد تشيكن التوفير", "price": 434.0, "desc": "", "img": "assets/d20.webp"}, {"name": "صينية المشويات التوفير", "price": 417.0, "desc": "", "img": "assets/d21.webp"}, {"name": "وجبة شيش طاووق عربي التوفير", "price": 125.0, "desc": "", "img": "assets/d22.webp"}, {"name": "وجبة كرانشي عربي التوفير", "price": 119.0, "desc": "", "img": "assets/d23.webp"}, {"name": "وجبة زنجر عربي التوفير 🌶️", "price": 119.0, "desc": "", "img": "assets/d24.webp"}, {"name": "وجبة شاورما توفير", "price": 162.0, "desc": "", "img": "assets/d25.webp"}, {"name": "وجبة مسحب 7 قطع التوفير", "price": 213.0, "desc": "", "img": "assets/d26.webp"}, {"name": "دجاج شواية التوفير", "price": 144.0, "desc": "", "img": "assets/d27.webp"}, {"name": "دجاج عالفحم التوفير", "price": 146.0, "desc": "", "img": "assets/d28.webp"}, {"name": "وجبة بروست سوبر التوفير", "price": 152.0, "desc": "", "img": "assets/d29.webp"}]}, {"name": "الوجبات الصحية", "items": [{"name": "وجبة تندوري دايت حار", "price": 226.0, "desc": "", "img": "assets/d30.webp"}, {"name": "وجبة شيش طاووق دايت", "price": 190.0, "desc": "", "img": "assets/d31.webp"}, {"name": "وجبة الصدور الدايت", "price": 203.0, "desc": "", "img": "assets/d32.webp"}, {"name": "نصف دجاجة عالفحم دايت", "price": 242.0, "desc": "", "img": "assets/d33.webp"}, {"name": "وجبة فتة شاورما دجاج دايت", "price": 194.0, "desc": "", "img": "assets/d34.webp"}, {"name": "نصف دجاجة شواية دايت", "price": 237.0, "desc": "", "img": "assets/d35.webp"}, {"name": "ميكس كباب و شيش دايت", "price": 286.0, "desc": "", "img": "assets/d36.webp"}]}]};
+const WA = null;
+const TEL = null;
+const URL = "https://www.babelharaegypt.com/ar/select-branch";
+const money = n => n.toLocaleString('en-US') + ' ج.م';
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('cart_'+DATA.slug) || '[]'); } catch(e){ cart = []; }
+const save = () => localStorage.setItem('cart_'+DATA.slug, JSON.stringify(cart));
+const $ = s => document.querySelector(s);
 
-function onScroll(){
-  const past=window.scrollY>hero.offsetHeight-90;
-  topbar.classList.toggle('on',past);
-}
-onScroll();window.addEventListener('scroll',onScroll,{passive:true});
-
-// scroll spy
-if('IntersectionObserver' in window){
-  const spy=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(!e.isIntersecting)return;
-      const id=e.target.id;
-      chips.forEach(c=>{
-        const on=c.getAttribute('href')==='#'+id;
-        c.classList.toggle('active',on);
-        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
-          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
-      });
-    });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  secs.forEach(s=>spy.observe(s));
-}
-
-// search
-const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
-document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
-document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
-function filter(t){
-  t=t.trim();
-  let hits=0;
-  secs.forEach(s=>{
-    let n=0;
-    s.querySelectorAll('.item').forEach(it=>{
-      const hit=!t||it.dataset.k.includes(t);
-      it.style.display=hit?'':'none';
-      if(hit)n++;
-    });
-    s.style.display=n?'':'none';
-    hits+=n;
+function render(){
+  const q = ($('#q').value || '').trim();
+  const active = document.querySelector('.chip.on')?.dataset.cat || 'all';
+  const box = $('#menu'); box.innerHTML = '';
+  let shown = 0;
+  DATA.sections.forEach(sec => {
+    if (active !== 'all' && sec.name !== active) return;
+    const items = sec.items.filter(it => !q || it.name.includes(q) || (it.desc||'').includes(q));
+    if (!items.length) return;
+    const h = document.createElement('h2'); h.className='cat';
+    h.innerHTML = sec.name + '<small>' + items.length + ' صنف</small>';
+    box.appendChild(h);
+    items.forEach(it => { shown++; box.appendChild(card(it)); });
   });
-  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
-  empty.classList.toggle('on',t&&hits===0);
+  if (!shown) box.innerHTML = '<div class="empty">مفيش صنف بالاسم ده.</div>';
 }
-q.addEventListener('input',e=>filter(e.target.value));
+function card(it){
+  const el = document.createElement('div'); el.className='card';
+  const ph = it.img ? '<img src="'+it.img+'" alt="'+it.name+'" loading="lazy">' : '<span class="mono">'+it.name.slice(0,1)+'</span>';
+  el.innerHTML = '<div class="ph">'+ph+'</div><div class="info"><h3>'+it.name+'</h3>'+
+    (it.desc?'<p>'+it.desc+'</p>':'')+
+    '<div class="row2"><span class="price">'+it.price.toLocaleString('en-US')+'<i>ج.م</i></span>'+
+    '<button class="add" aria-label="أضف">+</button></div></div>';
+  el.querySelector('.ph').onclick = () => openItem(it);
+  el.querySelector('h3').onclick = () => openItem(it);
+  el.querySelector('.add').onclick = (e) => { e.stopPropagation(); add(it, 1); };
+  return el;
+}
+let current = null, qty = 1;
+function openItem(it){
+  current = it; qty = 1;
+  const ph = it.img ? '<img src="'+it.img+'" alt="'+it.name+'">' : '<span class="mono">'+it.name.slice(0,1)+'</span>';
+  $('#itemPanel').innerHTML = '<div class="grip"></div><div class="hero">'+ph+'</div>'+
+    '<h3>'+it.name+'</h3>'+(it.desc?'<p class="d">'+it.desc+'</p>':'')+
+    '<div class="opt on"><span>الحجم المتاح</span><b>'+money(it.price)+'</b></div>'+
+    '<div class="qty"><button id="mi">−</button><b id="qn">1</b><button id="pl">+</button></div>'+
+    '<button class="cta" id="addBtn">أضف للسلة — '+money(it.price)+'</button>';
+  $('#itemSheet').classList.add('open');
+  $('#mi').onclick = () => { qty = Math.max(1, qty-1); syncItem(); };
+  $('#pl').onclick = () => { qty = Math.min(50, qty+1); syncItem(); };
+  $('#addBtn').onclick = () => { add(it, qty); closeSheets(); };
+}
+function syncItem(){ $('#qn').textContent = qty; $('#addBtn').textContent = 'أضف للسلة — '+money(current.price*qty); }
+function add(it, n){
+  const line = cart.find(l => l.name === it.name);
+  if (line) line.qty += n; else cart.push({name:it.name, price:it.price, img:it.img||'', qty:n});
+  save(); syncBar(); if ($('#cartSheet').classList.contains('open')) renderCart();
+}
+function syncBar(){
+  const count = cart.reduce((a,l)=>a+l.qty,0);
+  const total = cart.reduce((a,l)=>a+l.qty*l.price,0);
+  $('#sum').textContent = count ? count+' صنف في السلة' : 'السلة فاضية';
+  $('#total').textContent = count ? money(total) : '';
+  $('#cartBtn').disabled = !count;
+}
+function renderCart(){
+  const total = cart.reduce((a,l)=>a+l.qty*l.price,0);
+  let h = '<div class="grip"></div><h3>السلة</h3>';
+  if (!cart.length){ h += '<div class="empty">السلة فاضية.</div>'; }
+  else {
+    h += cart.map((l,i)=>'<div class="line"><div class="q"><button data-dec="'+i+'">−</button><b>'+l.qty+'</b><button data-inc="'+i+'">+</button></div>'+
+      '<span class="n">'+l.name+'</span><span class="p">'+money(l.price*l.qty)+'</span><button class="rm" data-rm="'+i+'">حذف</button></div>').join('');
+    h += '<div class="tot"><span>الإجمالي</span><span>'+money(total)+'</span></div>';
+    h += '<div class="form"><label>الاسم</label><input id="cName" placeholder="اسمك">'+
+         '<label>التليفون</label><input id="cPhone" inputmode="tel" placeholder="01xxxxxxxxx">'+
+         '<label>العنوان أو ملاحظة الطلب</label><textarea id="cAddr" placeholder="العنوان بالتفصيل، أو استلام من الفرع"></textarea></div>';
+    h += '<button class="cta" id="sendBtn">'+ (WA ? 'إرسال الطلب على واتساب' : (URL ? 'إتمام الطلب على موقع المحل' : (TEL ? 'اتصل بالمحل لتأكيد الطلب' : 'إتمام الطلب'))) +'</button>';
+    h += '<div class="hint">' + (WA ? 'الطلب بيتبعت رسالة على واتساب باب الحارة نفسه، وبيتأكد من المحل قبل التحضير. ' : (URL ? 'الطلب بيتم على موقع باب الحارة الرسمي. ' : '')) + 'الصفحة دي منيو للعرض — الأسعار منشورة من المحل وقابلة للتغيير.</div>';
+  }
+  $('#cartPanel').innerHTML = h;
+  $('#cartSheet').classList.add('open');
+  $('#cartPanel').querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].qty++;save();renderCart();syncBar();});
+  $('#cartPanel').querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dec;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);save();renderCart();syncBar();});
+  $('#cartPanel').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);save();renderCart();syncBar();});
+  const sb = $('#sendBtn'); if (sb) sb.onclick = send;
+}
+function orderText(){
+  const total = cart.reduce((a,l)=>a+l.qty*l.price,0);
+  const name = ($('#cName')?.value||'').trim();
+  const phone = ($('#cPhone')?.value||'').trim();
+  const addr = ($('#cAddr')?.value||'').trim();
+  let t = 'طلب من ' + DATA.brand + '\n\n';
+  cart.forEach(l => { t += '• ' + l.qty + ' × ' + l.name + ' — ' + (l.price*l.qty) + ' ج.م\n'; });
+  t += '\nالإجمالي: ' + total + ' ج.م\n';
+  if (name) t += 'الاسم: ' + name + '\n';
+  if (phone) t += 'التليفون: ' + phone + '\n';
+  if (addr) t += 'العنوان/ملاحظات: ' + addr + '\n';
+  t += '\n(الطلب من صفحة المنيو)';
+  return t;
+}
+function send(){
+  const t = orderText();
+  if (WA){ window.location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
+  else if (URL){ navigator.clipboard?.writeText(t); window.open(URL, '_blank'); }
+  else if (TEL){ window.location.href = 'tel:' + TEL; }
+  else { navigator.clipboard?.writeText(t); alert('تم نسخ الطلب — ابعته على رقم المحل.'); }
+}
+function closeSheets(){ document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open')); }
+document.addEventListener('click', e => { if (e.target.dataset.close !== undefined) closeSheets(); });
+$('#q').addEventListener('input', render);
+$('#cartBtn').onclick = renderCart;
+(function chips(){
+  const c = $('#chips');
+  const all = document.createElement('button'); all.className='chip on'; all.dataset.cat='all'; all.textContent='الكل';
+  c.appendChild(all);
+  DATA.sections.forEach(s => { const b=document.createElement('button'); b.className='chip'; b.dataset.cat=s.name; b.textContent=s.name; c.appendChild(b); });
+  c.querySelectorAll('.chip').forEach(b => b.onclick = () => { c.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); b.classList.add('on'); render(); });
+})();
+render(); syncBar();
 </script>
 </body>
 </html>
