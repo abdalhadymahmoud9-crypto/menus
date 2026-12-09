@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الآغا · المنيو</title>
+<meta name="description" content="منيو الآغا: شاورما، مقبلات وساندوتشات دمشقية. الزمالك والدقي.">
+<meta name="theme-color" content="#0f0c0a">
+<meta property="og:title" content="الآغا · المنيو">
+<meta property="og:description" content="أصل الأكل الدمشقي">
+<meta property="og:type" content="restaurant.menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
+  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
+  --maxw:1000px;
+  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700}
+button{font:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
+  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
+.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
+.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
+.topbar.on .brand{color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
+.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
+.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero-grad{position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
+.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
+.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
+.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
+.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
+  border:1px solid transparent;transition:.2s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
+.btn.primary:hover{background:var(--brand-dk)}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- sections ---------- */
+.sec{background:var(--paper);scroll-margin-top:108px}
+.sec.alt{background:var(--band)}
+.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
+.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
+.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
+.item:last-child{border-bottom:0}
+.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
+.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
+.ibody{flex:1;min-width:0}
+.irow{display:flex;align-items:baseline;gap:8px}
+.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
+.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
+.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
+.price.from{font-size:13.5px;color:var(--brand)}
+.price.from i{color:var(--brand);opacity:.7}
+.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
+.vars b{font-weight:600;color:var(--ink)}
+.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.items.dense .item{padding:11px 0}
+.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
+.items.dense .irow h3{font-size:15px}
+
+/* ---------- photo band ---------- */
+.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
+.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
+  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
+@media(min-width:760px){
+  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
+  .band img{aspect-ratio:21/9}
+}
+
+/* ---------- footer ---------- */
+.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
+.foot-in{max-width:var(--maxw);margin:0 auto}
+.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
+.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
+.branches{display:grid;gap:10px}
+@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
+.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
+.branch:hover{background:rgba(255,255,255,.09)}
+.b-name{display:block;font-weight:600;font-size:15px}
+.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
+.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
+  background:var(--brand);padding:9px 14px;border-radius:11px}
+.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+
+/* ---------- order bar ---------- */
+.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08)}
+.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
+.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
+.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+
+/* ---------- search ---------- */
+.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
+  transform:translateY(-105%);transition:transform .22s ease}
+.searchwrap.open{transform:translateY(0)}
+.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
+.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
+.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
+.empty.on{display:block}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .searchwrap{transition:none}
+}
+
+/* ---------- wide ---------- */
+@media(min-width:760px){
+  .sec-in{padding:44px 28px 10px}
+  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
+  .irow h3{font-size:17.5px}
+  .idesc{font-size:13.5px}
+  .strip{gap:12px;padding:0 28px}
+  .hero-in{padding:0 28px 44px}
+  .hero .tag{font-size:17px}
+}
+@media(min-width:1100px){
+  .hero{min-height:600px}
+}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="#top"><span>الآغا</span></a>
+    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">شاورما</a><a class="chip" href="#s2">مقبلات</a><a class="chip" href="#s3">ساندوتشات فطار</a><a class="chip" href="#s4">عروض استثنائية</a></nav>
+</div>
+
+<div class="searchwrap" id="searchwrap">
+  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
+  <button id="qclose">إلغاء</button>
+</div>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="assets/hero.webp" alt="الآغا" fetchpriority="high" decoding="async">
+  <div class="hero-grad"></div>
+  <div class="hero-in">
+    <span class="kicker">المنيو</span>
+    <h1>الآغا</h1>
+    <p class="tag">أصل الأكل الدمشقي</p>
+    <div class="hero-meta"><span>٤ أقسام من منيو الآغا</span><span>الزمالك — الدقي — جسر السويس</span><span>الطلب أونلاين أو تليفون</span></div>
+    <div class="hero-cta"><a class="btn primary" href="tel:+201015537363" target="_blank" rel="noopener">اطلب من فرع الزمالك</a><a class="btn ghost" href="https://www.alaghaegypt.co/ar/select-branch" target="_blank" rel="noopener">اطلب من الطلب أونلاين</a></div>
+  </div>
+</header>
+
+<main id="menu">
+<section class="sec" id="s1" data-sec="شاورما"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>شاورما</h2></div><span class="cnt">14 أصناف</span></div><ul class="items"><li class="item" data-k="شاورما لحمه صمون شرائح شاورما لحمه يضاف عليه طحينه و بقندونس وبصل"><div class="thumb"><img src="assets/d00.webp" alt="شاورما لحمه صمون" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شاورما لحمه صمون</h3><span class="lead"></span><span class="price">100.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما لحمه يضاف عليه طحينه و بقندونس وبصل</p></div></li><li class="item" data-k="شاورما فراخ صمون شرائح شاورما فراخ يضاف عليه توميه و مخلل"><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شاورما فراخ صمون</h3><span class="lead"></span><span class="price">100.00<i>ج.م</i></span></div><p class=idesc>شرائح شاورما فراخ يضاف عليه توميه و مخلل</p></div></li><li class="item" data-k="شاورما كايزر "><div class="thumb"><img src="assets/d01.webp" alt="شاورما كايزر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شاورما كايزر</h3><span class="lead"></span><span class="price">95.00 - 105.00<i>ج.م</i></span></div></div></li><li class="item" data-k="شاورما سوري "><div class="thumb"><img src="assets/d02.webp" alt="شاورما سوري" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شاورما سوري</h3><span class="lead"></span><span class="price">115.00 - 135.00<i>ج.م</i></span></div></div></li><li class="item" data-k="لفة ع الماشي (لبناني ) "><div class="thumb"><img src="assets/d03.webp" alt="لفة ع الماشي (لبناني )" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>لفة ع الماشي (لبناني )</h3><span class="lead"></span><span class="price">105.00 - 115.00<i>ج.م</i></span></div></div></li><li class="item" data-k="شاورما فرنساوي "><div class="thumb"><img src="assets/d04.webp" alt="شاورما فرنساوي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شاورما فرنساوي</h3><span class="lead"></span><span class="price">125.00 - 145.00<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة شاورما عربي قطع "><div class="thumb"><img src="assets/d05.webp" alt="وجبة شاورما عربي قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة شاورما عربي قطع</h3><span class="lead"></span><span class="price">190.00 - 225.00<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة عربي دبل "><div class="thumb"><img src="assets/d06.webp" alt="وجبة عربي دبل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة عربي دبل</h3><span class="lead"></span><span class="price">250.00 - 325.00<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة شاورما صغير "><div class="thumb"><img src="assets/d07.webp" alt="فتة شاورما صغير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة شاورما صغير</h3><span class="lead"></span><span class="price">145.00 - 175.00<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة شاورما كبير "><div class="thumb"><img src="assets/d08.webp" alt="فتة شاورما كبير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة شاورما كبير</h3><span class="lead"></span><span class="price">195.00 - 215.00<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة كريسبي بالصوص الخاص "><div class="thumb"><img src="assets/d09.webp" alt="فتة كريسبي بالصوص الخاص" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة كريسبي بالصوص الخاص</h3><span class="lead"></span><span class="price">195.00<i>ج.م</i></span></div></div></li><li class="item" data-k="ماريا "><div class="thumb"><img src="assets/d10.webp" alt="ماريا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ماريا</h3><span class="lead"></span><span class="price">205.00 - 235.00<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة شاورما 200 جم "><div class="thumb"><img src="assets/d11.webp" alt="وجبة شاورما 200 جم" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة شاورما 200 جم</h3><span class="lead"></span><span class="price">225.00 - 295.00<i>ج.م</i></span></div></div></li><li class="item" data-k="كيلو شاورما ثومية + مخلل + محمرة + عيش"><div class="thumb"><img src="assets/d12.webp" alt="كيلو شاورما" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كيلو شاورما</h3><span class="lead"></span><span class="price">775.00 - 1100.00<i>ج.م</i></span></div><p class=idesc>ثومية + مخلل + محمرة + عيش</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="مقبلات"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>مقبلات</h2></div><span class="cnt">14 أصناف</span></div><ul class="items"><li class="item" data-k="سلظة الشيف خس +طماطم شيري +بصل جوانح رفيعه +خيار +ذره صفره+ صوص زبادي+عيش محمص+جبنه باربيزان"><div class="thumb"><img src="assets/d13.webp" alt="سلظة الشيف" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سلظة الشيف</h3><span class="lead"></span><span class="price">95.00<i>ج.م</i></span></div><p class=idesc>خس +طماطم شيري +بصل جوانح رفيعه +خيار +ذره صفره+ صوص زبادي+عيش محمص+جبنه باربيزان</p></div></li><li class="item" data-k="سلطة سيزر "><div class="thumb"><img src="assets/d14.webp" alt="سلطة سيزر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سلطة سيزر</h3><span class="lead"></span><span class="price">90.00<i>ج.م</i></span></div></div></li><li class="item" data-k="سلطة سيزر فراخ "><div class="thumb"><img src="assets/d15.webp" alt="سلطة سيزر فراخ" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سلطة سيزر فراخ</h3><span class="lead"></span><span class="price">130.00<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق بطاطس بصوص الشيدر "><div class="thumb"><img src="assets/d16.webp" alt="طبق بطاطس بصوص الشيدر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق بطاطس بصوص الشيدر</h3><span class="lead"></span><span class="price">100.00<i>ج.م</i></span></div></div></li><li class="item" data-k="حمص مع عيش "><div class="thumb"><img src="assets/d17.webp" alt="حمص مع عيش" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>حمص مع عيش</h3><span class="lead"></span><span class="price">70.00<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق كرسبي بصوص الشيدر "><div class="thumb"><img src="assets/d18.webp" alt="طبق كرسبي بصوص الشيدر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق كرسبي بصوص الشيدر</h3><span class="lead"></span><span class="price">135.00<i>ج.م</i></span></div></div></li><li class="item" data-k="حمص بالحمة "><div class="thumb"><img src="assets/d19.webp" alt="حمص بالحمة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>حمص بالحمة</h3><span class="lead"></span><span class="price">190.00<i>ج.م</i></span></div></div></li><li class="item" data-k="كيس عيش لبناني "><div class="thumb"><img src="assets/d20.webp" alt="كيس عيش لبناني" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كيس عيش لبناني</h3><span class="lead"></span><span class="price">35.00<i>ج.م</i></span></div></div></li><li class="item" data-k="سلطة الاغا "><div class="thumb"><img src="assets/d21.webp" alt="سلطة الاغا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سلطة الاغا</h3><span class="lead"></span><span class="price">100.00<i>ج.م</i></span></div></div></li><li class="item" data-k="خبز سوري "><div class="thumb"><img src="assets/d22.webp" alt="خبز سوري" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>خبز سوري</h3><span class="lead"></span><span class="price">25.00<i>ج.م</i></span></div></div></li><li class="item" data-k="يالنجي ( ورق عنب ) محشي ورق عنب علية اضافة دبس رمان"><div class="thumb"><img src="assets/d23.webp" alt="يالنجي ( ورق عنب )" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>يالنجي ( ورق عنب )</h3><span class="lead"></span><span class="price">100.00<i>ج.م</i></span></div><p class=idesc>محشي ورق عنب علية اضافة دبس رمان</p></div></li><li class="item" data-k="متبل باذنجان "><div class="thumb"><img src="assets/d24.webp" alt="متبل باذنجان" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>متبل باذنجان</h3><span class="lead"></span><span class="price">70.00<i>ج.م</i></span></div></div></li><li class="item" data-k="تبولة مصنوعة من البقدونس المفروم ناعما والطماطم والبصل وخلطة النعناع وخلطة الليمون"><div class="thumb"><img src="assets/d25.webp" alt="تبولة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تبولة</h3><span class="lead"></span><span class="price">80.00<i>ج.م</i></span></div><p class=idesc>مصنوعة من البقدونس المفروم ناعما والطماطم والبصل وخلطة النعناع وخلطة الليمون</p></div></li><li class="item" data-k="كول سلو "><div class="thumb"><img src="assets/d26.webp" alt="كول سلو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كول سلو</h3><span class="lead"></span><span class="price">70.00<i>ج.م</i></span></div></div></li></ul></div></section><figure class="band"><img src="assets/d13.webp" alt="سلظة الشيف" loading="lazy" decoding="async"><figcaption>سلظة الشيف</figcaption></figure><section class="sec" id="s3" data-sec="ساندوتشات فطار"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>ساندوتشات فطار</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="وجبة فلافل وبطاطس مشوية "><div class="thumb"><img src="assets/d27.webp" alt="وجبة فلافل وبطاطس مشوية" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة فلافل وبطاطس مشوية</h3><span class="lead"></span><span class="price">55.00<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة عربي فلافل ساندوتش فلافل متقطع + حمص + بطاطس + مخلل"><div class="thumb"><img src="assets/d28.webp" alt="وجبة عربي فلافل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة عربي فلافل</h3><span class="lead"></span><span class="price">80.00<i>ج.م</i></span></div><p class=idesc>ساندوتش فلافل متقطع + حمص + بطاطس + مخلل</p></div></li><li class="item" data-k="ساندوتش فلافل فرنساوي فلافل + طحينه + فجل + طماطم + مخلل"><div class="thumb"><img src="assets/d29.webp" alt="ساندوتش فلافل فرنساوي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ساندوتش فلافل فرنساوي</h3><span class="lead"></span><span class="price">50.00<i>ج.م</i></span></div><p class=idesc>فلافل + طحينه + فجل + طماطم + مخلل</p></div></li><li class="item" data-k="ساندوتش فلافل صمون فلافل + طحينه + فجل + طماطم + مخلل"><div class="thumb"><img src="assets/d30.webp" alt="ساندوتش فلافل صمون" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ساندوتش فلافل صمون</h3><span class="lead"></span><span class="price">40.00<i>ج.م</i></span></div><p class=idesc>فلافل + طحينه + فجل + طماطم + مخلل</p></div></li><li class="item" data-k="ساندوتش فلافل سوري فلافل + طحينه + فجل + طماطم + مخلل"><div class="thumb"><img src="assets/d31.webp" alt="ساندوتش فلافل سوري" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ساندوتش فلافل سوري</h3><span class="lead"></span><span class="price">40.00<i>ج.م</i></span></div><p class=idesc>فلافل + طحينه + فجل + طماطم + مخلل</p></div></li><li class="item" data-k="ترويئه ساندوتش سوري كبه وسندوتش سوري بطاطس ثومية · مخلل · كاتشب"><div class="thumb"><img src="assets/d32.webp" alt="ترويئه" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ترويئه</h3><span class="lead"></span><span class="price">100.00<i>ج.م</i></span></div><p class=idesc>ساندوتش سوري كبه وسندوتش سوري بطاطس ثومية · مخلل · كاتشب</p></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="عروض استثنائية"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>عروض استثنائية</h2></div><span class="cnt">13 أصناف</span></div><ul class="items"><li class="item" data-k="وجبة الشاورما العائلية 15قطع شاورما فراخ 10قطع شاورما لحمه بطاطس+ تومية + مخلل"><div class="thumb"><img src="assets/d33.webp" alt="وجبة الشاورما العائلية" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة الشاورما العائلية</h3><span class="lead"></span><span class="price">595.00<i>ج.م</i></span></div><p class=idesc>15قطع شاورما فراخ 10قطع شاورما لحمه بطاطس+ تومية + مخلل</p></div></li><li class="item" data-k="3فراخ سوري + واحد مجانا "><div class="thumb"><img src="assets/d34.webp" alt="3فراخ سوري + واحد مجانا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>3فراخ سوري + واحد مجانا</h3><span class="lead"></span><span class="price">350.00<i>ج.م</i></span></div></div></li><li class="item" data-k="عرض التوفير شاورما 10قطع شاورما فراخ + 5 قطع شاورما لحمه + بطاطس + مخلل"><div class="thumb"><img src="assets/d35.webp" alt="عرض التوفير شاورما" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>عرض التوفير شاورما</h3><span class="lead"></span><span class="price">355.00<i>ج.م</i></span></div><p class=idesc>10قطع شاورما فراخ + 5 قطع شاورما لحمه + بطاطس + مخلل</p></div></li><li class="item" data-k="عرض الخيرشاورما 15قطع شاورما فراخ + 5 قطع شاورما لحمه + بطاطس + مخلل"><div class="thumb"><img src="assets/d36.webp" alt="عرض الخيرشاورما" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>عرض الخيرشاورما</h3><span class="lead"></span><span class="price">455.00<i>ج.م</i></span></div><p class=idesc>15قطع شاورما فراخ + 5 قطع شاورما لحمه + بطاطس + مخلل</p></div></li><li class="item" data-k="شاورما ميني بوكس 4شاورما فراخ ميني + 2شاورما لحمه ميني +ذره +مخلل + تومية عادية + تومية سبايسي"><div class="thumb"><img src="assets/d37.webp" alt="شاورما ميني بوكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شاورما ميني بوكس</h3><span class="lead"></span><span class="price">215.00<i>ج.م</i></span></div><p class=idesc>4شاورما فراخ ميني + 2شاورما لحمه ميني +ذره +مخلل + تومية عادية + تومية سبايسي</p></div></li><li class="item" data-k="ساندوتش شيش طاوق فرنساوي + ساندوتش كفته لحمه فرنساوي "><div class="thumb"><img src="assets/d38.webp" alt="ساندوتش شيش طاوق فرنساوي + ساندوتش كفته لحمه فرنساوي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ساندوتش شيش طاوق فرنساوي + ساندوتش كفته لحمه فرنساوي</h3><span class="lead"></span><span class="price">195.00<i>ج.م</i></span></div></div></li><li class="item" data-k="نص فرخة تكا +2سيخ شيش طاوق + سيخ كفته لحمه "><div class="thumb"><img src="assets/d39.webp" alt="نص فرخة تكا +2سيخ شيش طاوق + سيخ كفته لحمه" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>نص فرخة تكا +2سيخ شيش طاوق + سيخ كفته لحمه</h3><span class="lead"></span><span class="price">405.00<i>ج.م</i></span></div></div></li><li class="item" data-k="2شاورما فراخ سوري + صمون شاورما لحمه "><div class="thumb"><img src="assets/d40.webp" alt="2شاورما فراخ سوري + صمون شاورما لحمه" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>2شاورما فراخ سوري + صمون شاورما لحمه</h3><span class="lead"></span><span class="price">270.00<i>ج.م</i></span></div></div></li><li class="item" data-k="عرض نصف فرخة شواية + V colla "><div class="thumb"><img src="assets/d41.webp" alt="عرض نصف فرخة شواية + V colla" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>عرض نصف فرخة شواية + V colla</h3><span class="lead"></span><span class="price">270.00<i>ج.م</i></span></div></div></li><li class="item" data-k="عرض فتة التوفير 2 فتة فراخ ك + فتة كرسبي +فتة لحم وسط"><div class="thumb"><img src="assets/d42.webp" alt="عرض فتة التوفير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>عرض فتة التوفير</h3><span class="lead"></span><span class="price">650.00<i>ج.م</i></span></div><p class=idesc>2 فتة فراخ ك + فتة كرسبي +فتة لحم وسط</p></div></li><li class="item" data-k="عرض الفتة الكرسبي فتة كرسبي + فتة فراخ ك"><div class="thumb"><img src="assets/d43.webp" alt="عرض الفتة الكرسبي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>عرض الفتة الكرسبي</h3><span class="lead"></span><span class="price">270.00<i>ج.م</i></span></div><p class=idesc>فتة كرسبي + فتة فراخ ك</p></div></li><li class="item" data-k="عرض الفته 1 فتة لحم وسط + 1 فتة فراخ كبير"><div class="thumb"><img src="assets/d44.webp" alt="عرض الفته" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>عرض الفته</h3><span class="lead"></span><span class="price">325.00<i>ج.م</i></span></div><p class=idesc>1 فتة لحم وسط + 1 فتة فراخ كبير</p></div></li><li class="item" data-k="عرض السعادة عبارة عن ٦ فراخ كايزر و٦ سوري فراخ 3ثومية 3مخلل 3بكت بطاطس"><div class="thumb"><img src="assets/d45.webp" alt="عرض السعادة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>عرض السعادة</h3><span class="lead"></span><span class="price">995.00<i>ج.م</i></span></div><p class=idesc>عبارة عن ٦ فراخ كايزر و٦ سوري فراخ 3ثومية 3مخلل 3بكت بطاطس</p></div></li></ul></div></section><figure class="band"><img src="assets/d33.webp" alt="وجبة الشاورما العائلية" loading="lazy" decoding="async"><figcaption>وجبة الشاورما العائلية</figcaption></figure>
+<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
+</main>
+
+<footer class="foot" id="order">
+  <div class="foot-in">
+    <h2>اطلب من الآغا</h2>
+    <p class="sub">الطلب من موقع الآغا أو تليفون الفرع.</p>
+    <div class="branches"><a class="branch" href="tel:+201015537363" target="_blank" rel="noopener"><span class="b-name">فرع فرع الزمالك</span><span class="b-addr">محمد مظهر، الزمالك</span><span class="b-cta">اتصل بالخط الساخن <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a><a class="branch" href="https://www.alaghaegypt.co/ar/select-branch" target="_blank" rel="noopener"><span class="b-name">فرع الطلب أونلاين</span><span class="b-addr">موقع الآغا الرسمي</span><span class="b-cta">اطلب أونلاين <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
+    <p class="note">الأسعار وأسماء الأصناف منقولة كما هي من منيو الآغا الرسمي على الإنترنت (ديسمبر ٢٠٢٦). الصور من صور الآغا نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المحل.</p>
+  </div>
+</footer>
+
+<div class="orderbar">
+  <span class="lbl">اطلب</span>
+  <a href="tel:+201015537363" target="_blank" rel="noopener">فرع الزمالك</a><a href="https://www.alaghaegypt.co/ar/select-branch" target="_blank" rel="noopener">الطلب أونلاين</a>
+</div>
+
+<script>
+document.body.classList.add('js');
+const topbar=document.getElementById('topbar');
+const hero=document.querySelector('.hero');
+const chips=[...document.querySelectorAll('.chip')];
+const secs=[...document.querySelectorAll('.sec')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function onScroll(){
+  const past=window.scrollY>hero.offsetHeight-90;
+  topbar.classList.toggle('on',past);
+}
+onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+// scroll spy
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const id=e.target.id;
+      chips.forEach(c=>{
+        const on=c.getAttribute('href')==='#'+id;
+        c.classList.toggle('active',on);
+        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
+          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
+      });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+
+// search
+const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
+document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
+document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
+function filter(t){
+  t=t.trim();
+  let hits=0;
+  secs.forEach(s=>{
+    let n=0;
+    s.querySelectorAll('.item').forEach(it=>{
+      const hit=!t||it.dataset.k.includes(t);
+      it.style.display=hit?'':'none';
+      if(hit)n++;
+    });
+    s.style.display=n?'':'none';
+    hits+=n;
+  });
+  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
+  empty.classList.toggle('on',t&&hits===0);
+}
+q.addEventListener('input',e=>filter(e.target.value));
+</script>
+</body>
+</html>
