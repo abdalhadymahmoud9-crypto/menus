@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فليم برجر · المنيو الرسمي</title>
+<meta name="description" content="منيو فليم برجر: برجر وساندوتشات. الأسعار من صفحة الطلب الرسمية للمطعم بالجنيه المصري.">
+<meta name="theme-color" content="#0f0c0a">
+<meta property="og:title" content="فليم برجر · المنيو الرسمي">
+<meta property="og:description" content="برجر ودجاج مقلي">
+<meta property="og:type" content="restaurant.menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
+  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
+  --maxw:1000px;
+  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700}
+button{font:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
+  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
+.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
+.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
+.topbar.on .brand{color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
+.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
+.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero-grad{position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
+.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
+.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
+.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
+.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
+  border:1px solid transparent;transition:.2s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
+.btn.primary:hover{background:var(--brand-dk)}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- sections ---------- */
+.sec{background:var(--paper);scroll-margin-top:108px}
+.sec.alt{background:var(--band)}
+.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
+.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
+.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
+.item:last-child{border-bottom:0}
+.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
+.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
+.ibody{flex:1;min-width:0}
+.irow{display:flex;align-items:baseline;gap:8px}
+.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
+.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
+.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
+.price.from{font-size:13.5px;color:var(--brand)}
+.price.from i{color:var(--brand);opacity:.7}
+.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
+.vars b{font-weight:600;color:var(--ink)}
+.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.items.dense .item{padding:11px 0}
+.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
+.items.dense .irow h3{font-size:15px}
+
+/* ---------- photo band ---------- */
+.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
+.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
+  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
+@media(min-width:760px){
+  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
+  .band img{aspect-ratio:21/9}
+}
+
+/* ---------- footer ---------- */
+.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
+.foot-in{max-width:var(--maxw);margin:0 auto}
+.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
+.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
+.branches{display:grid;gap:10px}
+@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
+.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
+.branch:hover{background:rgba(255,255,255,.09)}
+.b-name{display:block;font-weight:600;font-size:15px}
+.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
+.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
+  background:var(--brand);padding:9px 14px;border-radius:11px}
+.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+
+/* ---------- order bar ---------- */
+.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08)}
+.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
+.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
+.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+
+/* ---------- search ---------- */
+.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
+  transform:translateY(-105%);transition:transform .22s ease}
+.searchwrap.open{transform:translateY(0)}
+.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
+.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
+.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
+.empty.on{display:block}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .searchwrap{transition:none}
+}
+
+/* ---------- wide ---------- */
+@media(min-width:760px){
+  .sec-in{padding:44px 28px 10px}
+  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
+  .irow h3{font-size:17.5px}
+  .idesc{font-size:13.5px}
+  .strip{gap:12px;padding:0 28px}
+  .hero-in{padding:0 28px 44px}
+  .hero .tag{font-size:17px}
+}
+@media(min-width:1100px){
+  .hero{min-height:600px}
+}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="#top"><span>فليم برجر</span></a>
+    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">برجر</a><a class="chip" href="#s2">دجاج مقلي</a><a class="chip" href="#s3">دجاج مشوي</a><a class="chip" href="#s4">بحريات</a><a class="chip" href="#s5">بطاطا ومقبلات</a><a class="chip" href="#s6">صوصات</a><a class="chip" href="#s7">مشروبات غازية</a></nav>
+</div>
+
+<div class="searchwrap" id="searchwrap">
+  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
+  <button id="qclose">إلغاء</button>
+</div>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="assets/hero.webp" alt="فليم برجر" fetchpriority="high" decoding="async">
+  <div class="hero-grad"></div>
+  <div class="hero-in">
+    <span class="kicker">المنيو الرسمي</span>
+    <h1>فليم برجر</h1>
+    <p class="tag">برجر ودجاج مقلي</p>
+    <div class="hero-meta"><span>أسعار من منيو المطعم الرسمي</span><span>طلب وتوصيل</span><span>برجر وساندوتشات</span></div>
+    <div class="hero-cta"><a class="btn primary" href="https://wa.me/201108894900" target="_blank" rel="noopener">اطلب من الطلبات</a></div>
+  </div>
+</header>
+
+<main id="menu">
+<section class="sec" id="s1" data-sec="برجر"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>برجر</h2></div><span class="cnt">8 أصناف</span></div><ul class="items"><li class="item" data-k="فليم شيز شريحة من اللحم المشوي مع صلصة فليم الخاصة والجبن الأمريكي و شريحة من البصل الرقيق و المخلل مع خبز البرجر الطازج"><div class="thumb"><img src="assets/d00.webp" alt="فليم شيز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فليم شيز</h3><span class="lead"></span><span class="price">13<i>ج.م</i></span></div><p class=idesc>شريحة من اللحم المشوي مع صلصة فليم الخاصة والجبن الأمريكي و شريحة من البصل الرقيق و المخلل مع خبز البرجر الطازج</p></div></li><li class="item" data-k="مشروم برجر شريحة من اللحم المشوي مع طبقة من الفطر المشوي والجبن والمايونيز مع خبز البريوش الطازج"><div class="thumb"><img src="assets/d01.webp" alt="مشروم برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مشروم برجر</h3><span class="lead"></span><span class="price">18<i>ج.م</i></span></div><p class=idesc>شريحة من اللحم المشوي مع طبقة من الفطر المشوي والجبن والمايونيز مع خبز البريوش الطازج</p></div></li><li class="item" data-k="فليم دبل شريحتان من اللحم المشوي مع صلصة فليم الخاصة والجبن الأمريكي و شريحة من البصل الرقيق و المخلل مع خبز البرجر الطازج"><div class="thumb"><img src="assets/d02.webp" alt="فليم دبل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فليم دبل</h3><span class="lead"></span><span class="price">19<i>ج.م</i></span></div><p class=idesc>شريحتان من اللحم المشوي مع صلصة فليم الخاصة والجبن الأمريكي و شريحة من البصل الرقيق و المخلل مع خبز البرجر الطازج</p></div></li><li class="item" data-k="ستيك هاوس شريحة من اللحم المشوي مع شريحة جبن مدخن و مايونيز و شريحة بصل مشوي مع خبز البريوش"><div class="thumb"><img src="assets/d03.webp" alt="ستيك هاوس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ستيك هاوس</h3><span class="lead"></span><span class="price">16<i>ج.م</i></span></div><p class=idesc>شريحة من اللحم المشوي مع شريحة جبن مدخن و مايونيز و شريحة بصل مشوي مع خبز البريوش</p></div></li><li class="item" data-k="جورمت شريحتان من الحم المشوي مع الكتشاب و الخردل وجبن الشيدر مع مخلل و بصل وخبز البريوش"><div class="thumb"><img src="assets/d04.webp" alt="جورمت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جورمت</h3><span class="lead"></span><span class="price">21<i>ج.م</i></span></div><p class=idesc>شريحتان من الحم المشوي مع الكتشاب و الخردل وجبن الشيدر مع مخلل و بصل وخبز البريوش</p></div></li><li class="item" data-k="لايت جلابينو شريحة من اللحم المشوي مع جبن الموزاريلا و طبقة من الهلابينو وخبز البريوش"><div class="thumb"><img src="assets/d05.webp" alt="لايت جلابينو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>لايت جلابينو</h3><span class="lead"></span><span class="price">16<i>ج.م</i></span></div><p class=idesc>شريحة من اللحم المشوي مع جبن الموزاريلا و طبقة من الهلابينو وخبز البريوش</p></div></li><li class="item" data-k="مكس جلابينو شريحتان من اللحم المشوي مع جبن الموزاربلا و طبقتان من الهلابينو وخبز البريوش"><div class="thumb"><img src="assets/d06.webp" alt="مكس جلابينو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكس جلابينو</h3><span class="lead"></span><span class="price">23<i>ج.م</i></span></div><p class=idesc>شريحتان من اللحم المشوي مع جبن الموزاربلا و طبقتان من الهلابينو وخبز البريوش</p></div></li><li class="item" data-k="اكس اكس ال برجر ثلاث شرائح من اللحم المشوي مع ثلاث أنواع من الجبن مع الطماطم والبصل المشوي والمايومستارد وخبز البريوش"><div class="thumb"><img src="assets/d07.webp" alt="اكس اكس ال برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكس اكس ال برجر</h3><span class="lead"></span><span class="price">31<i>ج.م</i></span></div><p class=idesc>ثلاث شرائح من اللحم المشوي مع ثلاث أنواع من الجبن مع الطماطم والبصل المشوي والمايومستارد وخبز البريوش</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="دجاج مقلي"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>دجاج مقلي</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="شرائح دجاج ثلاث/خمس قطع من شرائح الدجاج المقرمشة مع البطاطس"><div class="thumb"><img src="assets/d08.webp" alt="شرائح دجاج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شرائح دجاج</h3><span class="lead"></span><span class="price">16<i>ج.م</i></span></div><p class=idesc>ثلاث/خمس قطع من شرائح الدجاج المقرمشة مع البطاطس</p></div></li><li class="item" data-k="فيليه صدر مقلي شريحة من صدر الدجاج المقرمش مع خبز البرجر و الجبن الأمريكي و الخس"><div class="thumb"><img src="assets/d09.webp" alt="فيليه صدر مقلي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فيليه صدر مقلي</h3><span class="lead"></span><span class="price">16<i>ج.م</i></span></div><p class=idesc>شريحة من صدر الدجاج المقرمش مع خبز البرجر و الجبن الأمريكي و الخس</p></div></li><li class="item" data-k="فيليه فخد مقلي شريحة من فخذ الدجاج المقرمش مع خبز البرجر و الجبن الأمريكي و الخس"><div class="thumb"><img src="assets/d10.webp" alt="فيليه فخد مقلي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فيليه فخد مقلي</h3><span class="lead"></span><span class="price">13<i>ج.م</i></span></div><p class=idesc>شريحة من فخذ الدجاج المقرمش مع خبز البرجر و الجبن الأمريكي و الخس</p></div></li><li class="item" data-k="تويستر شريحتين من الدجاج المقرمش مع الخس والمايونيز وصلصة الجبن ملفوفة بخبز التورتيلا"><div class="thumb"><img src="assets/d11.webp" alt="تويستر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تويستر</h3><span class="lead"></span><span class="price">12<i>ج.م</i></span></div><p class=idesc>شريحتين من الدجاج المقرمش مع الخس والمايونيز وصلصة الجبن ملفوفة بخبز التورتيلا</p></div></li><li class="item" data-k="وجبة نجتس الدجاج [وجبة أطفال] خمس قطع من نجتس الدجاج تقدم مع البطاطا الطازجة و الكاتشب"><div class="thumb"><img src="assets/d12.webp" alt="وجبة نجتس الدجاج [وجبة أطفال]" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة نجتس الدجاج [وجبة أطفال]</h3><span class="lead"></span><span class="price">12<i>ج.م</i></span></div><p class=idesc>خمس قطع من نجتس الدجاج تقدم مع البطاطا الطازجة و الكاتشب</p></div></li><li class="item" data-k="كرانشي ساندويش شرائح الدجاج المقرمشة مع المايونيز والخس والجبن الأمريكي"><div class="thumb"><img src="assets/d13.webp" alt="كرانشي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كرانشي</h3><span class="lead"></span><span class="price">13<i>ج.م</i></span></div><p class=idesc>ساندويش شرائح الدجاج المقرمشة مع المايونيز والخس والجبن الأمريكي</p></div></li></ul></div></section><section class="sec" id="s3" data-sec="دجاج مشوي"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>دجاج مشوي</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="فيليه فخد مشوي فخد دجاج مشوي مع طبقة خس طازج و مايونيز وشريحة جبن أمريكي"><div class="thumb"><img src="assets/d14.webp" alt="فيليه فخد مشوي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فيليه فخد مشوي</h3><span class="lead"></span><span class="price">13<i>ج.م</i></span></div><p class=idesc>فخد دجاج مشوي مع طبقة خس طازج و مايونيز وشريحة جبن أمريكي</p></div></li><li class="item" data-k="فيليه صدر مشوي فليه صدر مشوي مع طبقة خس طازج و مايونيز و شريحة جبن أمريكي"><div class="thumb"><img src="assets/d15.webp" alt="فيليه صدر مشوي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فيليه صدر مشوي</h3><span class="lead"></span><span class="price">16<i>ج.م</i></span></div><p class=idesc>فليه صدر مشوي مع طبقة خس طازج و مايونيز و شريحة جبن أمريكي</p></div></li><li class="item" data-k="شيب اند شيك بطاطا طازجة مع قطع الدجاج المشوي"><div class="thumb"><img src="assets/d16.webp" alt="شيب اند شيك" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شيب اند شيك</h3><span class="lead"></span><span class="price">9<i>ج.م</i></span></div><p class=idesc>بطاطا طازجة مع قطع الدجاج المشوي</p></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="بحريات"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>بحريات</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="ساندويش فيليه سمك ساندويش فليه سمك سيباس مع صلصة البحريات الخاصة و الجبن الامريكي"><div class="thumb"><img src="assets/d17.webp" alt="ساندويش فيليه سمك" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ساندويش فيليه سمك</h3><span class="lead"></span><span class="price">17<i>ج.م</i></span></div><p class=idesc>ساندويش فليه سمك سيباس مع صلصة البحريات الخاصة و الجبن الامريكي</p></div></li><li class="item" data-k="بروستد روبيان الروبيان المغطاة المقلية تقدم مع البطاطس و صلصة البحريات الخاصة"><div class="thumb"><img src="assets/d18.webp" alt="بروستد روبيان" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بروستد روبيان</h3><span class="lead"></span><span class="price">17<i>ج.م</i></span></div><p class=idesc>الروبيان المغطاة المقلية تقدم مع البطاطس و صلصة البحريات الخاصة</p></div></li><li class="item" data-k="ساندويش روبيان ساندويش الروبيان المقلي والمغطى مع صلصة البحريات والجبن الامريكي"><div class="thumb"><img src="assets/d19.webp" alt="ساندويش روبيان" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ساندويش روبيان</h3><span class="lead"></span><span class="price">16<i>ج.م</i></span></div><p class=idesc>ساندويش الروبيان المقلي والمغطى مع صلصة البحريات والجبن الامريكي</p></div></li><li class="item" data-k="تويستر روبيان قطع الروبيان المقلية والمغطاة ملفوفة في خبز التورتيلا مع الخس و الصلصة البحرية"><div class="thumb"><img src="assets/d20.webp" alt="تويستر روبيان" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تويستر روبيان</h3><span class="lead"></span><span class="price">17<i>ج.م</i></span></div><p class=idesc>قطع الروبيان المقلية والمغطاة ملفوفة في خبز التورتيلا مع الخس و الصلصة البحرية</p></div></li><li class="item" data-k="أصابع سمك [وجبة أطفال] اربع قطع من اصابع سمك السيباس المقلية تقدم مع البطاطس الطازج والكاتشب"><div class="thumb"><img src="assets/d21.webp" alt="أصابع سمك [وجبة أطفال]" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>أصابع سمك [وجبة أطفال]</h3><span class="lead"></span><span class="price">17<i>ج.م</i></span></div><p class=idesc>اربع قطع من اصابع سمك السيباس المقلية تقدم مع البطاطس الطازج والكاتشب</p></div></li><li class="item" data-k="كرانشي سمك ساندويش أصابع السمك المقرمشة مع صلصة البحريات والخس والجبن الأمريكي"><div class="thumb"><img src="assets/d22.webp" alt="كرانشي سمك" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كرانشي سمك</h3><span class="lead"></span><span class="price">17<i>ج.م</i></span></div><p class=idesc>ساندويش أصابع السمك المقرمشة مع صلصة البحريات والخس والجبن الأمريكي</p></div></li></ul></div></section><section class="sec" id="s5" data-sec="بطاطا ومقبلات"><div class="sec-in"><div class="sec-head"><div><span class="num">05</span><h2>بطاطا ومقبلات</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="صحن بطاطس فرش كت صحن بطاطس طازج مقلي"><div class="thumb"><img src="assets/d23.webp" alt="صحن بطاطس فرش كت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صحن بطاطس فرش كت</h3><span class="lead"></span><span class="price">7<i>ج.م</i></span></div><p class=idesc>صحن بطاطس طازج مقلي</p></div></li><li class="item" data-k="أصابع جبن ثلاث حبات من اصابع جبن الموزاريلا المقلية"><div class="thumb"><img src="assets/d24.webp" alt="أصابع جبن" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>أصابع جبن</h3><span class="lead"></span><span class="price">11<i>ج.م</i></span></div><p class=idesc>ثلاث حبات من اصابع جبن الموزاريلا المقلية</p></div></li><li class="item" data-k="أصابع هلبينو خمس حبات اصابع جبن محشية بالهلابينو"><div class="thumb"><img src="assets/d25.webp" alt="أصابع هلبينو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>أصابع هلبينو</h3><span class="lead"></span><span class="price">10<i>ج.م</i></span></div><p class=idesc>خمس حبات اصابع جبن محشية بالهلابينو</p></div></li><li class="item" data-k="بطاطس تشنكي بطاطس سميك ومقرمش"><div class="thumb"><img src="assets/d26.webp" alt="بطاطس تشنكي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بطاطس تشنكي</h3><span class="lead"></span><span class="price">12<i>ج.م</i></span></div><p class=idesc>بطاطس سميك ومقرمش</p></div></li></ul></div></section><section class="sec alt" id="s6" data-sec="صوصات"><div class="sec-in"><div class="sec-head"><div><span class="num">06</span><h2>صوصات</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="رانش صوص صلصة فليم الخاصة"><div class="thumb"><img src="assets/d27.webp" alt="رانش صوص" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>رانش صوص</h3><span class="lead"></span><span class="price">1<i>ج.م</i></span></div><p class=idesc>صلصة فليم الخاصة</p></div></li><li class="item" data-k="هلابينو صوص صلصة فلفل الهلابينو"><div class="thumb"><img src="assets/d28.webp" alt="هلابينو صوص" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>هلابينو صوص</h3><span class="lead"></span><span class="price">1<i>ج.م</i></span></div><p class=idesc>صلصة فلفل الهلابينو</p></div></li><li class="item" data-k="شيبلوتي صوص صلصة الجلابينو المدخن الحارة"><div class="thumb"><img src="assets/d29.webp" alt="شيبلوتي صوص" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شيبلوتي صوص</h3><span class="lead"></span><span class="price">1<i>ج.م</i></span></div><p class=idesc>صلصة الجلابينو المدخن الحارة</p></div></li></ul></div></section><section class="sec" id="s7" data-sec="مشروبات غازية"><div class="sec-in"><div class="sec-head"><div><span class="num">07</span><h2>مشروبات غازية</h2></div><span class="cnt">7 أصناف</span></div><ul class="items"><li class="item" data-k="كينزا ليمون 250ملل مشروب غازي"><div class="thumb"><img src="assets/d30.webp" alt="كينزا ليمون 250ملل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كينزا ليمون 250ملل</h3><span class="lead"></span><span class="price ask">1.5</span></div><p class=idesc>مشروب غازي</p></div></li><li class="item" data-k="كينزا برتقال 250ملل مشروب غازي"><div class="thumb"><img src="assets/d31.webp" alt="كينزا برتقال 250ملل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كينزا برتقال 250ملل</h3><span class="lead"></span><span class="price ask">1.5</span></div><p class=idesc>مشروب غازي</p></div></li><li class="item" data-k="كينزا حمضيات 250ملل مشروب غازي"><div class="thumb"><img src="assets/d32.webp" alt="كينزا حمضيات 250ملل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كينزا حمضيات 250ملل</h3><span class="lead"></span><span class="price ask">1.5</span></div><p class=idesc>مشروب غازي</p></div></li><li class="item" data-k="كينزا رمان 250ملل مشروب غازي"><div class="thumb"><img src="assets/d33.webp" alt="كينزا رمان 250ملل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كينزا رمان 250ملل</h3><span class="lead"></span><span class="price ask">1.5</span></div><p class=idesc>مشروب غازي</p></div></li><li class="item" data-k="كينزا توت بري 250ملل مشروب غازي"><div class="thumb"><img src="assets/d34.webp" alt="كينزا توت بري 250ملل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كينزا توت بري 250ملل</h3><span class="lead"></span><span class="price ask">1.5</span></div><p class=idesc>مشروب غازي</p></div></li><li class="item" data-k="كينزا كولا دايت 250ملل مشروب غازي"><div class="thumb"><img src="assets/d35.webp" alt="كينزا كولا دايت 250ملل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كينزا كولا دايت 250ملل</h3><span class="lead"></span><span class="price ask">1.5</span></div><p class=idesc>مشروب غازي</p></div></li><li class="item" data-k="كينزا ليمون دايت 250ملل مشروب غازي"><div class="thumb"><img src="assets/d36.webp" alt="كينزا ليمون دايت 250ملل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كينزا ليمون دايت 250ملل</h3><span class="lead"></span><span class="price ask">1.5</span></div><p class=idesc>مشروب غازي</p></div></li></ul></div></section>
+<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
+</main>
+
+<footer class="foot" id="order">
+  <div class="foot-in">
+    <h2>اطلب من فليم برجر</h2>
+    <p class="sub">الطلب والتوصيل على رقم المطعم.</p>
+    <div class="branches"><a class="branch" href="https://wa.me/201108894900" target="_blank" rel="noopener"><span class="b-name">فرع الطلبات</span><span class="b-addr">خدمة توصيل المطعم</span><span class="b-cta">اطلب على واتساب <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
+    <p class="note">الأسعار وأسماء الأصناف منقولة من صفحة الطلب الرسمية للمطعم بالجنيه المصري وقابلة للتغيير منه. صور الأصناف من المطعم نفسه.</p>
+  </div>
+</footer>
+
+<div class="orderbar">
+  <span class="lbl">اتصل للطلب</span>
+  <a href="https://wa.me/201108894900" target="_blank" rel="noopener">الطلبات</a>
+</div>
+
+<script>
+document.body.classList.add('js');
+const topbar=document.getElementById('topbar');
+const hero=document.querySelector('.hero');
+const chips=[...document.querySelectorAll('.chip')];
+const secs=[...document.querySelectorAll('.sec')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function onScroll(){
+  const past=window.scrollY>hero.offsetHeight-90;
+  topbar.classList.toggle('on',past);
+}
+onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+// scroll spy
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const id=e.target.id;
+      chips.forEach(c=>{
+        const on=c.getAttribute('href')==='#'+id;
+        c.classList.toggle('active',on);
+        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
+          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
+      });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+
+// search
+const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
+document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
+document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
+function filter(t){
+  t=t.trim();
+  let hits=0;
+  secs.forEach(s=>{
+    let n=0;
+    s.querySelectorAll('.item').forEach(it=>{
+      const hit=!t||it.dataset.k.includes(t);
+      it.style.display=hit?'':'none';
+      if(hit)n++;
+    });
+    s.style.display=n?'':'none';
+    hits+=n;
+  });
+  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
+  empty.classList.toggle('on',t&&hits===0);
+}
+q.addEventListener('input',e=>filter(e.target.value));
+</script>
+</body>
+</html>

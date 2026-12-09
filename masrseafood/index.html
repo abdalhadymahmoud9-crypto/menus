@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مصر سي فود · المنيو الرسمي</title>
+<meta name="description" content="منيو مصر سي فود: أسماك طازة بالكيلو، فيليه، وبوكسات جاهزة بسعر واحد. الأسعار من الموقع الرسمي masrseafood.com بالجنيه المصري.">
+<meta name="theme-color" content="#0f0c0a">
+<meta property="og:title" content="مصر سي فود · المنيو الرسمي">
+<meta property="og:description" content="سمك طازة بسعر الميزان">
+<meta property="og:type" content="restaurant.menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
+  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
+  --maxw:1000px;
+  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700}
+button{font:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
+  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
+.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
+.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
+.topbar.on .brand{color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
+.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
+.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero-grad{position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
+.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
+.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
+.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
+.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
+  border:1px solid transparent;transition:.2s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
+.btn.primary:hover{background:var(--brand-dk)}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- sections ---------- */
+.sec{background:var(--paper);scroll-margin-top:108px}
+.sec.alt{background:var(--band)}
+.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
+.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
+.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
+.item:last-child{border-bottom:0}
+.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
+.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
+.ibody{flex:1;min-width:0}
+.irow{display:flex;align-items:baseline;gap:8px}
+.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
+.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
+.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
+.price.from{font-size:13.5px;color:var(--brand)}
+.price.from i{color:var(--brand);opacity:.7}
+.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
+.vars b{font-weight:600;color:var(--ink)}
+.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.items.dense .item{padding:11px 0}
+.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
+.items.dense .irow h3{font-size:15px}
+
+/* ---------- photo band ---------- */
+.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
+.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
+  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
+@media(min-width:760px){
+  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
+  .band img{aspect-ratio:21/9}
+}
+
+/* ---------- footer ---------- */
+.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
+.foot-in{max-width:var(--maxw);margin:0 auto}
+.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
+.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
+.branches{display:grid;gap:10px}
+@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
+.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
+.branch:hover{background:rgba(255,255,255,.09)}
+.b-name{display:block;font-weight:600;font-size:15px}
+.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
+.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
+  background:var(--brand);padding:9px 14px;border-radius:11px}
+.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+
+/* ---------- order bar ---------- */
+.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08)}
+.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
+.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
+.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+
+/* ---------- search ---------- */
+.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
+  transform:translateY(-105%);transition:transform .22s ease}
+.searchwrap.open{transform:translateY(0)}
+.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
+.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
+.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
+.empty.on{display:block}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .searchwrap{transition:none}
+}
+
+/* ---------- wide ---------- */
+@media(min-width:760px){
+  .sec-in{padding:44px 28px 10px}
+  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
+  .irow h3{font-size:17.5px}
+  .idesc{font-size:13.5px}
+  .strip{gap:12px;padding:0 28px}
+  .hero-in{padding:0 28px 44px}
+  .hero .tag{font-size:17px}
+}
+@media(min-width:1100px){
+  .hero{min-height:600px}
+}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="#top"><span>مصر سي فود</span></a>
+    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">أسماك طازة بالكيلو</a><a class="chip" href="#s2">فيليه</a></nav>
+</div>
+
+<div class="searchwrap" id="searchwrap">
+  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
+  <button id="qclose">إلغاء</button>
+</div>
+
+<header class="hero" id="top">
+  <img class="hero-img" src="assets/hero.webp" alt="مصر سي فود" fetchpriority="high" decoding="async">
+  <div class="hero-grad"></div>
+  <div class="hero-in">
+    <span class="kicker">المنيو الرسمي</span>
+    <h1>مصر سي فود</h1>
+    <p class="tag">سمك طازة بسعر الميزان</p>
+    <div class="hero-meta"><span>توصيل داخل القاهرة الكبرى</span><span>أسعار من الموقع الرسمي</span><span>سمك وفيليه</span></div>
+    <div class="hero-cta"><a class="btn primary" href="https://wa.me/201037527275" target="_blank" rel="noopener">اطلب من التوصيل</a></div>
+  </div>
+</header>
+
+<main id="menu">
+<section class="sec" id="s1" data-sec="أسماك طازة بالكيلو"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>أسماك طازة بالكيلو</h2></div><span class="cnt">47 أصناف</span></div><ul class="items"><li class="item" data-k="أخطبوط أخطبوط ينظف على طلبك، للشوي أو الطواجن على الطريقة البحرية."><div class="thumb"><img src="assets/d00.webp" alt="أخطبوط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>أخطبوط</h3><span class="lead"></span><span class="price">800<i>ج.م</i></span></div><p class=idesc>أخطبوط ينظف على طلبك، للشوي أو الطواجن على الطريقة البحرية.</p></div></li><li class="item" data-k="استاكوزا ملكة السفرة البحرية، للمشاوي الفاخرة والعزومات اللي تتفتكر."><div class="thumb"><img src="assets/d01.webp" alt="استاكوزا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>استاكوزا</h3><span class="lead"></span><span class="price">2200<i>ج.م</i></span></div><p class=idesc>ملكة السفرة البحرية، للمشاوي الفاخرة والعزومات اللي تتفتكر.</p></div></li><li class="item" data-k="بلح البحر بلح بحر لطاجن بلح البحر والمكرونة البحرية والشوربة."><div class="thumb"><img src="assets/d02.webp" alt="بلح البحر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بلح البحر</h3><span class="lead"></span><span class="price">430<i>ج.م</i></span></div><p class=idesc>بلح بحر لطاجن بلح البحر والمكرونة البحرية والشوربة.</p></div></li><li class="item" data-k="جمبري جامبو ١٠/٢٠ أصغر بشوية من الجامبو ٨/١٢ وأوفر، للشوي على الفحم والعزومات. يتوزن قبل التقشير."><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جمبري جامبو ١٠/٢٠</h3><span class="lead"></span><span class="price">1600<i>ج.م</i></span></div><p class=idesc>أصغر بشوية من الجامبو ٨/١٢ وأوفر، للشوي على الفحم والعزومات. يتوزن قبل التقشير.</p></div></li><li class="item" data-k="جمبري جامبو ٨/١٢ أكبر مقاس، للشوي الفاخر والعزومات. يتوزن قبل التقشير."><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جمبري جامبو ٨/١٢</h3><span class="lead"></span><span class="price">2100<i>ج.م</i></span></div><p class=idesc>أكبر مقاس، للشوي الفاخر والعزومات. يتوزن قبل التقشير.</p></div></li><li class="item" data-k="جمبري سويسي سوبر جامبو ٦/١٢ أكبر جمبري في السوق: من ٦ لـ ١٢ حبة بس في الكيلو، صيد بحري من السويس. للشوي الفاخر والعزومات الكبيرة. يتوزن قبل التقشير."><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جمبري سويسي سوبر جامبو ٦/١٢</h3><span class="lead"></span><span class="price">2850<i>ج.م</i></span></div><p class=idesc>أكبر جمبري في السوق: من ٦ لـ ١٢ حبة بس في الكيلو، صيد بحري من السويس. للشوي الفاخر والعزومات الكبيرة. يتوزن قبل التقشير.</p></div></li><li class="item" data-k="جمبري صغير ٥٠/٦٠ للأرز والطواجن والشوربة، طعم حلو وسعر مناسب. يتوزن قبل التقشير."><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جمبري صغير ٥٠/٦٠</h3><span class="lead"></span><span class="price">470<i>ج.م</i></span></div><p class=idesc>للأرز والطواجن والشوربة، طعم حلو وسعر مناسب. يتوزن قبل التقشير.</p></div></li><li class="item" data-k="جمبري قزاز سويسي ٢٠/٣٠ الجمبري القزاز السويسي الأصلي، صيد بحري بقشرة لامعة وطعم بحري غني. للشوي والطواجن. يتوزن قبل التقشير."><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جمبري قزاز سويسي ٢٠/٣٠</h3><span class="lead"></span><span class="price">2050<i>ج.م</i></span></div><p class=idesc>الجمبري القزاز السويسي الأصلي، صيد بحري بقشرة لامعة وطعم بحري غني. للشوي والطواجن. يتوزن قبل التقشير.</p></div></li><li class="item" data-k="جمبري كبير ٢٠/٣٠ جمبري بحري كبير للشوي والطواجن. يتوزن قبل التقشير."><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جمبري كبير ٢٠/٣٠</h3><span class="lead"></span><span class="price">800<i>ج.م</i></span></div><p class=idesc>جمبري بحري كبير للشوي والطواجن. يتوزن قبل التقشير.</p></div></li><li class="item" data-k="جمبري متوسط صغير ٤٠/٥٠ مقاس عملي للطواجن والشوربة والصلصة، أوفر من الوسط وطعمه زيه. يتوزن قبل التقشير."><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جمبري متوسط صغير ٤٠/٥٠</h3><span class="lead"></span><span class="price">600<i>ج.م</i></span></div><p class=idesc>مقاس عملي للطواجن والشوربة والصلصة، أوفر من الوسط وطعمه زيه. يتوزن قبل التقشير.</p></div></li><li class="item" data-k="جمبري وسط ٣٠/٤٠ مقاس مثالي للأرز والمكرونة والشوربة. يتوزن قبل التقشير."><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جمبري وسط ٣٠/٤٠</h3><span class="lead"></span><span class="price">720<i>ج.م</i></span></div><p class=idesc>مقاس مثالي للأرز والمكرونة والشوربة. يتوزن قبل التقشير.</p></div></li><li class="item" data-k="جندوفلي جندوفلي بيتغسل كويس، لطاجن الجندوفلي والمكرونة البحرية."><div class="thumb"><img src="assets/d03.webp" alt="جندوفلي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جندوفلي</h3><span class="lead"></span><span class="price">330<i>ج.م</i></span></div><p class=idesc>جندوفلي بيتغسل كويس، لطاجن الجندوفلي والمكرونة البحرية.</p></div></li><li class="item" data-k="سبيط سمك سبيط طازج بحبره، لطبق سبيط أسود بالأرز أو مقلي مقرمش."><div class="thumb"><img src="assets/d04.webp" alt="سبيط سمك" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سبيط سمك</h3><span class="lead"></span><span class="price">630<i>ج.م</i></span></div><p class=idesc>سبيط طازج بحبره، لطبق سبيط أسود بالأرز أو مقلي مقرمش.</p></div></li><li class="item" data-k="سمك بربون أبو سلطان أكبر وأغلى درجات البربوني، حبته أكبر ولحمه أغنى. أحلى ما يكون مقلي مقرمش أو على الفحم."><div class="thumb"><img src="assets/d05.webp" alt="سمك بربون أبو سلطان" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك بربون أبو سلطان</h3><span class="lead"></span><span class="price">700<i>ج.م</i></span></div><p class=idesc>أكبر وأغلى درجات البربوني، حبته أكبر ولحمه أغنى. أحلى ما يكون مقلي مقرمش أو على الفحم.</p></div></li><li class="item" data-k="سمك بربوني سمكة صغيرة غالية المقام، طعمها غني، أحلى ما تكون مقلية مقرمشة."><div class="thumb"><img src="assets/d06.webp" alt="سمك بربوني" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك بربوني</h3><span class="lead"></span><span class="price">500<i>ج.م</i></span></div><p class=idesc>سمكة صغيرة غالية المقام، طعمها غني، أحلى ما تكون مقلية مقرمشة.</p></div></li><li class="item" data-k="سمك بلاميطة سمكة كبيرة من عيلة التونة، لحمها أحمر متماسك وطعمها قوي. أحلى ما فيها إنها تتقطع شرائح ستيك وتتشوى على الفحم."><div class="thumb"><img src="assets/d07.webp" alt="سمك بلاميطة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك بلاميطة</h3><span class="lead"></span><span class="price">220<i>ج.م</i></span></div><p class=idesc>سمكة كبيرة من عيلة التونة، لحمها أحمر متماسك وطعمها قوي. أحلى ما فيها إنها تتقطع شرائح ستيك وتتشوى على الفحم.</p></div></li><li class="item" data-k="سمك بلطي سمكة البيت الأولى في مصر. لحم أبيض طري، تحبها مقلية أو مشوية على الفحم."><div class="thumb"><img src="assets/d08.webp" alt="سمك بلطي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك بلطي</h3><span class="lead"></span><span class="price">135<i>ج.م</i></span></div><p class=idesc>سمكة البيت الأولى في مصر. لحم أبيض طري، تحبها مقلية أو مشوية على الفحم.</p></div></li><li class="item" data-k="سمك بوري نجم الشوي على الفحم، بيستوي طري وعمره ما بينشف."><div class="thumb"><img src="assets/d09.webp" alt="سمك بوري" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك بوري</h3><span class="lead"></span><span class="price">295<i>ج.م</i></span></div><p class=idesc>نجم الشوي على الفحم، بيستوي طري وعمره ما بينشف.</p></div></li><li class="item" data-k="سمك بياض بلدي سمكة نيلية بلدي من غير قشر، لحمها أبيض طري وشوكها قليل. أحلى ما تكون في الصينية بالبصل والطماطم أو شرائح مقلية."><div class="thumb"><img src="assets/d10.webp" alt="سمك بياض بلدي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك بياض بلدي</h3><span class="lead"></span><span class="price">270<i>ج.م</i></span></div><p class=idesc>سمكة نيلية بلدي من غير قشر، لحمها أبيض طري وشوكها قليل. أحلى ما تكون في الصينية بالبصل والطماطم أو شرائح مقلية.</p></div></li><li class="item" data-k="سمك دنيس من أرقى أسماك البحر المتوسط. لحم ناعم وطعم نظيف، يليق بالشوي والفرن."><div class="thumb"><img src="assets/d11.webp" alt="سمك دنيس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك دنيس</h3><span class="lead"></span><span class="price">1000<i>ج.م</i></span></div><p class=idesc>من أرقى أسماك البحر المتوسط. لحم ناعم وطعم نظيف، يليق بالشوي والفرن.</p></div></li><li class="item" data-k="سمك سردين سردين للشوي على الفحم أو القلي، طعم البحر على أصوله."><div class="thumb"><img src="assets/d12.webp" alt="سمك سردين" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك سردين</h3><span class="lead"></span><span class="price">280<i>ج.م</i></span></div><p class=idesc>سردين للشوي على الفحم أو القلي، طعم البحر على أصوله.</p></div></li><li class="item" data-k="سمك سردين جامبو أكبر درجات السردين، حبته أكبر ولحمه أكتر. أحلى ما يكون على الفحم، وبيتقلي كمان بالدقيق."><div class="thumb"><img src="assets/d13.webp" alt="سمك سردين جامبو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك سردين جامبو</h3><span class="lead"></span><span class="price">360<i>ج.م</i></span></div><p class=idesc>أكبر درجات السردين، حبته أكبر ولحمه أكتر. أحلى ما يكون على الفحم، وبيتقلي كمان بالدقيق.</p></div></li><li class="item" data-k="سمك سلمون نرويجي سلمون وارد من النرويج، فيليه أو ستيك على طلبك. غني بالأوميجا ٣."><div class="thumb"><img src="assets/d14.webp" alt="سمك سلمون نرويجي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك سلمون نرويجي</h3><span class="lead"></span><span class="price">1075<i>ج.م</i></span></div><p class=idesc>سلمون وارد من النرويج، فيليه أو ستيك على طلبك. غني بالأوميجا ٣.</p></div></li><li class="item" data-k="سمك شريفة من أفخم أسماك البحر الأحمر وقريبة الناجل، لونها أحمر منقط ولحمها كثيف بيستوي بسرعة. سمكة عزومات على الفحم أو في الفرن."><div class="thumb"><img src="assets/d15.webp" alt="سمك شريفة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك شريفة</h3><span class="lead"></span><span class="price">1285<i>ج.م</i></span></div><p class=idesc>من أفخم أسماك البحر الأحمر وقريبة الناجل، لونها أحمر منقط ولحمها كثيف بيستوي بسرعة. سمكة عزومات على الفحم أو في الفرن.</p></div></li><li class="item" data-k="سمك شعور من أسماك البحر الأحمر المحبوبة، لحم أبيض حلو للشوي والصينية."><div class="thumb"><img src="assets/d16.webp" alt="سمك شعور" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك شعور</h3><span class="lead"></span><span class="price">590<i>ج.م</i></span></div><p class=idesc>من أسماك البحر الأحمر المحبوبة، لحم أبيض حلو للشوي والصينية.</p></div></li><li class="item" data-k="سمك قاروص سمكة المطاعم الكبيرة. لحم أبيض متماسك يستحمل الشوي والفرن والصينية."><div class="thumb"><img src="assets/d17.webp" alt="سمك قاروص" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك قاروص</h3><span class="lead"></span><span class="price">1040<i>ج.م</i></span></div><p class=idesc>سمكة المطاعم الكبيرة. لحم أبيض متماسك يستحمل الشوي والفرن والصينية.</p></div></li><li class="item" data-k="سمك قشر بياض ملك أسماك النيل. لحم أبيض سميك من غير شوك كتير، ممتاز فيليه أو ستيك."><div class="thumb"><img src="assets/d18.webp" alt="سمك قشر بياض" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك قشر بياض</h3><span class="lead"></span><span class="price">315<i>ج.م</i></span></div><p class=idesc>ملك أسماك النيل. لحم أبيض سميك من غير شوك كتير، ممتاز فيليه أو ستيك.</p></div></li><li class="item" data-k="سمك لوت سمكة كبيرة لحمها أبيض متماسك ودهنها قليل، طعمها خفيف ونضيف. بتتقطع فيليه وستيك كويس جدًا، وحلوة في الصينية وعلى الفحم."><div class="thumb"><img src="assets/d19.webp" alt="سمك لوت" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك لوت</h3><span class="lead"></span><span class="price">460<i>ج.م</i></span></div><p class=idesc>سمكة كبيرة لحمها أبيض متماسك ودهنها قليل، طعمها خفيف ونضيف. بتتقطع فيليه وستيك كويس جدًا، وحلوة في الصينية وعلى الفحم.</p></div></li><li class="item" data-k="سمك ماكريل مستورد ماكريل مستورد، سمكة دهنية غنية بالأوميجا ٣، لحمها غامق وطعمها قوي. أحلى ما تكون على الفحم أو في الفرن بالليمون والتوم."><div class="thumb"><img src="assets/d20.webp" alt="سمك ماكريل مستورد" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك ماكريل مستورد</h3><span class="lead"></span><span class="price">450<i>ج.م</i></span></div><p class=idesc>ماكريل مستورد، سمكة دهنية غنية بالأوميجا ٣، لحمها غامق وطعمها قوي. أحلى ما تكون على الفحم أو في الفرن بالليمون والتوم.</p></div></li><li class="item" data-k="سمك مرجان أبو نظارة من أجمل أسماك الشوي، لحم أبيض سميك وطعم غني، وبيسموه كمان أبو شرارة. سمكة عزومات على الفحم."><div class="thumb"><img src="assets/d21.webp" alt="سمك مرجان أبو نظارة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك مرجان أبو نظارة</h3><span class="lead"></span><span class="price">455<i>ج.م</i></span></div><p class=idesc>من أجمل أسماك الشوي، لحم أبيض سميك وطعم غني، وبيسموه كمان أبو شرارة. سمكة عزومات على الفحم.</p></div></li><li class="item" data-k="سمك مرجان سويسي مرجان بحري من سوق السويس، لحمه متماسك وطعمه حلو. يليق بالشوي على الفحم والفرن."><div class="thumb"><img src="assets/d22.webp" alt="سمك مرجان سويسي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك مرجان سويسي</h3><span class="lead"></span><span class="price">600<i>ج.م</i></span></div><p class=idesc>مرجان بحري من سوق السويس، لحمه متماسك وطعمه حلو. يليق بالشوي على الفحم والفرن.</p></div></li><li class="item" data-k="سمك مكرونة سمكة شعبية محبوبة، لحمها أبيض وطري، مشهورة مقلية بالدقيق."><div class="thumb"><img src="assets/d23.webp" alt="سمك مكرونة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك مكرونة</h3><span class="lead"></span><span class="price">325<i>ج.م</i></span></div><p class=idesc>سمكة شعبية محبوبة، لحمها أبيض وطري، مشهورة مقلية بالدقيق.</p></div></li><li class="item" data-k="سمك مكرونة سويسي بيضاء المكرونة البيضاء السويسي، الدرجة اللي السوق بيطلبها بالاسم. لحم أبيض طري، مشهورة مقلية بالدقيق."><div class="thumb"><img src="assets/d24.webp" alt="سمك مكرونة سويسي بيضاء" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك مكرونة سويسي بيضاء</h3><span class="lead"></span><span class="price">360<i>ج.م</i></span></div><p class=idesc>المكرونة البيضاء السويسي، الدرجة اللي السوق بيطلبها بالاسم. لحم أبيض طري، مشهورة مقلية بالدقيق.</p></div></li><li class="item" data-k="سمك موسى صغير لحم أبيض ناعم وخفيف من غير شوك كتير، من أحلى الأسماك للقلي."><div class="thumb"><img src="assets/d25.webp" alt="سمك موسى صغير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك موسى صغير</h3><span class="lead"></span><span class="price">750<i>ج.م</i></span></div><p class=idesc>لحم أبيض ناعم وخفيف من غير شوك كتير، من أحلى الأسماك للقلي.</p></div></li><li class="item" data-k="سمك موسى وسط سمك موسى بالمقاس الوسط، لحم أبيض ناعم وخفيف من غير شوك كتير. حلو مقلي وكمان في الفرن."><div class="thumb"><img src="assets/d26.webp" alt="سمك موسى وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك موسى وسط</h3><span class="lead"></span><span class="price">930<i>ج.م</i></span></div><p class=idesc>سمك موسى بالمقاس الوسط، لحم أبيض ناعم وخفيف من غير شوك كتير. حلو مقلي وكمان في الفرن.</p></div></li><li class="item" data-k="سمك ناجل من أفخم وأغلى أسماك البحر الأحمر: أحمر بنقط زرقا، ولحمه أبيض متماسك وحلو. سمكة العزومات الكبيرة، على الفحم أو في الفرن أو صيادية."><div class="thumb"><img src="assets/d27.webp" alt="سمك ناجل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك ناجل</h3><span class="lead"></span><span class="price">1145<i>ج.م</i></span></div><p class=idesc>من أفخم وأغلى أسماك البحر الأحمر: أحمر بنقط زرقا، ولحمه أبيض متماسك وحلو. سمكة العزومات الكبيرة، على الفحم أو في الفرن أو صيادية.</p></div></li><li class="item" data-k="سمك هامور هامور، الوقار الكبير المنقط بالبرتقالي، لحمه أبيض سميك ومتماسك. سمكة الصيادية والصينية والستيك، وبيتقطع فيليه من غير شوك."><div class="thumb"><img src="assets/d28.webp" alt="سمك هامور" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك هامور</h3><span class="lead"></span><span class="price">830<i>ج.م</i></span></div><p class=idesc>هامور، الوقار الكبير المنقط بالبرتقالي، لحمه أبيض سميك ومتماسك. سمكة الصيادية والصينية والستيك، وبيتقطع فيليه من غير شوك.</p></div></li><li class="item" data-k="سمك وقار من أفخم أسماك البحر. لحم أبيض سميك يليق بالصينية والفيليه."><div class="thumb"><img src="assets/d29.webp" alt="سمك وقار" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك وقار</h3><span class="lead"></span><span class="price">830<i>ج.م</i></span></div><p class=idesc>من أفخم أسماك البحر. لحم أبيض سميك يليق بالصينية والفيليه.</p></div></li><li class="item" data-k="سمك وقار سويسي وقار بحري من سوق السويس بالمقاس الوسط، لحم أبيض سميك يليق بالصينية والفيليه والستيك."><div class="thumb"><img src="assets/d30.webp" alt="سمك وقار سويسي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمك وقار سويسي</h3><span class="lead"></span><span class="price">875<i>ج.م</i></span></div><p class=idesc>وقار بحري من سوق السويس بالمقاس الوسط، لحم أبيض سميك يليق بالصينية والفيليه والستيك.</p></div></li><li class="item" data-k="كابوريا دكر كبيرة كابوريا دكر بالمقاس الكبير، كلابات أكبر ولحم أكتر فيها، وسعرها أوفر من المبطرخة. للطاجن والشوربة."><div class="thumb"><img src="assets/d31.webp" alt="كابوريا دكر كبيرة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كابوريا دكر كبيرة</h3><span class="lead"></span><span class="price">450<i>ج.م</i></span></div><p class=idesc>كابوريا دكر بالمقاس الكبير، كلابات أكبر ولحم أكتر فيها، وسعرها أوفر من المبطرخة. للطاجن والشوربة.</p></div></li><li class="item" data-k="كابوريا صغيرة المقاس الصغير، أوفر مقاس للشوربة اللي الكابوريا فيها بتدي طعم البحر."><div class="thumb"><img src="assets/d32.webp" alt="كابوريا صغيرة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كابوريا صغيرة</h3><span class="lead"></span><span class="price">180<i>ج.م</i></span></div><p class=idesc>المقاس الصغير، أوفر مقاس للشوربة اللي الكابوريا فيها بتدي طعم البحر.</p></div></li><li class="item" data-k="كابوريا كبيرة أكبر مقاس، لحمه أكتر ويستاهل الطاجن والشوي، ويتقدم على السفرة."><div class="thumb"><img src="assets/d33.webp" alt="كابوريا كبيرة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كابوريا كبيرة</h3><span class="lead"></span><span class="price">560<i>ج.م</i></span></div><p class=idesc>أكبر مقاس، لحمه أكتر ويستاهل الطاجن والشوي، ويتقدم على السفرة.</p></div></li><li class="item" data-k="كابوريا وسط كابوريا لشوربة وطواجن بطعم البحر كله."><div class="thumb"><img src="assets/d34.webp" alt="كابوريا وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كابوريا وسط</h3><span class="lead"></span><span class="price">350<i>ج.م</i></span></div><p class=idesc>كابوريا لشوربة وطواجن بطعم البحر كله.</p></div></li><li class="item" data-k="كاليماري كاليماري طازج ينظف ويقطع على طلبك، للقلي المقرمش أو الشوي."><div class="thumb"><img src="assets/d35.webp" alt="كاليماري" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كاليماري</h3><span class="lead"></span><span class="price">470<i>ج.م</i></span></div><p class=idesc>كاليماري طازج ينظف ويقطع على طلبك، للقلي المقرمش أو الشوي.</p></div></li><li class="item" data-k="كاليماري كبير المقاس الكبير من الكاليماري، حلقات أعرض وأسمك، للقلي المقرمش أو الشوي أو المحشي. ينظف ويتقطع على طلبك."><div class="thumb"><img src="assets/d36.webp" alt="كاليماري كبير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كاليماري كبير</h3><span class="lead"></span><span class="price">620<i>ج.م</i></span></div><p class=idesc>المقاس الكبير من الكاليماري، حلقات أعرض وأسمك، للقلي المقرمش أو الشوي أو المحشي. ينظف ويتقطع على طلبك.</p></div></li><li class="item" data-k="محار محار طازج مقفول القوقعة، للشوي على الفحم أو السلق لحد ما يفتح."><div class="thumb"><img src="assets/d37.webp" alt="محار" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>محار</h3><span class="lead"></span><span class="price">320<i>ج.م</i></span></div><p class=idesc>محار طازج مقفول القوقعة، للشوي على الفحم أو السلق لحد ما يفتح.</p></div></li><li class="item" data-k="ميكس شوربة سي فود ميكس سي فود للشوربة بالكيلو: جمبري، جندوفلي، سبيط، كابوريا وفيليه. اختار اللي يدخل شوربتك، والسعر واحد للكيلو مهما اخترت."><div class="thumb"><img src="assets/d38.webp" alt="ميكس شوربة سي فود" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ميكس شوربة سي فود</h3><span class="lead"></span><span class="price">600<i>ج.م</i></span></div><p class=idesc>ميكس سي فود للشوربة بالكيلو: جمبري، جندوفلي، سبيط، كابوريا وفيليه. اختار اللي يدخل شوربتك، والسعر واحد للكيلو مهما اخترت.</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="فيليه"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>فيليه</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="فيليه بلطي بلدي فيليه بلطي بلدي جاهز، لحم أبيض طري من غير شوك. بيتوزن فيليه صافي، وممتاز للقلي والبانيه والصينية."><div class="thumb"><img src="assets/d39.webp" alt="فيليه بلطي بلدي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فيليه بلطي بلدي</h3><span class="lead"></span><span class="price">350<i>ج.م</i></span></div><p class=idesc>فيليه بلطي بلدي جاهز، لحم أبيض طري من غير شوك. بيتوزن فيليه صافي، وممتاز للقلي والبانيه والصينية.</p></div></li><li class="item" data-k="فيليه قشر بياض كبير فيليه قشر بياض جاهز بالمقاس الكبير، شرايح أعرض وأسمك من غير شوك. بيتوزن فيليه صافي، ويليق بالفرن والشوي والعزومات."><div class="thumb"><img src="assets/d40.webp" alt="فيليه قشر بياض كبير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فيليه قشر بياض كبير</h3><span class="lead"></span><span class="price">650<i>ج.م</i></span></div><p class=idesc>فيليه قشر بياض جاهز بالمقاس الكبير، شرايح أعرض وأسمك من غير شوك. بيتوزن فيليه صافي، ويليق بالفرن والشوي والعزومات.</p></div></li><li class="item" data-k="فيليه قشر بياض وسط فيليه قشر بياض جاهز بالمقاس الوسط، لحم أبيض سميك من غير شوك. بيتوزن فيليه صافي، وممتاز للقلي والبانيه والصينية."><div class="thumb"><img src="assets/d41.webp" alt="فيليه قشر بياض وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فيليه قشر بياض وسط</h3><span class="lead"></span><span class="price">520<i>ج.م</i></span></div><p class=idesc>فيليه قشر بياض جاهز بالمقاس الوسط، لحم أبيض سميك من غير شوك. بيتوزن فيليه صافي، وممتاز للقلي والبانيه والصينية.</p></div></li></ul></div></section>
+<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
+</main>
+
+<footer class="foot" id="order">
+  <div class="foot-in">
+    <h2>اطلب من مصر سي فود</h2>
+    <p class="sub">الطلب والتوصيل على رقم خدمة العملاء.</p>
+    <div class="branches"><a class="branch" href="https://wa.me/201037527275" target="_blank" rel="noopener"><span class="b-name">فرع التوصيل</span><span class="b-addr">توصيل داخل القاهرة الكبرى</span><span class="b-cta">اطلب على واتساب <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
+    <p class="note">الأسعار وأسماء الأصناف منقولة من الموقع الرسمي masrseafood.com بالجنيه المصري وقابلة للتغيير من المطعم. الأسعار بالكيلو حسب الموقع الرسمي. صور الأصناف من الموقع نفسه.</p>
+  </div>
+</footer>
+
+<div class="orderbar">
+  <span class="lbl">اتصل للطلب</span>
+  <a href="https://wa.me/201037527275" target="_blank" rel="noopener">التوصيل</a>
+</div>
+
+<script>
+document.body.classList.add('js');
+const topbar=document.getElementById('topbar');
+const hero=document.querySelector('.hero');
+const chips=[...document.querySelectorAll('.chip')];
+const secs=[...document.querySelectorAll('.sec')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function onScroll(){
+  const past=window.scrollY>hero.offsetHeight-90;
+  topbar.classList.toggle('on',past);
+}
+onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+// scroll spy
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const id=e.target.id;
+      chips.forEach(c=>{
+        const on=c.getAttribute('href')==='#'+id;
+        c.classList.toggle('active',on);
+        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
+          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
+      });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+
+// search
+const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
+document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
+document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
+function filter(t){
+  t=t.trim();
+  let hits=0;
+  secs.forEach(s=>{
+    let n=0;
+    s.querySelectorAll('.item').forEach(it=>{
+      const hit=!t||it.dataset.k.includes(t);
+      it.style.display=hit?'':'none';
+      if(hit)n++;
+    });
+    s.style.display=n?'':'none';
+    hits+=n;
+  });
+  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
+  empty.classList.toggle('on',t&&hits===0);
+}
+q.addEventListener('input',e=>filter(e.target.value));
+</script>
+</body>
+</html>
