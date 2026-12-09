@@ -1,273 +1,897 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pablo · المنيو الرسمي</title>
-<meta name="description" content="منيو Pablo: البيتزا، الدجاج، الباستا، الساندوتشات، الحلويات والمشروبات. فرع الإسكندرية — بابلو إكسبريس.">
-<meta name="theme-color" content="#1a1210">
-<meta property="og:title" content="Pablo · المنيو الرسمي">
-<meta property="og:description" content="بيتزا وباستا وحلويات">
-<meta property="og:type" content="restaurant.menu">
+<meta name="theme-color" content="#4B2E1E">
+<meta name="description" content="Pablo الإسكندرية: منيو بالأصناف والأسعار، اطلب من الترابيزة أو توصيل، والأوردر بيوصل على واتساب 01220079911.">
+<title>Pablo — اطلب من الموبايل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
-  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
-  --maxw:1000px;
-  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;font-weight:700}
-button{font:inherit}
-
-/* ---------- top bar ---------- */
-.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
-  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
-.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
-  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
-.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
-.topbar.on .brand{color:var(--ink)}
-.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
-.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
-.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
-.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
-.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
-.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
-.rail::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
-  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
-.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
-.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.hero-grad{position:absolute;inset:0;background:
-  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
-.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
-.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
-.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
-.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
-.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
-.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
-  border:1px solid transparent;transition:.2s}
-.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
-.btn.primary:hover{background:var(--brand-dk)}
-.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
-.btn.ghost:hover{background:rgba(255,255,255,.18)}
-
-/* ---------- sections ---------- */
-.sec{background:var(--paper);scroll-margin-top:108px}
-.sec.alt{background:var(--band)}
-.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
-.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
-.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
-.items{list-style:none;margin:0;padding:0}
-.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
-.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
-.item:last-child{border-bottom:0}
-.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
-.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
-.ibody{flex:1;min-width:0}
-.irow{display:flex;align-items:baseline;gap:8px}
-.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
-.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
-.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
-.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
-.price.from{font-size:13.5px;color:var(--brand)}
-.price.from i{color:var(--brand);opacity:.7}
-.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
-.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
-.vars b{font-weight:600;color:var(--ink)}
-.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
-.items.dense .item{padding:11px 0}
-.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
-.items.dense .irow h3{font-size:15px}
-
-/* ---------- photo band ---------- */
-.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
-.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
-  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
-@media(min-width:760px){
-  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
-  .band img{aspect-ratio:21/9}
+:root {
+  --paper: #FBFAF7;
+  --ink: #26201B;
+  --ink-2: #6B635B;
+  --line: #E7E2DA;
+  --fill: #F2EEE8;
+  --brand: #4B2E1E;
+  --wa: #1F8F4C;
+  --danger: #B3261E;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
 }
 
-/* ---------- footer ---------- */
-.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
-.foot-in{max-width:var(--maxw);margin:0 auto}
-.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
-.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
-.branches{display:grid;gap:10px}
-@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
-.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
-.branch:hover{background:rgba(255,255,255,.09)}
-.b-name{display:block;font-weight:600;font-size:15px}
-.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
-.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
-  background:var(--brand);padding:9px 14px;border-radius:11px}
-.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: 130px; }
+html.lock { overflow: hidden; }
 
-/* ---------- order bar ---------- */
-.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
-  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
-  border-top:1px solid rgba(255,255,255,.08)}
-.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
-.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
-.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
-
-/* ---------- search ---------- */
-.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
-  transform:translateY(-105%);transition:transform .22s ease}
-.searchwrap.open{transform:translateY(0)}
-.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
-.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
-.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
-.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
-.empty.on{display:block}
-
-/* ---------- motion ---------- */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .searchwrap{transition:none}
+body {
+  margin: 0;
+  background: #E9E5DE;
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- wide ---------- */
-@media(min-width:760px){
-  .sec-in{padding:44px 28px 10px}
-  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
-  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
-  .irow h3{font-size:17.5px}
-  .idesc{font-size:13.5px}
-  .strip{gap:12px;padding:0 28px}
-  .hero-in{padding:0 28px 44px}
-  .hero .tag{font-size:17px}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+.hidden { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--paper);
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
 }
-@media(min-width:1100px){
-  .hero{min-height:600px}
+
+/* ---------- Header ---------- */
+.top { padding: 28px 20px 20px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; }
+.top .sub { margin-top: 4px; color: var(--ink-2); }
+.top .hours { margin-top: 2px; color: var(--ink-2); font-size: 13px; }
+
+.mode {
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 20px; padding: 3px;
+  background: var(--fill); border-radius: var(--r-md);
+}
+.mode button {
+  padding: 9px 8px; border-radius: 9px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  transition: background .15s, color .15s;
+}
+.mode button[aria-checked="true"] {
+  background: #fff; color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(38,32,27,.12);
+}
+
+.mode-extra {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; font-size: 14px; color: var(--ink-2);
+}
+.select {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: var(--r-sm); padding: 7px 10px; font-size: 14px; font-weight: 500;
+}
+
+/* ---------- Sticky search + tabs ---------- */
+.sticky {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(251,250,247,.96);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.search { position: relative; padding: 12px 20px 4px; }
+.search input {
+  width: 100%; height: 42px;
+  border: 1px solid var(--line); background: #fff; border-radius: var(--r-md);
+  padding-inline: 40px 38px; font-size: 14px;
+}
+.search input::placeholder { color: #9A9188; }
+.search input:focus { outline: none; border-color: var(--brand); }
+.search .ico-search { position: absolute; inset-inline-start: 32px; top: 33px; transform: translateY(-50%); color: var(--ink-2); }
+.search .clear {
+  position: absolute; inset-inline-end: 24px; top: 33px; transform: translateY(-50%);
+  width: 28px; height: 28px; display: grid; place-items: center; color: var(--ink-2);
+}
+
+.tabs { display: flex; gap: 22px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; padding: 10px 0 11px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+}
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--brand); }
+
+/* ---------- Offer ---------- */
+.offer {
+  margin: 20px 20px 0; padding: 16px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.offer-label { font-size: 12px; color: var(--ink-2); }
+.offer h2 { font-size: 15px; font-weight: 600; line-height: 1.5; margin-top: 2px; }
+.offer .price { margin-top: 4px; font-size: 14px; }
+.offer .price strong { font-weight: 700; font-size: 17px; }
+.offer .price s { color: var(--ink-2); margin-inline-start: 8px; font-size: 13px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: var(--r-md);
+  font-size: 15px; font-weight: 600; transition: opacity .15s, background .15s;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { opacity: .92; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { opacity: .92; }
+.btn-line { border: 1px solid var(--line); background: #fff; }
+.btn-line:hover { background: var(--fill); }
+.btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; flex: none; }
+.btn-block { width: 100%; }
+
+/* ---------- List ---------- */
+.list-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 26px 20px 6px;
+}
+.list-head h2 { font-size: 18px; font-weight: 600; }
+.list-head span { font-size: 13px; color: var(--ink-2); }
+
+.items { padding: 0 20px; }
+.item {
+  display: flex; gap: 14px; padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-name { text-align: start; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.item-tag { font-size: 12px; color: var(--brand); font-weight: 500; margin-top: 1px; }
+.item-desc {
+  margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.item-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.item-price { font-size: 15px; font-weight: 600; }
+.item-price small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-inline-start: 3px; }
+
+.thumb {
+  flex: none; width: 96px; height: 96px; border-radius: var(--r-md);
+  background: var(--fill); overflow: hidden; display: grid; place-items: center;
+  font-size: 26px; font-weight: 600; color: var(--ink-2);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.round {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+}
+.round:hover { background: var(--fill); }
+.round.fill { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper .n { min-width: 20px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.empty { text-align: center; padding: 56px 20px; color: var(--ink-2); }
+.empty h3 { color: var(--ink); font-size: 16px; font-weight: 600; }
+.empty p { margin: 4px 0 18px; font-size: 14px; }
+
+.foot { margin-top: 24px; padding: 20px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-2); }
+.foot strong { display: block; color: var(--ink); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.foot .credit { margin-top: 10px; font-size: 12px; }
+
+/* ---------- Cart bar ---------- */
+.cartbar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  max-width: 480px; margin-inline: auto;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper) 70%, rgba(251,250,247,0));
+}
+.cartbar button {
+  width: 100%; min-height: 54px; padding: 0 18px;
+  background: var(--brand); color: #fff; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; box-shadow: 0 4px 14px rgba(38,32,27,.22);
+}
+.cartbar .count {
+  min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px;
+  background: rgba(255,255,255,.18); display: inline-grid; place-items: center;
+  font-size: 13px; margin-inline-end: 10px; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sheets ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(38,32,27,.5);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fade .2s ease-out;
+}
+.sheet {
+  width: 100%; max-width: 480px; max-height: 92vh;
+  background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: rise .28s cubic-bezier(.2,.8,.2,1);
+}
+.sheet-scroll { overflow-y: auto; flex: 1; }
+.sheet-foot {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line); background: var(--paper);
+}
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line);
+}
+.sheet-head h3 { font-size: 18px; font-weight: 600; }
+.sheet-head p { font-size: 13px; color: var(--ink-2); }
+
+.cover { position: relative; height: 190px; background: var(--fill); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .noimg { height: 100%; display: grid; place-items: center; font-size: 44px; font-weight: 600; color: var(--ink-2); }
+.cover .close {
+  position: absolute; top: 12px; inset-inline-start: 12px;
+  width: 36px; height: 36px; border-radius: 50%; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
+.pad { padding: 20px; }
+.m-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.m-title h3 { font-size: 21px; font-weight: 700; line-height: 1.4; }
+.m-title .p { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.m-title .p small { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.m-desc { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+
+.group { margin-top: 24px; }
+.group h4 { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+.group h4 span { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.opts { margin-top: 6px; }
+
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 14px;
+}
+.opts .opt:last-child { border-bottom: 0; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.mark {
+  flex: none; width: 20px; height: 20px; border: 1.5px solid #B9B1A6; background: #fff;
+  display: grid; place-items: center;
+}
+.opt.radio .mark { border-radius: 50%; }
+.opt.check .mark { border-radius: 5px; }
+.opt input:checked + .mark { border-color: var(--brand); background: var(--brand); }
+.opt input:checked + .mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.opt.check input:checked + .mark::after { width: 5px; height: 9px; border-radius: 0; background: none; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.opt input:focus-visible + .mark { outline: 2px solid var(--brand); outline-offset: 2px; }
+.opt .nm { flex: 1; }
+.opt .pr { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.field label { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.field input {
+  width: 100%; height: 44px; border: 1px solid var(--line); background: #fff;
+  border-radius: var(--r-md); padding: 0 14px; font-size: 14px;
+}
+.field input:focus { outline: none; border-color: var(--brand); }
+.field + .field { margin-top: 14px; }
+
+.add-row { display: flex; align-items: center; gap: 14px; }
+.add-row .btn { flex: 1; justify-content: space-between; }
+
+/* ---------- Cart ---------- */
+.line { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.line:last-child { border-bottom: 0; }
+.line .info { flex: 1; min-width: 0; }
+.line h4 { font-size: 15px; font-weight: 600; }
+.line .det { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.line .tot { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.line .stepper { align-self: center; }
+
+.panel { margin-top: 20px; }
+.panel h4 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.sum { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.sum div { display: flex; justify-content: space-between; padding: 3px 0; color: var(--ink-2); }
+.sum .grand { color: var(--ink); font-size: 17px; font-weight: 700; padding-top: 10px; }
+.link-danger { color: var(--danger); font-size: 14px; font-weight: 500; }
+.stack { display: grid; gap: 8px; }
+
+.preview {
+  background: var(--fill); border-radius: var(--r-md); padding: 16px;
+  font-size: 14px; line-height: 1.8; white-space: pre-line;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  z-index: 70; max-width: calc(100% - 32px);
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px;
+  font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (min-width: 560px) {
+  .overlay { align-items: center; }
+  .sheet { border-radius: var(--r-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
-<div class="topbar" id="topbar">
-  <div class="tb-in">
-    <a class="brand" href="#top"><span>Pablo</span></a>
-    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+<div class="app">
+
+  <header class="top">
+    <h1>Pablo</h1>
+    <p class="sub">بيتزا وباستا وحلويات — الإسكندرية</p>
+    <p class="hours">فاتح طول اليوم · الأوردر بيوصل على واتساب المطعم</p>
+
+    <div class="mode" role="radiogroup" aria-label="نوع الطلب">
+      <button id="modeTableBtn" role="radio" aria-checked="true" onclick="setOrderMode('table')">داخل المطعم</button>
+      <button id="modeDeliveryBtn" role="radio" aria-checked="false" onclick="setOrderMode('delivery')">توصيل / تيك أواي</button>
+    </div>
+
+    <div id="tableSelectorBox" class="mode-extra">
+      <label for="tableNumberSelect">رقم الترابيزة</label>
+      <select id="tableNumberSelect" class="select" onchange="updateTableNumber(this.value)">
+        <option>ترابيزة 1</option><option>ترابيزة 2</option><option selected>ترابيزة 3</option>
+        <option>ترابيزة 4</option><option>ترابيزة 5</option><option>ترابيزة 6</option>
+        <option>ترابيزة 7</option><option>ترابيزة 8</option><option>ترابيزة VIP</option>
+      </select>
+    </div>
+    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيوصل على واتساب المطعم.</p>
+  </header>
+
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="ابحث في المنيو" oninput="handleSearch(this.value)" aria-label="بحث في المنيو">
+      <button id="clearSearchBtn" class="clear hidden" onclick="clearSearch()" aria-label="مسح البحث">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="categoryTabs" class="tabs" role="tablist" aria-label="الأقسام"></div>
+  </div>
+
+
+  <main>
+    <div class="list-head">
+      <h2 id="currentCategoryTitle">كل الأصناف</h2>
+      <span id="itemsCountLabel"></span>
+    </div>
+    <ul id="menuContainer" class="items"></ul>
+
+    <div id="emptyState" class="empty hidden">
+      <h3>مفيش نتائج</h3>
+      <p>جرّب كلمة تانية أو اختار قسم مختلف.</p>
+      <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
+    </div>
+
+  <section class="offer" aria-label="ملاحظة" style="display:block">
+    <p class="offer-label">ملاحظة</p>
+    <h2>الأسعار دي تقديرية للعرض</h2>
+    <p class="price" style="font-size:13px;color:var(--ink-2);line-height:1.6">الأصناف والأسعار اللي فوق معمولة للعرض. المنيو الرسمي وأسعاره بيجي من Pablo نفسه على واتساب 01220079911، وأول ما يوصلنا بنستبدل الأسعار هنا بالحقيقية.</p>
+  </section>
+
+  </main>
+
+  <footer class="foot">
+    <strong>Pablo — الإسكندرية</strong>
+    فاتح طول اليوم. الطلب على واتساب 01220079911.
+    <p class="credit">الأسعار والأصناف منقولة من منيو Pablo على موقعه الرسمي، والصور من صور المطعم نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المطعم.</p>
+  </footer>
+
+  <div id="floatingCartBar" class="cartbar hidden">
+    <button onclick="openCartDrawer()">
+      <span><span class="count" id="cartBadgeCount">0</span>مراجعة الطلب</span>
+      <span><span id="cartBarTotal">0</span> ج.م</span>
     </button>
   </div>
-  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">Soup</a><a class="chip" href="#s2">Kids Menu</a><a class="chip" href="#s3">Appetizers</a><a class="chip" href="#s4">Ice Drinks</a><a class="chip" href="#s5">Soft Drinks</a><a class="chip" href="#s6">Dessert</a><a class="chip" href="#s7">Salad</a><a class="chip" href="#s8">Pasta</a><a class="chip" href="#s9">oriental pie</a><a class="chip" href="#s10">Fillets</a><a class="chip" href="#s11">Vouchers</a><a class="chip" href="#s12">VIP Cards</a><a class="chip" href="#s13">Mega</a><a class="chip" href="#s14">Crepe</a><a class="chip" href="#s15">Waffels</a><a class="chip" href="#s16">pancake</a><a class="chip" href="#s17">sweet pie</a><a class="chip" href="#s18">Seafood</a><a class="chip" href="#s19">Chicken</a><a class="chip" href="#s20">Fajita</a><a class="chip" href="#s21">Mega Meals</a><a class="chip" href="#s22">Toast</a><a class="chip" href="#s23">Sandwiches</a><a class="chip" href="#s24">Burger</a><a class="chip" href="#s25">Pizza</a><a class="chip" href="#s26">breakfast</a><a class="chip" href="#s27">Milk Shakes</a><a class="chip" href="#s28">Light Cocktails</a><a class="chip" href="#s29">Smoothie</a><a class="chip" href="#s30">Cocktail</a></nav>
 </div>
 
-<div class="searchwrap" id="searchwrap">
-  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
-  <button id="qclose">إلغاء</button>
-</div>
+<!-- Item sheet -->
+<div id="itemModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'itemModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalItemName">
+    <div class="sheet-scroll">
+      <div class="cover" id="modalCover"></div>
+      <div class="pad">
+        <div class="m-title">
+          <h3 id="modalItemName"></h3>
+          <div class="p"><span id="modalBasePrice"></span> <small>ج.م</small></div>
+        </div>
+        <p id="modalItemDesc" class="m-desc"></p>
 
-<header class="hero" id="top">
-  <img class="hero-img" src="assets/hero.webp" alt="Pablo" fetchpriority="high" decoding="async">
-  <div class="hero-grad"></div>
-  <div class="hero-in">
-    <span class="kicker">المنيو الرسمي</span>
-    <h1>Pablo</h1>
-    <p class="tag">بيتزا وباستا وحلويات</p>
-    <div class="hero-meta"><span>200 صنفًا في 30 قسمًا</span><span>الإسكندرية — بابلو إكسبريس</span><span>تيك أواي وتوصيل</span></div>
-    <div class="hero-cta"><a class="btn primary" href="tel:+201220079911" target="_blank" rel="noopener">اطلب من الإسكندرية — بابلو إكسبريس</a></div>
+        <div id="modalSizesSection" class="group">
+          <h4>الحجم <span>اختيار واحد</span></h4>
+          <div class="opts" id="modalSizesContainer"></div>
+        </div>
+
+        <div id="modalAddonsSection" class="group">
+          <h4>إضافات <span>اختياري</span></h4>
+          <div class="opts" id="modalAddonsContainer"></div>
+        </div>
+
+        <div class="group field">
+          <label for="modalItemNote">ملاحظات على الصنف</label>
+          <input id="modalItemNote" type="text" placeholder="مثال: سكر زيادة، بدون ثلج">
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <div class="stepper">
+          <button class="round" onclick="changeModalQty(-1)" aria-label="تقليل الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <span class="n" id="modalQtyValue">1</span>
+          <button class="round fill" onclick="changeModalQty(1)" aria-label="زيادة الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <button class="btn btn-primary" onclick="confirmAddItemToCart()">
+          <span>أضف للسلة</span><span><span id="modalTotalBtnPrice">0</span> ج.م</span>
+        </button>
+      </div>
+    </div>
   </div>
-</header>
-
-<main id="menu">
-<section class="sec" id="s1" data-sec="Soup"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>Soup</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="Chicken Mushroom soup Creamy mushroom soup"><div class="thumb"><img src="assets/d00.webp" alt="Chicken Mushroom soup" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Mushroom soup</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div><p class=idesc>Creamy mushroom soup</p></div></li><li class="item" data-k="Seafood Cream Soup The famous chef’s soup"><div class="thumb"><img src="assets/d01.webp" alt="Seafood Cream Soup" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Seafood Cream Soup</h3><span class="lead"></span><span class="price">196<i>ج.م</i></span></div><p class=idesc>The famous chef’s soup</p></div></li><li class="item" data-k="Cream de Fule The famous chef’s soup"><div class="thumb"><img src="assets/d02.webp" alt="Cream de Fule" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Cream de Fule</h3><span class="lead"></span><span class="price">96<i>ج.م</i></span></div><p class=idesc>The famous chef’s soup</p></div></li><li class="item" data-k="Mushroom soup Creamy mushroom soup"><div class="thumb"><img src="assets/d03.webp" alt="Mushroom soup" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mushroom soup</h3><span class="lead"></span><span class="price">96<i>ج.م</i></span></div><p class=idesc>Creamy mushroom soup</p></div></li><li class="item" data-k="Italian soup Italian soup with shrimp and mushroom"><div class="thumb"><img src="assets/d04.webp" alt="Italian soup" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Italian soup</h3><span class="lead"></span><span class="price">166<i>ج.م</i></span></div><p class=idesc>Italian soup with shrimp and mushroom</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="Kids Menu"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>Kids Menu</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="Kidz Crispy chicken fondue Crispy chicken pieces with potato wedges and white pasta sauce topped with melted cheddar cheese sauce"><div class="thumb"><img src="assets/d05.webp" alt="Kidz Crispy chicken fondue" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Kidz Crispy chicken fondue</h3><span class="lead"></span><span class="price">196<i>ج.م</i></span></div><p class=idesc>Crispy chicken pieces with potato wedges and white pasta sauce topped with melted cheddar cheese sauce</p></div></li><li class="item" data-k="Chicken nuggets chicken pane pieces with potato wedges, 2 pieces of Gerald bread and spaghetti red sauce"><div class="thumb"><img src="assets/d06.webp" alt="Chicken nuggets" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken nuggets</h3><span class="lead"></span><span class="price">196<i>ج.م</i></span></div><p class=idesc>chicken pane pieces with potato wedges, 2 pieces of Gerald bread and spaghetti red sauce</p></div></li><li class="item" data-k="Kidz’ Chicken panee 2 pieces of chicken pane with potato wedges and white pasta sauce"><div class="thumb"><img src="assets/d07.webp" alt="Kidz’ Chicken panee" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Kidz’ Chicken panee</h3><span class="lead"></span><span class="price">196<i>ج.م</i></span></div><p class=idesc>2 pieces of chicken pane with potato wedges and white pasta sauce</p></div></li></ul></div></section><section class="sec" id="s3" data-sec="Appetizers"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>Appetizers</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="Cheese Fingers "><div class="thumb"><img src="assets/d08.webp" alt="Cheese Fingers" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Cheese Fingers</h3><span class="lead"></span><span class="price">96<i>ج.م</i></span></div></div></li><li class="item" data-k="Nachos Layers of roasted Mexican bread with chicken, cheddar cheese and Mexican spices"><div class="thumb"><img src="assets/d09.webp" alt="Nachos" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Nachos</h3><span class="lead"></span><span class="price">216<i>ج.م</i></span></div><p class=idesc>Layers of roasted Mexican bread with chicken, cheddar cheese and Mexican spices</p></div></li><li class="item" data-k="Boom Frit "><div class="thumb"><img src="assets/d10.webp" alt="Boom Frit" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Boom Frit</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="Mega Combo – For 2 Wings – cheese sticks – chicken strips – nachos"><div class="thumb"><img src="assets/d11.webp" alt="Mega Combo – For 2" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mega Combo – For 2</h3><span class="lead"></span><span class="price">336<i>ج.م</i></span></div><p class=idesc>Wings – cheese sticks – chicken strips – nachos</p></div></li><li class="item" data-k="Crispy Chicken Strips Crispy golden chicken fingers"><div class="thumb"><img src="assets/d12.webp" alt="Crispy Chicken Strips" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Crispy Chicken Strips</h3><span class="lead"></span><span class="price">156<i>ج.م</i></span></div><p class=idesc>Crispy golden chicken fingers</p></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="Ice Drinks"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>Ice Drinks</h2></div><span class="cnt">صنف واحد</span></div><ul class="items"><li class="item" data-k="Iced Chocolate "><div class="thumb"><img src="assets/d13.webp" alt="Iced Chocolate" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Iced Chocolate</h3><span class="lead"></span><span class="price">126<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s5" data-sec="Soft Drinks"><div class="sec-in"><div class="sec-head"><div><span class="num">05</span><h2>Soft Drinks</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="Small Water "><div class="thumb"><img src="assets/d14.webp" alt="Small Water" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Small Water</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="Red Bull "><div class="thumb"><img src="assets/d15.webp" alt="Red Bull" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Red Bull</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div></div></li><li class="item" data-k="Birell "><div class="thumb"><img src="assets/d16.webp" alt="Birell" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Birell</h3><span class="lead"></span><span class="price">66<i>ج.م</i></span></div></div></li><li class="item" data-k="Schweppes &amp; Schweppes Gold "><div class="thumb"><img src="assets/d17.webp" alt="Schweppes &amp; Schweppes Gold" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Schweppes &amp; Schweppes Gold</h3><span class="lead"></span><span class="price">66<i>ج.م</i></span></div></div></li><li class="item" data-k="Pepsi "><div class="thumb"><img src="assets/d18.webp" alt="Pepsi" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pepsi</h3><span class="lead"></span><span class="price">63<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s6" data-sec="Dessert"><div class="sec-in"><div class="sec-head"><div><span class="num">06</span><h2>Dessert</h2></div><span class="cnt">10 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="Brownies Crunchy Chocolate "><div class="thumb"><img src="assets/d19.webp" alt="Brownies Crunchy Chocolate" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Brownies Crunchy Chocolate</h3><span class="lead"></span><span class="price">121<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Brownies Lotus "><div class="thumb"><img src="assets/d20.webp" alt="Brownies Lotus" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Brownies Lotus</h3><span class="lead"></span><span class="price">116<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Molten Cake "><div class="thumb"><img src="assets/d21.webp" alt="Molten Cake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Molten Cake</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Honey Cake "><div class="thumb"><img src="assets/d22.webp" alt="Honey Cake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Honey Cake</h3><span class="lead"></span><span class="price">116<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Om Ali "><div class="thumb"><img src="assets/d23.webp" alt="Om Ali" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Om Ali</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Oreo Madness "><div class="thumb"><img src="assets/d24.webp" alt="Oreo Madness" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Oreo Madness</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Chocolate cake Lotus Chocolate cake with lotus sauce and crunchy lotus biscuit"><div class="thumb"><img src="assets/d25.webp" alt="Chocolate cake Lotus" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chocolate cake Lotus</h3><span class="lead"></span><span class="price">121<i>ج.م</i></span></div><p class=idesc>Chocolate cake with lotus sauce and crunchy lotus biscuit</p></div></li><li class="item compact" data-k="Cheese Madness Layers of cheesecake with ice cream and strawberry sauce"><div class="thumb"><img src="assets/d26.webp" alt="Cheese Madness" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Cheese Madness</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div><p class=idesc>Layers of cheesecake with ice cream and strawberry sauce</p></div></li><li class="item compact" data-k="Cheese cake Strawberry – Mango – Caramel – Chocolate – Mocha – Blue Berry"><div class="thumb"><img src="assets/d27.webp" alt="Cheese cake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Cheese cake</h3><span class="lead"></span><span class="price">131<i>ج.م</i></span></div><p class=idesc>Strawberry – Mango – Caramel – Chocolate – Mocha – Blue Berry</p></div></li><li class="item compact" data-k="Trilicha Cake "><div class="thumb"><img src="assets/d28.webp" alt="Trilicha Cake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Trilicha Cake</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s7" data-sec="Salad"><div class="sec-in"><div class="sec-head"><div><span class="num">07</span><h2>Salad</h2></div><span class="cnt">8 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="Shrimp California Salad Sweet corn kernels with grilled chicken slices and fresh vegetables"><div class="thumb"><img src="assets/d29.webp" alt="Shrimp California Salad" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Shrimp California Salad</h3><span class="lead"></span><span class="price">276<i>ج.م</i></span></div><p class=idesc>Sweet corn kernels with grilled chicken slices and fresh vegetables</p></div></li><li class="item compact" data-k="Chicken Italian Salad Brown chicken breasts with Italian tomato sauce, mozzarella cheese, olives, vegetables and cheddar cheese"><div class="thumb"><img src="assets/d30.webp" alt="Chicken Italian Salad" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Italian Salad</h3><span class="lead"></span><span class="price">206<i>ج.م</i></span></div><p class=idesc>Brown chicken breasts with Italian tomato sauce, mozzarella cheese, olives, vegetables and cheddar cheese</p></div></li><li class="item compact" data-k="Country Salad Mixture of fresh vegetables with cheddar cheese and crispy chicken pieces"><div class="thumb"><img src="assets/d31.webp" alt="Country Salad" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Country Salad</h3><span class="lead"></span><span class="price">206<i>ج.م</i></span></div><p class=idesc>Mixture of fresh vegetables with cheddar cheese and crispy chicken pieces</p></div></li><li class="item compact" data-k="Chicken Caesar Salad "><div class="thumb"><img src="assets/d32.webp" alt="Chicken Caesar Salad" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Caesar Salad</h3><span class="lead"></span><span class="price">206<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Caesar Salad The famous Caesar salad"><div class="thumb"><img src="assets/d33.webp" alt="Caesar Salad" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Caesar Salad</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>The famous Caesar salad</p></div></li><li class="item compact" data-k="Garden Salad Bouquet of fresh vegetables"><div class="thumb"><img src="assets/d34.webp" alt="Garden Salad" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Garden Salad</h3><span class="lead"></span><span class="price">96<i>ج.م</i></span></div><p class=idesc>Bouquet of fresh vegetables</p></div></li><li class="item compact" data-k="Chicken California Salad Sweet corn kernels with grilled chicken slices and fresh vegetables"><div class="thumb"><img src="assets/d35.webp" alt="Chicken California Salad" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken California Salad</h3><span class="lead"></span><span class="price">206<i>ج.م</i></span></div><p class=idesc>Sweet corn kernels with grilled chicken slices and fresh vegetables</p></div></li><li class="item compact" data-k="Greek Salad Feta cheese with fresh vegetables, olives and olive oil"><div class="thumb"><img src="assets/d36.webp" alt="Greek Salad" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Greek Salad</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Feta cheese with fresh vegetables, olives and olive oil</p></div></li></ul></div></section><section class="sec alt" id="s8" data-sec="Pasta"><div class="sec-in"><div class="sec-head"><div><span class="num">08</span><h2>Pasta</h2></div><span class="cnt">13 أصناف</span></div><ul class="items"><li class="item" data-k="Mac n’ cheese &amp; Chicken pasta "><div class="thumb"><img src="assets/d37.webp" alt="Mac n’ cheese &amp; Chicken pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mac n’ cheese &amp; Chicken pasta</h3><span class="lead"></span><span class="price">276<i>ج.م</i></span></div></div></li><li class="item" data-k="Bolognese pasta "><div class="thumb"><img src="assets/d38.webp" alt="Bolognese pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Bolognese pasta</h3><span class="lead"></span><span class="price">266<i>ج.م</i></span></div></div></li><li class="item" data-k="Marinara gratin pasta "><div class="thumb"><img src="assets/d39.webp" alt="Marinara gratin pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Marinara gratin pasta</h3><span class="lead"></span><span class="price">346<i>ج.م</i></span></div></div></li><li class="item" data-k="Oriantal sausage gratin pasta "><div class="thumb"><img src="assets/d40.webp" alt="Oriantal sausage gratin pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Oriantal sausage gratin pasta</h3><span class="lead"></span><span class="price">276<i>ج.م</i></span></div></div></li><li class="item" data-k="Lemon Puzzle Ala Cream Pasta "><div class="thumb"><img src="assets/d41.webp" alt="Lemon Puzzle Ala Cream Pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Lemon Puzzle Ala Cream Pasta</h3><span class="lead"></span><span class="price">206<i>ج.م</i></span></div></div></li><li class="item" data-k="Negresco pasta "><div class="thumb"><img src="assets/d42.webp" alt="Negresco pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Negresco pasta</h3><span class="lead"></span><span class="price">276<i>ج.م</i></span></div></div></li><li class="item" data-k="Arabiata Chicken Gratin "><div class="thumb"><img src="assets/d43.webp" alt="Arabiata Chicken Gratin" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Arabiata Chicken Gratin</h3><span class="lead"></span><span class="price">276<i>ج.م</i></span></div></div></li><li class="item" data-k="Seafood Pasta "><div class="thumb"><img src="assets/d44.webp" alt="Seafood Pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Seafood Pasta</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div></div></li><li class="item" data-k="Shrimp Pasta Ala Creame Your choice of delicious cream sauce or tomato sauce on the Italian way"><div class="thumb"><img src="assets/d45.webp" alt="Shrimp Pasta Ala Creame" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Shrimp Pasta Ala Creame</h3><span class="lead"></span><span class="price">346<i>ج.م</i></span></div><p class=idesc>Your choice of delicious cream sauce or tomato sauce on the Italian way</p></div></li><li class="item" data-k="Marinara Shrimp Pasta "><div class="thumb"><img src="assets/d46.webp" alt="Marinara Shrimp Pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Marinara Shrimp Pasta</h3><span class="lead"></span><span class="price">346<i>ج.م</i></span></div></div></li><li class="item" data-k="Chicken Cajan Pasta Pasta with cream sauce and spicy chicken breasts"><div class="thumb"><img src="assets/d47.webp" alt="Chicken Cajan Pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Cajan Pasta</h3><span class="lead"></span><span class="price">266<i>ج.م</i></span></div><p class=idesc>Pasta with cream sauce and spicy chicken breasts</p></div></li><li class="item" data-k="Chicken &amp; Shrimp Pasta Pasta with chicken and shrimp pieces in our own way"><div class="thumb"><img src="assets/d48.webp" alt="Chicken &amp; Shrimp Pasta" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken &amp; Shrimp Pasta</h3><span class="lead"></span><span class="price">311<i>ج.م</i></span></div><p class=idesc>Pasta with chicken and shrimp pieces in our own way</p></div></li><li class="item" data-k="Chicken Alfredo Pasta with chicken, cream sauce and mushroom"><div class="thumb"><img src="assets/d49.webp" alt="Chicken Alfredo" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Alfredo</h3><span class="lead"></span><span class="price">266<i>ج.م</i></span></div><p class=idesc>Pasta with chicken, cream sauce and mushroom</p></div></li></ul></div></section><section class="sec" id="s9" data-sec="oriental pie"><div class="sec-in"><div class="sec-head"><div><span class="num">09</span><h2>oriental pie</h2></div><span class="cnt">12 أصناف</span></div><ul class="items"><li class="item" data-k="Mixed Cheese Pie "><div class="thumb"><img src="assets/d50.webp" alt="Mixed Cheese Pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mixed Cheese Pie</h3><span class="lead"></span><span class="price">346<i>ج.م</i></span></div></div></li><li class="item" data-k="Vegetable Pie "><div class="thumb"><img src="assets/d51.webp" alt="Vegetable Pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Vegetable Pie</h3><span class="lead"></span><span class="price">206<i>ج.م</i></span></div></div></li><li class="item" data-k="Kiri sausage pie "><div class="thumb"><img src="assets/d52.webp" alt="Kiri sausage pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Kiri sausage pie</h3><span class="lead"></span><span class="price">346<i>ج.م</i></span></div></div></li><li class="item" data-k="Kiri Pastrami Pie "><div class="thumb"><img src="assets/d53.webp" alt="Kiri Pastrami Pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Kiri Pastrami Pie</h3><span class="lead"></span><span class="price">346<i>ج.م</i></span></div></div></li><li class="item" data-k="Chicken BBQ Pie "><div class="thumb"><img src="assets/d54.webp" alt="Chicken BBQ Pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken BBQ Pie</h3><span class="lead"></span><span class="price">321<i>ج.م</i></span></div></div></li><li class="item" data-k="Shrimp pie "><div class="thumb"><img src="assets/d55.webp" alt="Shrimp pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Shrimp pie</h3><span class="lead"></span><span class="price">396<i>ج.م</i></span></div></div></li><li class="item" data-k="Chicken Pie "><div class="thumb"><img src="assets/d56.webp" alt="Chicken Pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Pie</h3><span class="lead"></span><span class="price">321<i>ج.م</i></span></div></div></li><li class="item" data-k="Minced Beef pie "><div class="thumb"><img src="assets/d57.webp" alt="Minced Beef pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Minced Beef pie</h3><span class="lead"></span><span class="price">346<i>ج.م</i></span></div></div></li><li class="item" data-k="Orianral Sausage pie "><div class="thumb"><img src="assets/d58.webp" alt="Orianral Sausage pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Orianral Sausage pie</h3><span class="lead"></span><span class="price">346<i>ج.م</i></span></div></div></li><li class="item" data-k="Salami Pie "><div class="thumb"><img src="assets/d59.webp" alt="Salami Pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Salami Pie</h3><span class="lead"></span><span class="price">316<i>ج.م</i></span></div></div></li><li class="item" data-k="jungle pie "><div class="thumb"><img src="assets/d60.webp" alt="jungle pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>jungle pie</h3><span class="lead"></span><span class="price">346<i>ج.م</i></span></div></div></li><li class="item" data-k="Pastrami pie "><div class="thumb"><img src="assets/d61.webp" alt="Pastrami pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pastrami pie</h3><span class="lead"></span><span class="price">331<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s10" data-sec="Fillets"><div class="sec-in"><div class="sec-head"><div><span class="num">10</span><h2>Fillets</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="Piccata Mushroom Fillet Beef fillet with vegetables, mushrooms, smoked meat and brown sauce"><div class="thumb empty" aria-hidden="true"><span>P</span></div><div class="ibody"><div class="irow"><h3>Piccata Mushroom Fillet</h3><span class="lead"></span><span class="price">436<i>ج.م</i></span></div><p class=idesc>Beef fillet with vegetables, mushrooms, smoked meat and brown sauce</p></div></li><li class="item" data-k="Reef &amp; Beef Fillet "><div class="thumb"><img src="assets/d62.webp" alt="Reef &amp; Beef Fillet" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Reef &amp; Beef Fillet</h3><span class="lead"></span><span class="price">456<i>ج.م</i></span></div></div></li><li class="item" data-k="Mushroom Fillet Beef fillet covered with delicious brown or white mushroom sauce"><div class="thumb"><img src="assets/d63.webp" alt="Mushroom Fillet" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mushroom Fillet</h3><span class="lead"></span><span class="price">436<i>ج.م</i></span></div><p class=idesc>Beef fillet covered with delicious brown or white mushroom sauce</p></div></li><li class="item" data-k="Fillet Jack Beef fillet with vegetables, mushrooms, smoked meat and brown sauce"><div class="thumb"><img src="assets/d64.webp" alt="Fillet Jack" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Fillet Jack</h3><span class="lead"></span><span class="price">436<i>ج.م</i></span></div><p class=idesc>Beef fillet with vegetables, mushrooms, smoked meat and brown sauce</p></div></li><li class="item" data-k="Fillet Poifer Felto covered with traditional French pepper sauce"><div class="thumb"><img src="assets/d65.webp" alt="Fillet Poifer" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Fillet Poifer</h3><span class="lead"></span><span class="price">436<i>ج.م</i></span></div><p class=idesc>Felto covered with traditional French pepper sauce</p></div></li></ul></div></section><section class="sec" id="s11" data-sec="Vouchers"><div class="sec-in"><div class="sec-head"><div><span class="num">11</span><h2>Vouchers</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="Voucher 1000 EGP "><div class="thumb"><img src="assets/d66.webp" alt="Voucher 1000 EGP" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Voucher 1000 EGP</h3><span class="lead"></span><span class="price">850<i>ج.م</i></span></div></div></li><li class="item" data-k="Voucher 500 EGP "><div class="thumb"><img src="assets/d67.webp" alt="Voucher 500 EGP" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Voucher 500 EGP</h3><span class="lead"></span><span class="price">400<i>ج.م</i></span></div></div></li><li class="item" data-k="Voucher 200 EGP "><div class="thumb"><img src="assets/d68.webp" alt="Voucher 200 EGP" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Voucher 200 EGP</h3><span class="lead"></span><span class="price">160<i>ج.م</i></span></div></div></li><li class="item" data-k="Voucher 100 EGP "><div class="thumb"><img src="assets/d69.webp" alt="Voucher 100 EGP" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Voucher 100 EGP</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s12" data-sec="VIP Cards"><div class="sec-in"><div class="sec-head"><div><span class="num">12</span><h2>VIP Cards</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="VIP 25% "><div class="thumb"><img src="assets/d70.webp" alt="VIP 25%" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>VIP 25%</h3><span class="lead"></span><span class="price">1500<i>ج.م</i></span></div></div></li><li class="item" data-k="VIP 20% "><div class="thumb"><img src="assets/d71.webp" alt="VIP 20%" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>VIP 20%</h3><span class="lead"></span><span class="price">1000<i>ج.م</i></span></div></div></li><li class="item" data-k="VIP 15% "><div class="thumb"><img src="assets/d72.webp" alt="VIP 15%" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>VIP 15%</h3><span class="lead"></span><span class="price">600<i>ج.م</i></span></div></div></li><li class="item" data-k="VIP 10% "><div class="thumb"><img src="assets/d73.webp" alt="VIP 10%" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>VIP 10%</h3><span class="lead"></span><span class="price">400<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s13" data-sec="Mega"><div class="sec-in"><div class="sec-head"><div><span class="num">13</span><h2>Mega</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="Mega Waffles A selection of waffles with different toppings (blueberry – strawberry – banana – caramel – crunchy Chocolate – lotus –"><div class="thumb"><img src="assets/d74.webp" alt="Mega Waffles" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mega Waffles</h3><span class="lead"></span><span class="price">326<i>ج.م</i></span></div><p class=idesc>A selection of waffles with different toppings (blueberry – strawberry – banana – caramel – crunchy Chocolate – lotus –</p></div></li><li class="item" data-k="Mega Chocolate Fondue Assortment of brownies, marshmallows and fruits with topping."><div class="thumb"><img src="assets/d75.webp" alt="Mega Chocolate Fondue" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mega Chocolate Fondue</h3><span class="lead"></span><span class="price">351<i>ج.م</i></span></div><p class=idesc>Assortment of brownies, marshmallows and fruits with topping.</p></div></li><li class="item" data-k="Mega Pancakes 30 Pieces 30 pieces of freshly baked mini pancake with 4 different toppings (caramel – lotus – chocolate with hazelnut – crispy ch"><div class="thumb"><img src="assets/d76.webp" alt="Mega Pancakes 30 Pieces" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mega Pancakes 30 Pieces</h3><span class="lead"></span><span class="price">326<i>ج.م</i></span></div><p class=idesc>30 pieces of freshly baked mini pancake with 4 different toppings (caramel – lotus – chocolate with hazelnut – crispy ch</p></div></li></ul></div></section><section class="sec alt" id="s14" data-sec="Crepe"><div class="sec-in"><div class="sec-head"><div><span class="num">14</span><h2>Crepe</h2></div><span class="cnt">7 أصناف</span></div><ul class="items"><li class="item" data-k="White chocolate Crepe "><div class="thumb"><img src="assets/d77.webp" alt="White chocolate Crepe" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>White chocolate Crepe</h3><span class="lead"></span><span class="price">326<i>ج.م</i></span></div></div></li><li class="item" data-k="Lotus Crepe "><div class="thumb"><img src="assets/d78.webp" alt="Lotus Crepe" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Lotus Crepe</h3><span class="lead"></span><span class="price">13599<i>ج.م</i></span></div></div></li><li class="item" data-k="Fettuccine Lotus Crepe Fettuccine crepe – ice cream – nuts – Louts"><div class="thumb"><img src="assets/d79.webp" alt="Fettuccine Lotus Crepe" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Fettuccine Lotus Crepe</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div><p class=idesc>Fettuccine crepe – ice cream – nuts – Louts</p></div></li><li class="item" data-k="Fettuccine Huzelnut chocolate Crepe Fettuccine crepe – ice cream – nuts – nutella"><div class="thumb"><img src="assets/d80.webp" alt="Fettuccine Huzelnut chocolate Crepe" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Fettuccine Huzelnut chocolate Crepe</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div><p class=idesc>Fettuccine crepe – ice cream – nuts – nutella</p></div></li><li class="item" data-k="Crunchy chocolate Crepe Crepe – chocolate – white chocolate sauce – dark chocolate sauce"><div class="thumb"><img src="assets/d81.webp" alt="Crunchy chocolate Crepe" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Crunchy chocolate Crepe</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div><p class=idesc>Crepe – chocolate – white chocolate sauce – dark chocolate sauce</p></div></li><li class="item" data-k="Huzelnut Chocolate Crepe Nutella – ice cream – nuts"><div class="thumb"><img src="assets/d82.webp" alt="Huzelnut Chocolate Crepe" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Huzelnut Chocolate Crepe</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div><p class=idesc>Nutella – ice cream – nuts</p></div></li><li class="item" data-k="Banana Caramel Crepe Banana – caramel – ice cream – nuts"><div class="thumb"><img src="assets/d83.webp" alt="Banana Caramel Crepe" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Banana Caramel Crepe</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Banana – caramel – ice cream – nuts</p></div></li></ul></div></section><section class="sec" id="s15" data-sec="Waffels"><div class="sec-in"><div class="sec-head"><div><span class="num">15</span><h2>Waffels</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="Hazelnut &amp; Banana Caramel Waffles Waffles – Whipped cream – Banana – Milk chocolate sauce White chocolate sauce"><div class="thumb"><img src="assets/d84.webp" alt="Hazelnut &amp; Banana Caramel Waffles" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Hazelnut &amp; Banana Caramel Waffles</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Waffles – Whipped cream – Banana – Milk chocolate sauce White chocolate sauce</p></div></li><li class="item" data-k="Crunchy Chocolate Waffles "><div class="thumb"><img src="assets/d85.webp" alt="Crunchy Chocolate Waffles" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Crunchy Chocolate Waffles</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div></div></li><li class="item" data-k="Lotus Waffle Waffle – lotus sauce – ice cream"><div class="thumb"><img src="assets/d86.webp" alt="Lotus Waffle" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Lotus Waffle</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div><p class=idesc>Waffle – lotus sauce – ice cream</p></div></li><li class="item" data-k="Waffle Hazelnut Chocolate Waffle – Nutella – nuts – ice cream – chocolate sauce"><div class="thumb"><img src="assets/d87.webp" alt="Waffle Hazelnut Chocolate" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Waffle Hazelnut Chocolate</h3><span class="lead"></span><span class="price">131<i>ج.م</i></span></div><p class=idesc>Waffle – Nutella – nuts – ice cream – chocolate sauce</p></div></li><li class="item" data-k="Caramel Banana Waffle Waffle – banana – caramel – ice cream – nuts"><div class="thumb"><img src="assets/d88.webp" alt="Caramel Banana Waffle" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Caramel Banana Waffle</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Waffle – banana – caramel – ice cream – nuts</p></div></li><li class="item" data-k="Waffle fruity Waffle – fruits – cream – honey – nuts – ice cream"><div class="thumb"><img src="assets/d89.webp" alt="Waffle fruity" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Waffle fruity</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Waffle – fruits – cream – honey – nuts – ice cream</p></div></li></ul></div></section><section class="sec alt" id="s16" data-sec="pancake"><div class="sec-in"><div class="sec-head"><div><span class="num">16</span><h2>pancake</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="Banana Caramel Pancake Pancake – banana – caramel – ice cream – nuts"><div class="thumb"><img src="assets/d90.webp" alt="Banana Caramel Pancake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Banana Caramel Pancake</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Pancake – banana – caramel – ice cream – nuts</p></div></li><li class="item" data-k="lotus Pancake "><div class="thumb"><img src="assets/d91.webp" alt="lotus Pancake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>lotus Pancake</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div></div></li><li class="item" data-k="Crunchy Chocolate Pancake "><div class="thumb"><img src="assets/d92.webp" alt="Crunchy Chocolate Pancake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Crunchy Chocolate Pancake</h3><span class="lead"></span><span class="price">136<i>ج.م</i></span></div></div></li><li class="item" data-k="Pancake Hazelnut Chocolate Pancake – Hazelnut Chocolate – nuts – ice cream – chocolate sauce"><div class="thumb"><img src="assets/d93.webp" alt="Pancake Hazelnut Chocolate" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pancake Hazelnut Chocolate</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Pancake – Hazelnut Chocolate – nuts – ice cream – chocolate sauce</p></div></li></ul></div></section><section class="sec" id="s17" data-sec="sweet pie"><div class="sec-in"><div class="sec-head"><div><span class="num">17</span><h2>sweet pie</h2></div><span class="cnt">8 أصناف</span></div><ul class="items"><li class="item" data-k="Crunchy chocolate Pie "><div class="thumb"><img src="assets/d94.webp" alt="Crunchy chocolate Pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Crunchy chocolate Pie</h3><span class="lead"></span><span class="price">276<i>ج.م</i></span></div></div></li><li class="item" data-k="Banana &amp; caramel &amp; Whipped "><div class="thumb"><img src="assets/d95.webp" alt="Banana &amp; caramel &amp; Whipped" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Banana &amp; caramel &amp; Whipped</h3><span class="lead"></span><span class="price">296<i>ج.م</i></span></div></div></li><li class="item" data-k="White chocolate pie "><div class="thumb"><img src="assets/d96.webp" alt="White chocolate pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>White chocolate pie</h3><span class="lead"></span><span class="price">276<i>ج.م</i></span></div></div></li><li class="item" data-k="lotus nuts pie "><div class="thumb empty" aria-hidden="true"><span>l</span></div><div class="ibody"><div class="irow"><h3>lotus nuts pie</h3><span class="lead"></span><span class="price">276<i>ج.م</i></span></div></div></li><li class="item" data-k="Hazelnut cholate &amp; Nuts "><div class="thumb empty" aria-hidden="true"><span>H</span></div><div class="ibody"><div class="irow"><h3>Hazelnut cholate &amp; Nuts</h3><span class="lead"></span><span class="price">296<i>ج.م</i></span></div></div></li><li class="item" data-k="Hazelnut cholate, Banana &amp; Hazelnut Pie "><div class="thumb"><img src="assets/d97.webp" alt="Hazelnut cholate, Banana &amp; Hazelnut Pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Hazelnut cholate, Banana &amp; Hazelnut Pie</h3><span class="lead"></span><span class="price">296<i>ج.م</i></span></div></div></li><li class="item" data-k="Sugar &amp; Custared pie "><div class="thumb"><img src="assets/d98.webp" alt="Sugar &amp; Custared pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Sugar &amp; Custared pie</h3><span class="lead"></span><span class="price">206<i>ج.م</i></span></div></div></li><li class="item" data-k="Qishta &amp; Honey nuts pie "><div class="thumb"><img src="assets/d99.webp" alt="Qishta &amp; Honey nuts pie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Qishta &amp; Honey nuts pie</h3><span class="lead"></span><span class="price">311<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s18" data-sec="Seafood"><div class="sec-in"><div class="sec-head"><div><span class="num">18</span><h2>Seafood</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="Mix Fried Seafood Selections from the fisherman’s basket"><div class="thumb"><img src="assets/d100.webp" alt="Mix Fried Seafood" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mix Fried Seafood</h3><span class="lead"></span><span class="price">436<i>ج.م</i></span></div><p class=idesc>Selections from the fisherman’s basket</p></div></li><li class="item" data-k="North Coast Salmon with shrimp and cream sauce"><div class="thumb"><img src="assets/d101.webp" alt="North Coast" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>North Coast</h3><span class="lead"></span><span class="price">500<i>ج.م</i></span></div><p class=idesc>Salmon with shrimp and cream sauce</p></div></li><li class="item" data-k="Fried Seafood Gratin Fried fish fillet with vegetables, shrimp and melted cheese"><div class="thumb"><img src="assets/d102.webp" alt="Fried Seafood Gratin" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Fried Seafood Gratin</h3><span class="lead"></span><span class="price">436<i>ج.م</i></span></div><p class=idesc>Fried fish fillet with vegetables, shrimp and melted cheese</p></div></li></ul></div></section><section class="sec" id="s19" data-sec="Chicken"><div class="sec-in"><div class="sec-head"><div><span class="num">19</span><h2>Chicken</h2></div><span class="cnt">14 أصناف</span></div><ul class="items"><li class="item" data-k="Crispy Chili Chicken chili chicken with Marinara sauce Spicy ,mozzarilla cheese"><div class="thumb"><img src="assets/d103.webp" alt="Crispy Chili Chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Crispy Chili Chicken</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div><p class=idesc>chili chicken with Marinara sauce Spicy ,mozzarilla cheese</p></div></li><li class="item" data-k="Hussle Buck Chiken breasts with spinage cream sauce in the Wonderful Italian way"><div class="thumb"><img src="assets/d104.webp" alt="Hussle Buck" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Hussle Buck</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div><p class=idesc>Chiken breasts with spinage cream sauce in the Wonderful Italian way</p></div></li><li class="item" data-k="Chili Mushroom &amp; Cheese Chicken breasts covered with mushroom , vegetables , hot pepper,Mozzarella cheese ,hot rose sauce"><div class="thumb"><img src="assets/d105.webp" alt="Chili Mushroom &amp; Cheese" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chili Mushroom &amp; Cheese</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div><p class=idesc>Chicken breasts covered with mushroom , vegetables , hot pepper,Mozzarella cheese ,hot rose sauce</p></div></li><li class="item" data-k="Shish Tawook Carefully marinated chicken breast pieces with vegetables"><div class="thumb"><img src="assets/d106.webp" alt="Shish Tawook" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Shish Tawook</h3><span class="lead"></span><span class="price">376<i>ج.م</i></span></div><p class=idesc>Carefully marinated chicken breast pieces with vegetables</p></div></li><li class="item" data-k="Western Chicken Grilled chicken breasts with mushrooms and peppers covered with mozzarella cheese"><div class="thumb"><img src="assets/d107.webp" alt="Western Chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Western Chicken</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div><p class=idesc>Grilled chicken breasts with mushrooms and peppers covered with mozzarella cheese</p></div></li><li class="item" data-k="Chicken Supreme Chicken breasts with Mushroom and Smoked Beef and White Sauce"><div class="thumb"><img src="assets/d108.webp" alt="Chicken Supreme" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Supreme</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div><p class=idesc>Chicken breasts with Mushroom and Smoked Beef and White Sauce</p></div></li><li class="item" data-k="Chicken Cheese &amp;; Smocked Turky "><div class="thumb"><img src="assets/d109.webp" alt="Chicken Cheese &amp;; Smocked Turky" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Cheese &amp;; Smocked Turky</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div></div></li><li class="item" data-k="Trippel Chicken tripple chicken panne , apane piece covered with mozzarella cheese and marinara sauce , apiece covered with mozzarella c"><div class="thumb"><img src="assets/d110.webp" alt="Trippel Chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Trippel Chicken</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div><p class=idesc>tripple chicken panne , apane piece covered with mozzarella cheese and marinara sauce , apiece covered with mozzarella c</p></div></li><li class="item" data-k="Cordon Blu "><div class="thumb"><img src="assets/d111.webp" alt="Cordon Blu" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Cordon Blu</h3><span class="lead"></span><span class="price">376<i>ج.م</i></span></div></div></li><li class="item" data-k="Crispy Chicken Mushroom Crispy chicken breasts covered with mushrooms, mozzarella cheese and delicious sauce"><div class="thumb"><img src="assets/d112.webp" alt="Crispy Chicken Mushroom" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Crispy Chicken Mushroom</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div><p class=idesc>Crispy chicken breasts covered with mushrooms, mozzarella cheese and delicious sauce</p></div></li><li class="item" data-k="Grilled Half Chicken Grilled boneless half chicken Served with saj bread , Hot potatoes ,Tomeya , Rice with almonds and raisins"><div class="thumb"><img src="assets/d113.webp" alt="Grilled Half Chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Grilled Half Chicken</h3><span class="lead"></span><span class="price">376<i>ج.م</i></span></div><p class=idesc>Grilled boneless half chicken Served with saj bread , Hot potatoes ,Tomeya , Rice with almonds and raisins</p></div></li><li class="item" data-k="South Chicken &amp; Shrimp Grilled chicken breasts with Mexican mixture, smoked meat, mushrooms, mozzarella and shrimps"><div class="thumb"><img src="assets/d114.webp" alt="South Chicken &amp; Shrimp" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>South Chicken &amp; Shrimp</h3><span class="lead"></span><span class="price">386<i>ج.م</i></span></div><p class=idesc>Grilled chicken breasts with Mexican mixture, smoked meat, mushrooms, mozzarella and shrimps</p></div></li><li class="item" data-k="Trocadero Chicken Grilled Chicken breasts covered with marinara sauce with Basil,Olives and Mozzarella cheese"><div class="thumb"><img src="assets/d115.webp" alt="Trocadero Chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Trocadero Chicken</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div><p class=idesc>Grilled Chicken breasts covered with marinara sauce with Basil,Olives and Mozzarella cheese</p></div></li><li class="item" data-k="Chicken Jack Grilled Chicken breasts with vegetables ,Mushroom ,Beef Bacon, Mozzarella and crème sauce in addition to Mexican red bea"><div class="thumb"><img src="assets/d116.webp" alt="Chicken Jack" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Jack</h3><span class="lead"></span><span class="price">356<i>ج.م</i></span></div><p class=idesc>Grilled Chicken breasts with vegetables ,Mushroom ,Beef Bacon, Mozzarella and crème sauce in addition to Mexican red bea</p></div></li></ul></div></section><section class="sec alt" id="s20" data-sec="Fajita"><div class="sec-in"><div class="sec-head"><div><span class="num">20</span><h2>Fajita</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="Shrimp Fajita Spicy shrimp with vegetables"><div class="thumb"><img src="assets/d117.webp" alt="Shrimp Fajita" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Shrimp Fajita</h3><span class="lead"></span><span class="price">496<i>ج.م</i></span></div><p class=idesc>Spicy shrimp with vegetables</p></div></li><li class="item" data-k="Western Chicken Fajitas Chicken slices with Mexican vegetables and covered with cheese and mushrooms"><div class="thumb"><img src="assets/d118.webp" alt="Western Chicken Fajitas" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Western Chicken Fajitas</h3><span class="lead"></span><span class="price">411<i>ج.م</i></span></div><p class=idesc>Chicken slices with Mexican vegetables and covered with cheese and mushrooms</p></div></li><li class="item" data-k="Mix Fajitas A mixture of marinated meat and chicken slices with vegetables"><div class="thumb"><img src="assets/d119.webp" alt="Mix Fajitas" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mix Fajitas</h3><span class="lead"></span><span class="price">396<i>ج.م</i></span></div><p class=idesc>A mixture of marinated meat and chicken slices with vegetables</p></div></li><li class="item" data-k="Classic Chicken Fajita half pound of marinated chicken strips with vegetables"><div class="thumb"><img src="assets/d120.webp" alt="Classic Chicken Fajita" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Classic Chicken Fajita</h3><span class="lead"></span><span class="price">386<i>ج.م</i></span></div><p class=idesc>half pound of marinated chicken strips with vegetables</p></div></li><li class="item" data-k="Classic Beef Fajita Half a pound of marinated steak with vegetables"><div class="thumb"><img src="assets/d121.webp" alt="Classic Beef Fajita" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Classic Beef Fajita</h3><span class="lead"></span><span class="price">446<i>ج.م</i></span></div><p class=idesc>Half a pound of marinated steak with vegetables</p></div></li></ul></div></section><section class="sec" id="s21" data-sec="Mega Meals"><div class="sec-in"><div class="sec-head"><div><span class="num">21</span><h2>Mega Meals</h2></div><span class="cnt">صنفان</span></div><ul class="items"><li class="item" data-k="Mega Fish Pepper Lemon Fish – Fish Gratin Seafood – Mix Fried Seafood – Mix Grilled Seafood"><div class="thumb"><img src="assets/d122.webp" alt="Mega Fish" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mega Fish</h3><span class="lead"></span><span class="price">691<i>ج.م</i></span></div><p class=idesc>Pepper Lemon Fish – Fish Gratin Seafood – Mix Fried Seafood – Mix Grilled Seafood</p></div></li><li class="item" data-k="Mega chicken Crispy Chicken Mushroom – Western Chicken – South Chicken &amp; Shrimp – Hustle Buck"><div class="thumb"><img src="assets/d123.webp" alt="Mega chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mega chicken</h3><span class="lead"></span><span class="price">591<i>ج.م</i></span></div><p class=idesc>Crispy Chicken Mushroom – Western Chicken – South Chicken &amp; Shrimp – Hustle Buck</p></div></li></ul></div></section><section class="sec alt" id="s22" data-sec="Toast"><div class="sec-in"><div class="sec-head"><div><span class="num">22</span><h2>Toast</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="Mix Toast Slices of beef bacon, smoked turkey and cream cheese"><div class="thumb"><img src="assets/d124.webp" alt="Mix Toast" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mix Toast</h3><span class="lead"></span><span class="price">246<i>ج.م</i></span></div><p class=idesc>Slices of beef bacon, smoked turkey and cream cheese</p></div></li><li class="item" data-k="Club Sandwich Layers of smoked turkey, cheddar cheese, tuna and eggs"><div class="thumb"><img src="assets/d125.webp" alt="Club Sandwich" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Club Sandwich</h3><span class="lead"></span><span class="price">276<i>ج.م</i></span></div><p class=idesc>Layers of smoked turkey, cheddar cheese, tuna and eggs</p></div></li><li class="item" data-k="Smoked Turkey Smoked turkey slices with cheddar slices"><div class="thumb"><img src="assets/d126.webp" alt="Smoked Turkey" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Smoked Turkey</h3><span class="lead"></span><span class="price">246<i>ج.م</i></span></div><p class=idesc>Smoked turkey slices with cheddar slices</p></div></li><li class="item" data-k="cheese toast Cheddar cheese with cream cheese"><div class="thumb"><img src="assets/d127.webp" alt="cheese toast" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>cheese toast</h3><span class="lead"></span><span class="price">221<i>ج.م</i></span></div><p class=idesc>Cheddar cheese with cream cheese</p></div></li><li class="item" data-k="Chicken Toast Grilled chicken breasts and cream cheese"><div class="thumb"><img src="assets/d128.webp" alt="Chicken Toast" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Toast</h3><span class="lead"></span><span class="price">246<i>ج.م</i></span></div><p class=idesc>Grilled chicken breasts and cream cheese</p></div></li></ul></div></section><section class="sec" id="s23" data-sec="Sandwiches"><div class="sec-in"><div class="sec-head"><div><span class="num">23</span><h2>Sandwiches</h2></div><span class="cnt">9 أصناف</span></div><ul class="items"><li class="item" data-k="Mexicano Spicy Chicken Crispy chicken breasts with pico de gallo and cheddar cheese"><div class="thumb"><img src="assets/d129.webp" alt="Mexicano Spicy Chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mexicano Spicy Chicken</h3><span class="lead"></span><span class="price">236<i>ج.م</i></span></div><p class=idesc>Crispy chicken breasts with pico de gallo and cheddar cheese</p></div></li><li class="item" data-k="Smoke Salmon Smoked salmon slices with tartar sauce, lettuce and onion rings"><div class="thumb"><img src="assets/d130.webp" alt="Smoke Salmon" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Smoke Salmon</h3><span class="lead"></span><span class="price">286<i>ج.م</i></span></div><p class=idesc>Smoked salmon slices with tartar sauce, lettuce and onion rings</p></div></li><li class="item" data-k="Crispy Chicken Wrap Crispy chicken breasts with lettuce, tomatoes, mayonnaise and cheddar cheese served in Mexican bread"><div class="thumb"><img src="assets/d131.webp" alt="Crispy Chicken Wrap" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Crispy Chicken Wrap</h3><span class="lead"></span><span class="price">236<i>ج.م</i></span></div><p class=idesc>Crispy chicken breasts with lettuce, tomatoes, mayonnaise and cheddar cheese served in Mexican bread</p></div></li><li class="item" data-k="Cordon Bleu Chicken pane breasts with smoked beef, mozzarella cheese and fondue"><div class="thumb"><img src="assets/d132.webp" alt="Cordon Bleu" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Cordon Bleu</h3><span class="lead"></span><span class="price">236<i>ج.م</i></span></div><p class=idesc>Chicken pane breasts with smoked beef, mozzarella cheese and fondue</p></div></li><li class="item" data-k="Italian Chicken Panne chicken breasts with marinara, mozzarella and olives"><div class="thumb"><img src="assets/d133.webp" alt="Italian Chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Italian Chicken</h3><span class="lead"></span><span class="price">236<i>ج.م</i></span></div><p class=idesc>Panne chicken breasts with marinara, mozzarella and olives</p></div></li><li class="item" data-k="Champion Chicken Crispy chicken fingers with spicy champagne sauce"><div class="thumb"><img src="assets/d134.webp" alt="Champion Chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Champion Chicken</h3><span class="lead"></span><span class="price">236<i>ج.م</i></span></div><p class=idesc>Crispy chicken fingers with spicy champagne sauce</p></div></li><li class="item" data-k="Chicken Fajita Chicken with mexican vegetables"><div class="thumb"><img src="assets/d135.webp" alt="Chicken Fajita" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Fajita</h3><span class="lead"></span><span class="price">236<i>ج.م</i></span></div><p class=idesc>Chicken with mexican vegetables</p></div></li><li class="item" data-k="Grilled Chicken BBQ Smoked Grilled chicken breast covered with cheese and mushroom"><div class="thumb"><img src="assets/d136.webp" alt="Grilled Chicken BBQ Smoked" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Grilled Chicken BBQ Smoked</h3><span class="lead"></span><span class="price">236<i>ج.م</i></span></div><p class=idesc>Grilled chicken breast covered with cheese and mushroom</p></div></li><li class="item" data-k="Crispy Chicken BBQ Smoked Crispy chicken breasts with mushrooms and mozzarella cheese"><div class="thumb"><img src="assets/d137.webp" alt="Crispy Chicken BBQ Smoked" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Crispy Chicken BBQ Smoked</h3><span class="lead"></span><span class="price">236<i>ج.م</i></span></div><p class=idesc>Crispy chicken breasts with mushrooms and mozzarella cheese</p></div></li></ul></div></section><section class="sec alt" id="s24" data-sec="Burger"><div class="sec-in"><div class="sec-head"><div><span class="num">24</span><h2>Burger</h2></div><span class="cnt">7 أصناف</span></div><ul class="items"><li class="item" data-k="Beef Burger &amp; Crispy Chicken 2pices crispy strips – bbq mayonnise sauce – slice smoked turkey – mozzarilla"><div class="thumb"><img src="assets/d138.webp" alt="Beef Burger &amp; Crispy Chicken" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Beef Burger &amp; Crispy Chicken</h3><span class="lead"></span><span class="price">286<i>ج.م</i></span></div><p class=idesc>2pices crispy strips – bbq mayonnise sauce – slice smoked turkey – mozzarilla</p></div></li><li class="item" data-k="Pizza Burger � pound of our burger sandwiched between two layers of salami pizza"><div class="thumb"><img src="assets/d139.webp" alt="Pizza Burger" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pizza Burger</h3><span class="lead"></span><span class="price">266<i>ج.م</i></span></div><p class=idesc>� pound of our burger sandwiched between two layers of salami pizza</p></div></li><li class="item" data-k="Western Burger Burger covered with mushrooms and cheese"><div class="thumb"><img src="assets/d140.webp" alt="Western Burger" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Western Burger</h3><span class="lead"></span><span class="price">266<i>ج.م</i></span></div><p class=idesc>Burger covered with mushrooms and cheese</p></div></li><li class="item" data-k="Blue cheese burger Burger covered with mozzarella cheese and blue cheese"><div class="thumb"><img src="assets/d141.webp" alt="Blue cheese burger" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Blue cheese burger</h3><span class="lead"></span><span class="price">266<i>ج.م</i></span></div><p class=idesc>Burger covered with mozzarella cheese and blue cheese</p></div></li><li class="item" data-k="BBQ Burger Sticks Burger covered with BBQ, mozzarella sticks and beef bacon"><div class="thumb"><img src="assets/d142.webp" alt="BBQ Burger Sticks" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>BBQ Burger Sticks</h3><span class="lead"></span><span class="price">266<i>ج.م</i></span></div><p class=idesc>Burger covered with BBQ, mozzarella sticks and beef bacon</p></div></li><li class="item" data-k="Mix Pablo Cheese burger Seven ounces of ground beef, seasoned, topped with cheese and eggs"><div class="thumb"><img src="assets/d143.webp" alt="Mix Pablo Cheese burger" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mix Pablo Cheese burger</h3><span class="lead"></span><span class="price">251<i>ج.م</i></span></div><p class=idesc>Seven ounces of ground beef, seasoned, topped with cheese and eggs</p></div></li><li class="item" data-k="Pablo Cheese burger Quarter pound of our burger covered with cheese"><div class="thumb"><img src="assets/d144.webp" alt="Pablo Cheese burger" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pablo Cheese burger</h3><span class="lead"></span><span class="price">236<i>ج.م</i></span></div><p class=idesc>Quarter pound of our burger covered with cheese</p></div></li></ul></div></section><section class="sec" id="s25" data-sec="Pizza"><div class="sec-in"><div class="sec-head"><div><span class="num">25</span><h2>Pizza</h2></div><span class="cnt">16 أصناف</span></div><ul class="items"><li class="item" data-k="Big Tisty Pizza "><div class="thumb"><img src="assets/d145.webp" alt="Big Tisty Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Big Tisty Pizza</h3><span class="lead"></span><span class="price">286<i>ج.م</i></span></div></div></li><li class="item" data-k="Mix Cheese Pizza "><div class="thumb"><img src="assets/d146.webp" alt="Mix Cheese Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mix Cheese Pizza</h3><span class="lead"></span><span class="price">286<i>ج.م</i></span></div></div></li><li class="item" data-k="Chicken Ranch Pizza "><div class="thumb"><img src="assets/d147.webp" alt="Chicken Ranch Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken Ranch Pizza</h3><span class="lead"></span><span class="price">286<i>ج.م</i></span></div></div></li><li class="item" data-k="Jungle Pizza "><div class="thumb"><img src="assets/d148.webp" alt="Jungle Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Jungle Pizza</h3><span class="lead"></span><span class="price">321<i>ج.م</i></span></div></div></li><li class="item" data-k="Quattro Formaggi Pizza "><div class="thumb"><img src="assets/d149.webp" alt="Quattro Formaggi Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Quattro Formaggi Pizza</h3><span class="lead"></span><span class="price">296<i>ج.م</i></span></div></div></li><li class="item" data-k="Oriantal Sausage pizza Sausage – olives – mozzarella cheese – marinara – colored peppers"><div class="thumb"><img src="assets/d150.webp" alt="Oriantal Sausage pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Oriantal Sausage pizza</h3><span class="lead"></span><span class="price">316<i>ج.م</i></span></div><p class=idesc>Sausage – olives – mozzarella cheese – marinara – colored peppers</p></div></li><li class="item" data-k="Mexican Pizza Minced meat, spices and Mexican pepper"><div class="thumb"><img src="assets/d151.webp" alt="Mexican Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mexican Pizza</h3><span class="lead"></span><span class="price">296<i>ج.م</i></span></div><p class=idesc>Minced meat, spices and Mexican pepper</p></div></li><li class="item" data-k="Seafood Pizza Shrimp – crab – calimari – mussels – olives – marinara – colored pepper – mozzarella cheese"><div class="thumb"><img src="assets/d152.webp" alt="Seafood Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Seafood Pizza</h3><span class="lead"></span><span class="price">386<i>ج.م</i></span></div><p class=idesc>Shrimp – crab – calimari – mussels – olives – marinara – colored pepper – mozzarella cheese</p></div></li><li class="item" data-k="Chicken BBQ Chicken breasts – BBQ – colored peppers – mozzarella cheese – olives"><div class="thumb"><img src="assets/d153.webp" alt="Chicken BBQ" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Chicken BBQ</h3><span class="lead"></span><span class="price">286<i>ج.م</i></span></div><p class=idesc>Chicken breasts – BBQ – colored peppers – mozzarella cheese – olives</p></div></li><li class="item" data-k="Pizza Margherita Mozzarella cheese – marinara"><div class="thumb"><img src="assets/d154.webp" alt="Pizza Margherita" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pizza Margherita</h3><span class="lead"></span><span class="price">211<i>ج.م</i></span></div><p class=idesc>Mozzarella cheese – marinara</p></div></li><li class="item" data-k="Fajita Pizza Mexican vegetables – chicken breasts – jalapeno – mozzarella cheese"><div class="thumb"><img src="assets/d155.webp" alt="Fajita Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Fajita Pizza</h3><span class="lead"></span><span class="price">256<i>ج.م</i></span></div><p class=idesc>Mexican vegetables – chicken breasts – jalapeno – mozzarella cheese</p></div></li><li class="item" data-k="Sausage Pizza Sosis – mozzarella cheese – olives – colored peppers – marinara"><div class="thumb"><img src="assets/d156.webp" alt="Sausage Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Sausage Pizza</h3><span class="lead"></span><span class="price">296<i>ج.م</i></span></div><p class=idesc>Sosis – mozzarella cheese – olives – colored peppers – marinara</p></div></li><li class="item" data-k="Salami Pizza Salami – mozzarella cheese – olives – marinara – colored peppers"><div class="thumb"><img src="assets/d157.webp" alt="Salami Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Salami Pizza</h3><span class="lead"></span><span class="price">286<i>ج.م</i></span></div><p class=idesc>Salami – mozzarella cheese – olives – marinara – colored peppers</p></div></li><li class="item" data-k="Shrimp Pizza Shrimp – vegetables – mozzarella cheese – olives – marinara"><div class="thumb"><img src="assets/d158.webp" alt="Shrimp Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Shrimp Pizza</h3><span class="lead"></span><span class="price">386<i>ج.م</i></span></div><p class=idesc>Shrimp – vegetables – mozzarella cheese – olives – marinara</p></div></li><li class="item" data-k="Pastrami Pizza Pastrami – olives – mozzarella – colored peppers – marinara"><div class="thumb"><img src="assets/d159.webp" alt="Pastrami Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pastrami Pizza</h3><span class="lead"></span><span class="price">296<i>ج.م</i></span></div><p class=idesc>Pastrami – olives – mozzarella – colored peppers – marinara</p></div></li><li class="item" data-k="Pablo Pizza Chicken breasts – crab – shrimp – colored peppers – olives – mozzarella – marinara"><div class="thumb"><img src="assets/d160.webp" alt="Pablo Pizza" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pablo Pizza</h3><span class="lead"></span><span class="price">316<i>ج.م</i></span></div><p class=idesc>Chicken breasts – crab – shrimp – colored peppers – olives – mozzarella – marinara</p></div></li></ul></div></section><figure class="band"><img src="assets/d146.webp" alt="Mix Cheese Pizza" loading="lazy" decoding="async"><figcaption>Mix Cheese Pizza</figcaption></figure><section class="sec alt" id="s26" data-sec="breakfast"><div class="sec-in"><div class="sec-head"><div><span class="num">26</span><h2>breakfast</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="Pastrami Omelette All Omelettes Served with Wedges , bread and mushrooms"><div class="thumb"><img src="assets/d161.webp" alt="Pastrami Omelette" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pastrami Omelette</h3><span class="lead"></span><span class="price">166<i>ج.م</i></span></div><p class=idesc>All Omelettes Served with Wedges , bread and mushrooms</p></div></li><li class="item" data-k="Oriental breakfast All Omelettes Served with Wedges , bread and mushrooms"><div class="thumb"><img src="assets/d162.webp" alt="Oriental breakfast" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Oriental breakfast</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div><p class=idesc>All Omelettes Served with Wedges , bread and mushrooms</p></div></li><li class="item" data-k="Oriental Sausage Omelette All Omelettes Served with Wedges , bread and mushrooms"><div class="thumb"><img src="assets/d163.webp" alt="Oriental Sausage Omelette" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Oriental Sausage Omelette</h3><span class="lead"></span><span class="price">166<i>ج.م</i></span></div><p class=idesc>All Omelettes Served with Wedges , bread and mushrooms</p></div></li><li class="item" data-k="Spanish Omelette All Omelettes Served with Wedges , bread and mushrooms"><div class="thumb"><img src="assets/d164.webp" alt="Spanish Omelette" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Spanish Omelette</h3><span class="lead"></span><span class="price">156<i>ج.م</i></span></div><p class=idesc>All Omelettes Served with Wedges , bread and mushrooms</p></div></li></ul></div></section><section class="sec" id="s27" data-sec="Milk Shakes"><div class="sec-in"><div class="sec-head"><div><span class="num">27</span><h2>Milk Shakes</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="Hazelnut Chocolate Milkshake "><div class="thumb"><img src="assets/d165.webp" alt="Hazelnut Chocolate Milkshake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Hazelnut Chocolate Milkshake</h3><span class="lead"></span><span class="price">96<i>ج.م</i></span></div></div></li><li class="item" data-k="Hazelnut Chocolate Extreme Nutella milkshake with Nutella donut, whip cream and Nutella sauce"><div class="thumb"><img src="assets/d166.webp" alt="Hazelnut Chocolate Extreme" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Hazelnut Chocolate Extreme</h3><span class="lead"></span><span class="price">126<i>ج.م</i></span></div><p class=idesc>Nutella milkshake with Nutella donut, whip cream and Nutella sauce</p></div></li><li class="item" data-k="Freak Shake Chocolate Chocolate milkshake with brownies pieces, chocolate sauce and web cream"><div class="thumb"><img src="assets/d167.webp" alt="Freak Shake Chocolate" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Freak Shake Chocolate</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Chocolate milkshake with brownies pieces, chocolate sauce and web cream</p></div></li><li class="item" data-k="Oreo Heaven Freak Shake Oreo Milk Shake – Oreo Biscuits – Whip Cream"><div class="thumb"><img src="assets/d168.webp" alt="Oreo Heaven Freak Shake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Oreo Heaven Freak Shake</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Oreo Milk Shake – Oreo Biscuits – Whip Cream</p></div></li><li class="item" data-k="Oreo Shake Oreo biscuits with ice cream"><div class="thumb"><img src="assets/d169.webp" alt="Oreo Shake" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Oreo Shake</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div><p class=idesc>Oreo biscuits with ice cream</p></div></li></ul></div></section><section class="sec alt" id="s28" data-sec="Light Cocktails"><div class="sec-in"><div class="sec-head"><div><span class="num">28</span><h2>Light Cocktails</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="Cherry Cola Cola with cherry flavor"><div class="thumb"><img src="assets/d170.webp" alt="Cherry Cola" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Cherry Cola</h3><span class="lead"></span><span class="price">116<i>ج.م</i></span></div><p class=idesc>Cola with cherry flavor</p></div></li><li class="item" data-k="Orange Blue Soda with orange juice, blue querceau and mojito"><div class="thumb"><img src="assets/d171.webp" alt="Orange Blue" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Orange Blue</h3><span class="lead"></span><span class="price">106<i>ج.م</i></span></div><p class=idesc>Soda with orange juice, blue querceau and mojito</p></div></li><li class="item" data-k="Mojito Mojito Syrup – 7"><div class="thumb"><img src="assets/d172.webp" alt="Mojito" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mojito</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div><p class=idesc>Mojito Syrup – 7</p></div></li><li class="item" data-k="Lemonade With Mint "><div class="thumb"><img src="assets/d173.webp" alt="Lemonade With Mint" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Lemonade With Mint</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div></div></li><li class="item" data-k="Sunshine Pomegranate with Orange and Safin Up"><div class="thumb"><img src="assets/d174.webp" alt="Sunshine" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Sunshine</h3><span class="lead"></span><span class="price">106<i>ج.م</i></span></div><p class=idesc>Pomegranate with Orange and Safin Up</p></div></li><li class="item" data-k="Sunrise Orange and mint juice with ships up"><div class="thumb"><img src="assets/d175.webp" alt="Sunrise" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Sunrise</h3><span class="lead"></span><span class="price">106<i>ج.م</i></span></div><p class=idesc>Orange and mint juice with ships up</p></div></li></ul></div></section><section class="sec" id="s29" data-sec="Smoothie"><div class="sec-in"><div class="sec-head"><div><span class="num">29</span><h2>Smoothie</h2></div><span class="cnt">7 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="Peach Strawberry Smoothie "><div class="thumb"><img src="assets/d176.webp" alt="Peach Strawberry Smoothie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Peach Strawberry Smoothie</h3><span class="lead"></span><span class="price">106<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Watermelon Mango Smoothie "><div class="thumb"><img src="assets/d177.webp" alt="Watermelon Mango Smoothie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Watermelon Mango Smoothie</h3><span class="lead"></span><span class="price">106<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Blueberry Smoothie "><div class="thumb"><img src="assets/d178.webp" alt="Blueberry Smoothie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Blueberry Smoothie</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Fresh Lemon Mint Smoothie "><div class="thumb"><img src="assets/d179.webp" alt="Fresh Lemon Mint Smoothie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Fresh Lemon Mint Smoothie</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Mango Smoothie "><div class="thumb"><img src="assets/d180.webp" alt="Mango Smoothie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mango Smoothie</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Kiwi Pineapple Smoothie "><div class="thumb"><img src="assets/d181.webp" alt="Kiwi Pineapple Smoothie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Kiwi Pineapple Smoothie</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Strawberry Smoothie "><div class="thumb"><img src="assets/d182.webp" alt="Strawberry Smoothie" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Strawberry Smoothie</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s30" data-sec="Cocktail"><div class="sec-in"><div class="sec-head"><div><span class="num">30</span><h2>Cocktail</h2></div><span class="cnt">14 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="Fruit Yoghurt Yogurt with fresh fruits"><div class="thumb"><img src="assets/d183.webp" alt="Fruit Yoghurt" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Fruit Yoghurt</h3><span class="lead"></span><span class="price">106<i>ج.م</i></span></div><p class=idesc>Yogurt with fresh fruits</p></div></li><li class="item compact" data-k="Yogurt with honey Yogurt with honey and milk"><div class="thumb"><img src="assets/d184.webp" alt="Yogurt with honey" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Yogurt with honey</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>Yogurt with honey and milk</p></div></li><li class="item compact" data-k="Strawberry Coconut Oats "><div class="thumb"><img src="assets/d185.webp" alt="Strawberry Coconut Oats" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Strawberry Coconut Oats</h3><span class="lead"></span><span class="price">106<i>ج.م</i></span></div></div></li><li class="item compact" data-k="Strawberry banana oats Strawberry – yogurt – banana – oats – honey"><div class="thumb"><img src="assets/d186.webp" alt="Strawberry banana oats" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Strawberry banana oats</h3><span class="lead"></span><span class="price">106<i>ج.م</i></span></div><p class=idesc>Strawberry – yogurt – banana – oats – honey</p></div></li><li class="item compact" data-k="Blueberry Banana Banana – blueberry – yogurt – honey"><div class="thumb"><img src="assets/d187.webp" alt="Blueberry Banana" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Blueberry Banana</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>Banana – blueberry – yogurt – honey</p></div></li><li class="item compact" data-k="Hurricane Kiwi – pineapple – mango – banana"><div class="thumb"><img src="assets/d188.webp" alt="Hurricane" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Hurricane</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>Kiwi – pineapple – mango – banana</p></div></li><li class="item compact" data-k="Hawaii Splash cherry – pineapple – orange – kiwi"><div class="thumb"><img src="assets/d189.webp" alt="Hawaii Splash" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Hawaii Splash</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>cherry – pineapple – orange – kiwi</p></div></li><li class="item compact" data-k="Mango Colada Mango – orange – peach – vanilla – ice cream – pashon peach"><div class="thumb"><img src="assets/d190.webp" alt="Mango Colada" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Mango Colada</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>Mango – orange – peach – vanilla – ice cream – pashon peach</p></div></li><li class="item compact" data-k="Kiwi Splash cherry – pineapple – orange – kiwi"><div class="thumb"><img src="assets/d191.webp" alt="Kiwi Splash" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Kiwi Splash</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>cherry – pineapple – orange – kiwi</p></div></li><li class="item compact" data-k="Florida Fresh Cocktail Mango – guava – strawberry"><div class="thumb"><img src="assets/d192.webp" alt="Florida Fresh Cocktail" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Florida Fresh Cocktail</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>Mango – guava – strawberry</p></div></li><li class="item compact" data-k="Banana Berry Strawberry – banana – blueberry – ice cream"><div class="thumb"><img src="assets/d193.webp" alt="Banana Berry" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Banana Berry</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>Strawberry – banana – blueberry – ice cream</p></div></li><li class="item compact" data-k="Pina Colada Coconut cream with pineapple juice"><div class="thumb"><img src="assets/d194.webp" alt="Pina Colada" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pina Colada</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>Coconut cream with pineapple juice</p></div></li><li class="item compact" data-k="Pablo Cocktail Mango – strawberry – guava – banana – pashon peach"><div class="thumb"><img src="assets/d195.webp" alt="Pablo Cocktail" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Pablo Cocktail</h3><span class="lead"></span><span class="price">93<i>ج.م</i></span></div><p class=idesc>Mango – strawberry – guava – banana – pashon peach</p></div></li><li class="item compact" data-k="Action Nuts Nuts with ice cream"><div class="thumb"><img src="assets/d196.webp" alt="Action Nuts" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>Action Nuts</h3><span class="lead"></span><span class="price">146<i>ج.م</i></span></div><p class=idesc>Nuts with ice cream</p></div></li></ul></div></section>
-<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
-</main>
-
-<footer class="foot" id="order">
-  <div class="foot-in">
-    <h2>اطلب من الفرع</h2>
-    <p class="sub">الطلب والاستفسار على أرقام الفرع مباشرة.</p>
-    <div class="branches"><a class="branch" href="tel:+201220079911" target="_blank" rel="noopener"><span class="b-name">فرع الإسكندرية — بابلو إكسبريس</span><span class="b-addr">الإسكندرية</span><span class="b-cta">اطلب على واتساب <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
-    <p class="note">الأسعار والأصناف منقولة كما هي من منيو Pablo على موقعه الرسمي. الصور من صور المطعم نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المطعم.</p>
-  </div>
-</footer>
-
-<div class="orderbar">
-  <span class="lbl">اتصل بالفرع</span>
-  <a href="tel:+201220079911" target="_blank" rel="noopener">الإسكندرية — بابلو إكسبريس</a>
 </div>
+
+<!-- Cart sheet -->
+<div id="cartDrawer" class="overlay hidden" onclick="closeModalOnBackdrop(event,'cartDrawer')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="sheet-head">
+      <div>
+        <h3 id="cartTitle">مراجعة الطلب</h3>
+        <p id="cartOrderTypeSubtitle"></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="link-danger" onclick="clearCart()">مسح الكل</button>
+        <button class="round" onclick="closeCartDrawer()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+
+    <div class="sheet-scroll pad">
+      <div id="cartItemsList"></div>
+
+      <div class="panel">
+        <h4>بيانات الطلب</h4>
+        <div class="field">
+          <label for="customerNameInput">الاسم (اختياري)</label>
+          <input id="customerNameInput" type="text" placeholder="اكتب اسمك">
+        </div>
+        <div id="deliveryAddressBox" class="field hidden">
+          <label for="deliveryAddressInput">العنوان ورقم الموبايل</label>
+          <input id="deliveryAddressInput" type="text" placeholder="العنوان بالتفصيل ورقم للتواصل">
+        </div>
+        <div class="field">
+          <label for="generalOrderNote">ملاحظات على الطلب (اختياري)</label>
+          <input id="generalOrderNote" type="text" placeholder="مثال: استعجال الطلب">
+        </div>
+      </div>
+
+      <div class="sum">
+        <div><span>المجموع</span><span><span id="summarySubtotal">0</span> ج.م</span></div>
+        <div><span>الخدمة والضريبة</span><span>مشمولة</span></div>
+        <div class="grand"><span>الإجمالي</span><span><span id="summaryGrandTotal">0</span> ج.م</span></div>
+      </div>
+    </div>
+
+    <div class="sheet-foot stack">
+      <button class="btn btn-wa btn-block" onclick="submitOrderToWhatsApp(false)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>إرسال الطلب على واتساب</span>
+      </button>
+      <button class="btn btn-line btn-block" onclick="submitOrderToWhatsApp(true)">معاينة الرسالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message preview -->
+<div id="previewModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'previewModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="sheet-head">
+      <h3 id="previewTitle">معاينة الرسالة</h3>
+      <button class="round" onclick="closePreview()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-scroll pad">
+      <div class="preview" id="whatsappMessagePreviewText"></div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <button class="btn btn-line" style="flex:none" onclick="copyPreviewMessage()">نسخ</button>
+        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()">فتح واتساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastNotification" class="toast hidden" role="status"><span id="toastText"></span></div>
 
 <script>
-document.body.classList.add('js');
-const topbar=document.getElementById('topbar');
-const hero=document.querySelector('.hero');
-const chips=[...document.querySelectorAll('.chip')];
-const secs=[...document.querySelectorAll('.sec')];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* رقم واتساب المطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
+const CAFE_WHATSAPP_NUMBER = "201220079911";
+const CAFE_NAME = "Pablo";
 
-function onScroll(){
-  const past=window.scrollY>hero.offsetHeight-90;
-  topbar.classList.toggle('on',past);
-}
-onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+const CATEGORIES = [
+  { id: 'all', name: 'الكل' },
+  { id: 'c0', name: "Soup" },
+  { id: 'c1', name: "Kids Menu" },
+  { id: 'c2', name: "Appetizers" },
+  { id: 'c3', name: "Ice Drinks" },
+  { id: 'c4', name: "Soft Drinks" },
+  { id: 'c5', name: "Dessert" },
+  { id: 'c6', name: "Salad" },
+  { id: 'c7', name: "Pasta" },
+  { id: 'c8', name: "oriental pie" },
+  { id: 'c9', name: "Fillets" },
+  { id: 'c10', name: "Vouchers" },
+  { id: 'c11', name: "VIP Cards" },
+  { id: 'c12', name: "Mega" },
+  { id: 'c13', name: "Crepe" },
+  { id: 'c14', name: "Waffels" },
+  { id: 'c15', name: "pancake" },
+  { id: 'c16', name: "sweet pie" },
+  { id: 'c17', name: "Seafood" },
+  { id: 'c18', name: "Chicken" },
+  { id: 'c19', name: "Fajita" },
+  { id: 'c20', name: "Mega Meals" },
+  { id: 'c21', name: "Toast" },
+  { id: 'c22', name: "Sandwiches" },
+  { id: 'c23', name: "Burger" },
+  { id: 'c24', name: "Pizza" },
+  { id: 'c25', name: "breakfast" },
+  { id: 'c26', name: "Milk Shakes" },
+  { id: 'c27', name: "Light Cocktails" },
+  { id: 'c28', name: "Smoothie" },
+  { id: 'c29', name: "Cocktail" }
+];
 
-// scroll spy
-if('IntersectionObserver' in window){
-  const spy=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(!e.isIntersecting)return;
-      const id=e.target.id;
-      chips.forEach(c=>{
-        const on=c.getAttribute('href')==='#'+id;
-        c.classList.toggle('active',on);
-        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
-          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
-      });
-    });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  secs.forEach(s=>spy.observe(s));
-}
+const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=80`;
 
-// search
-const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
-document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
-document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
-function filter(t){
-  t=t.trim();
-  let hits=0;
-  secs.forEach(s=>{
-    let n=0;
-    s.querySelectorAll('.item').forEach(it=>{
-      const hit=!t||it.dataset.k.includes(t);
-      it.style.display=hit?'':'none';
-      if(hit)n++;
-    });
-    s.style.display=n?'':'none';
-    hits+=n;
+const MENU_ITEMS = [{"id": 1, "name": "Chicken Mushroom soup", "category": "c0", "popular": false, "badge": "", "price": 136, "desc": "Creamy mushroom soup", "image": "img/1.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 2, "name": "Seafood Cream Soup", "category": "c0", "popular": false, "badge": "", "price": 196, "desc": "The famous chef’s soup", "image": "img/2.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 3, "name": "Kidz Crispy chicken fondue", "category": "c1", "popular": false, "badge": "", "price": 196, "desc": "Crispy chicken pieces with potato wedges and white pasta sauce topped with melted cheddar cheese sauce", "image": "img/3.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 4, "name": "Chicken nuggets", "category": "c1", "popular": false, "badge": "", "price": 196, "desc": "chicken pane pieces with potato wedges, 2 pieces of Gerald bread and spaghetti red sauce", "image": "img/4.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 5, "name": "Kidz’ Chicken panee", "category": "c1", "popular": false, "badge": "", "price": 196, "desc": "2 pieces of chicken pane with potato wedges and white pasta sauce", "image": "img/5.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 6, "name": "Cheese Fingers", "category": "c2", "popular": false, "badge": "", "price": 96, "desc": "", "image": "img/6.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 7, "name": "Iced Chocolate", "category": "c3", "popular": false, "badge": "", "price": 126, "desc": "", "image": "img/7.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 8, "name": "Small Water", "category": "c4", "popular": false, "badge": "", "price": 20, "desc": "", "image": "img/8.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 9, "name": "Red Bull", "category": "c4", "popular": false, "badge": "", "price": 136, "desc": "", "image": "img/9.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 10, "name": "Birell", "category": "c4", "popular": false, "badge": "", "price": 66, "desc": "", "image": "img/10.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 11, "name": "Schweppes & Schweppes Gold", "category": "c4", "popular": false, "badge": "", "price": 66, "desc": "", "image": "img/11.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 12, "name": "Pepsi", "category": "c4", "popular": false, "badge": "", "price": 63, "desc": "", "image": "img/12.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 13, "name": "Brownies Crunchy Chocolate", "category": "c5", "popular": false, "badge": "", "price": 121, "desc": "", "image": "img/13.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 14, "name": "Brownies Lotus", "category": "c5", "popular": false, "badge": "", "price": 116, "desc": "", "image": "img/14.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 15, "name": "Molten Cake", "category": "c5", "popular": false, "badge": "", "price": 130, "desc": "", "image": "img/15.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 16, "name": "Shrimp California Salad", "category": "c6", "popular": false, "badge": "", "price": 276, "desc": "Sweet corn kernels with grilled chicken slices and fresh vegetables", "image": "img/16.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 17, "name": "Mac n’ cheese & Chicken pasta", "category": "c7", "popular": false, "badge": "", "price": 276, "desc": "", "image": "img/17.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 18, "name": "Bolognese pasta", "category": "c7", "popular": false, "badge": "", "price": 266, "desc": "", "image": "img/18.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 19, "name": "Marinara gratin pasta", "category": "c7", "popular": false, "badge": "", "price": 346, "desc": "", "image": "img/19.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 20, "name": "Mixed Cheese Pie", "category": "c8", "popular": false, "badge": "", "price": 346, "desc": "", "image": "img/20.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 21, "name": "Vegetable Pie", "category": "c8", "popular": false, "badge": "", "price": 206, "desc": "", "image": "img/21.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 22, "name": "Piccata Mushroom Fillet", "category": "c9", "popular": false, "badge": "", "price": 436, "desc": "Beef fillet with vegetables, mushrooms, smoked meat and brown sauce", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 23, "name": "Voucher 1000 EGP", "category": "c10", "popular": false, "badge": "", "price": 850, "desc": "", "image": "img/22.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 24, "name": "Voucher 500 EGP", "category": "c10", "popular": false, "badge": "", "price": 400, "desc": "", "image": "img/23.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 25, "name": "Voucher 200 EGP", "category": "c10", "popular": false, "badge": "", "price": 160, "desc": "", "image": "img/24.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 26, "name": "Voucher 100 EGP", "category": "c10", "popular": false, "badge": "", "price": 80, "desc": "", "image": "img/25.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 27, "name": "VIP 25%", "category": "c11", "popular": false, "badge": "", "price": 1500, "desc": "", "image": "img/26.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 28, "name": "VIP 20%", "category": "c11", "popular": false, "badge": "", "price": 1000, "desc": "", "image": "img/27.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 29, "name": "VIP 15%", "category": "c11", "popular": false, "badge": "", "price": 600, "desc": "", "image": "img/28.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 30, "name": "VIP 10%", "category": "c11", "popular": false, "badge": "", "price": 400, "desc": "", "image": "img/29.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 31, "name": "Honey Cake", "category": "c5", "popular": false, "badge": "", "price": 116, "desc": "", "image": "img/30.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 32, "name": "Om Ali", "category": "c5", "popular": false, "badge": "", "price": 136, "desc": "", "image": "img/31.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 33, "name": "Oreo Madness", "category": "c5", "popular": false, "badge": "", "price": 136, "desc": "", "image": "img/32.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 34, "name": "Chocolate cake Lotus", "category": "c5", "popular": false, "badge": "", "price": 121, "desc": "Chocolate cake with lotus sauce and crunchy lotus biscuit", "image": "img/33.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 35, "name": "Cheese Madness", "category": "c5", "popular": false, "badge": "", "price": 136, "desc": "Layers of cheesecake with ice cream and strawberry sauce", "image": "img/34.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 36, "name": "Cheese cake", "category": "c5", "popular": false, "badge": "", "price": 131, "desc": "Strawberry – Mango – Caramel – Chocolate – Mocha – Blue Berry", "image": "img/35.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 37, "name": "Trilicha Cake", "category": "c5", "popular": false, "badge": "", "price": 136, "desc": "", "image": "img/36.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 38, "name": "Mega Waffles", "category": "c12", "popular": false, "badge": "", "price": 326, "desc": "A selection of waffles with different toppings (blueberry – strawberry – banana – caramel – crunchy Chocolate – lotus –", "image": "img/37.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 39, "name": "Mega Chocolate Fondue", "category": "c12", "popular": false, "badge": "", "price": 351, "desc": "Assortment of brownies, marshmallows and fruits with topping.", "image": "img/38.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 40, "name": "Mega Pancakes 30 Pieces", "category": "c12", "popular": false, "badge": "", "price": 326, "desc": "30 pieces of freshly baked mini pancake with 4 different toppings (caramel – lotus – chocolate with hazelnut – crispy ch", "image": "img/39.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 41, "name": "White chocolate Crepe", "category": "c13", "popular": false, "badge": "", "price": 326, "desc": "", "image": "img/40.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 42, "name": "Lotus Crepe", "category": "c13", "popular": false, "badge": "", "price": 13599, "desc": "", "image": "img/41.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 43, "name": "Fettuccine Lotus Crepe", "category": "c13", "popular": false, "badge": "", "price": 136, "desc": "Fettuccine crepe – ice cream – nuts – Louts", "image": "img/42.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 44, "name": "Fettuccine Huzelnut chocolate Crepe", "category": "c13", "popular": false, "badge": "", "price": 136, "desc": "Fettuccine crepe – ice cream – nuts – nutella", "image": "img/43.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 45, "name": "Crunchy chocolate Crepe", "category": "c13", "popular": false, "badge": "", "price": 136, "desc": "Crepe – chocolate – white chocolate sauce – dark chocolate sauce", "image": "img/44.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 46, "name": "Huzelnut Chocolate Crepe", "category": "c13", "popular": false, "badge": "", "price": 136, "desc": "Nutella – ice cream – nuts", "image": "img/45.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 47, "name": "Banana Caramel Crepe", "category": "c13", "popular": false, "badge": "", "price": 146, "desc": "Banana – caramel – ice cream – nuts", "image": "img/46.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 48, "name": "Hazelnut & Banana Caramel Waffles", "category": "c14", "popular": false, "badge": "", "price": 146, "desc": "Waffles – Whipped cream – Banana – Milk chocolate sauce White chocolate sauce", "image": "img/47.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 49, "name": "Crunchy Chocolate Waffles", "category": "c14", "popular": false, "badge": "", "price": 136, "desc": "", "image": "img/48.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 50, "name": "Lotus Waffle", "category": "c14", "popular": false, "badge": "", "price": 136, "desc": "Waffle – lotus sauce – ice cream", "image": "img/49.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 51, "name": "Waffle Hazelnut Chocolate", "category": "c14", "popular": false, "badge": "", "price": 131, "desc": "Waffle – Nutella – nuts – ice cream – chocolate sauce", "image": "img/50.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 52, "name": "Caramel Banana Waffle", "category": "c14", "popular": false, "badge": "", "price": 146, "desc": "Waffle – banana – caramel – ice cream – nuts", "image": "img/51.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 53, "name": "Waffle fruity", "category": "c14", "popular": false, "badge": "", "price": 146, "desc": "Waffle – fruits – cream – honey – nuts – ice cream", "image": "img/52.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 54, "name": "Banana Caramel Pancake", "category": "c15", "popular": false, "badge": "", "price": 146, "desc": "Pancake – banana – caramel – ice cream – nuts", "image": "img/53.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 55, "name": "lotus Pancake", "category": "c15", "popular": false, "badge": "", "price": 136, "desc": "", "image": "img/54.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 56, "name": "Crunchy Chocolate Pancake", "category": "c15", "popular": false, "badge": "", "price": 136, "desc": "", "image": "img/55.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 57, "name": "Pancake Hazelnut Chocolate", "category": "c15", "popular": false, "badge": "", "price": 146, "desc": "Pancake – Hazelnut Chocolate – nuts – ice cream – chocolate sauce", "image": "img/56.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 58, "name": "Kiri sausage pie", "category": "c8", "popular": false, "badge": "", "price": 346, "desc": "", "image": "img/57.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 59, "name": "Kiri Pastrami Pie", "category": "c8", "popular": false, "badge": "", "price": 346, "desc": "", "image": "img/58.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 60, "name": "Chicken BBQ Pie", "category": "c8", "popular": false, "badge": "", "price": 321, "desc": "", "image": "img/59.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 61, "name": "Shrimp pie", "category": "c8", "popular": false, "badge": "", "price": 396, "desc": "", "image": "img/60.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 62, "name": "Chicken Pie", "category": "c8", "popular": false, "badge": "", "price": 321, "desc": "", "image": "img/61.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 63, "name": "Minced Beef pie", "category": "c8", "popular": false, "badge": "", "price": 346, "desc": "", "image": "img/62.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 64, "name": "Orianral Sausage pie", "category": "c8", "popular": false, "badge": "", "price": 346, "desc": "", "image": "img/63.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 65, "name": "Salami Pie", "category": "c8", "popular": false, "badge": "", "price": 316, "desc": "", "image": "img/64.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 66, "name": "jungle pie", "category": "c8", "popular": false, "badge": "", "price": 346, "desc": "", "image": "img/65.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 67, "name": "Pastrami pie", "category": "c8", "popular": false, "badge": "", "price": 331, "desc": "", "image": "img/66.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 68, "name": "Crunchy chocolate Pie", "category": "c16", "popular": false, "badge": "", "price": 276, "desc": "", "image": "img/67.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 69, "name": "Banana & caramel & Whipped", "category": "c16", "popular": false, "badge": "", "price": 296, "desc": "", "image": "img/68.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 70, "name": "White chocolate pie", "category": "c16", "popular": false, "badge": "", "price": 276, "desc": "", "image": "img/69.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 71, "name": "lotus nuts pie", "category": "c16", "popular": false, "badge": "", "price": 276, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 72, "name": "Hazelnut cholate &  Nuts", "category": "c16", "popular": false, "badge": "", "price": 296, "desc": "", "image": "img/70.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 73, "name": "Hazelnut cholate, Banana & Hazelnut Pie", "category": "c16", "popular": false, "badge": "", "price": 296, "desc": "", "image": "img/71.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 74, "name": "Sugar & Custared pie", "category": "c16", "popular": false, "badge": "", "price": 206, "desc": "", "image": "img/72.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 75, "name": "Qishta & Honey nuts pie", "category": "c16", "popular": false, "badge": "", "price": 311, "desc": "", "image": "img/73.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 76, "name": "Mix Fried Seafood", "category": "c17", "popular": false, "badge": "", "price": 436, "desc": "Selections from the fisherman’s basket", "image": "img/74.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 77, "name": "North Coast", "category": "c17", "popular": false, "badge": "", "price": 500, "desc": "Salmon with shrimp and cream sauce", "image": "img/75.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 78, "name": "Fried Seafood Gratin", "category": "c17", "popular": false, "badge": "", "price": 436, "desc": "Fried fish fillet with vegetables, shrimp and melted cheese", "image": "img/76.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 79, "name": "Crispy Chili Chicken", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "chili chicken with Marinara sauce Spicy ,mozzarilla cheese", "image": "img/77.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 80, "name": "Hussle Buck", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "Chiken breasts with spinage cream sauce in the Wonderful Italian way", "image": "img/78.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 81, "name": "Chili Mushroom & Cheese", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "Chicken breasts covered with mushroom , vegetables , hot pepper,Mozzarella cheese ,hot rose sauce", "image": "img/79.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 82, "name": "Shish Tawook", "category": "c18", "popular": false, "badge": "", "price": 376, "desc": "Carefully marinated chicken breast pieces with vegetables", "image": "img/80.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 83, "name": "Western Chicken", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "Grilled chicken breasts with mushrooms and peppers covered with mozzarella cheese", "image": "img/81.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 84, "name": "Chicken Supreme", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "Chicken breasts with Mushroom and Smoked Beef and White Sauce", "image": "img/82.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 85, "name": "Chicken Cheese &; Smocked Turky", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "", "image": "img/83.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 86, "name": "Trippel Chicken", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "tripple chicken panne , apane piece covered with mozzarella cheese and marinara sauce , apiece covered with mozzarella c", "image": "img/84.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 87, "name": "Cordon Blu", "category": "c18", "popular": false, "badge": "", "price": 376, "desc": "", "image": "img/85.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 88, "name": "Crispy Chicken Mushroom", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "Crispy chicken breasts covered with mushrooms, mozzarella cheese and delicious sauce", "image": "img/86.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 89, "name": "Grilled Half Chicken", "category": "c18", "popular": false, "badge": "", "price": 376, "desc": "Grilled boneless half chicken Served with saj bread , Hot potatoes ,Tomeya , Rice with almonds and raisins", "image": "img/87.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 90, "name": "South Chicken & Shrimp", "category": "c18", "popular": false, "badge": "", "price": 386, "desc": "Grilled chicken breasts with Mexican mixture, smoked meat, mushrooms, mozzarella and shrimps", "image": "img/88.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 91, "name": "Trocadero Chicken", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "Grilled Chicken breasts covered with marinara sauce with Basil,Olives and Mozzarella cheese", "image": "img/89.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 92, "name": "Chicken Jack", "category": "c18", "popular": false, "badge": "", "price": 356, "desc": "Grilled Chicken breasts with vegetables ,Mushroom ,Beef Bacon, Mozzarella and crème sauce in addition to Mexican red bea", "image": "img/90.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 93, "name": "Reef & Beef Fillet", "category": "c9", "popular": false, "badge": "", "price": 456, "desc": "", "image": "img/91.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 94, "name": "Mushroom Fillet", "category": "c9", "popular": false, "badge": "", "price": 436, "desc": "Beef fillet covered with delicious brown or white mushroom sauce", "image": "img/92.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 95, "name": "Fillet Jack", "category": "c9", "popular": false, "badge": "", "price": 436, "desc": "Beef fillet with vegetables, mushrooms, smoked meat and brown sauce", "image": "img/93.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 96, "name": "Fillet Poifer", "category": "c9", "popular": false, "badge": "", "price": 436, "desc": "Felto covered with traditional French pepper sauce", "image": "img/94.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 97, "name": "Shrimp Fajita", "category": "c19", "popular": false, "badge": "", "price": 496, "desc": "Spicy shrimp with vegetables", "image": "img/95.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 98, "name": "Western Chicken Fajitas", "category": "c19", "popular": false, "badge": "", "price": 411, "desc": "Chicken slices with Mexican vegetables and covered with cheese and mushrooms", "image": "img/96.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 99, "name": "Mix Fajitas", "category": "c19", "popular": false, "badge": "", "price": 396, "desc": "A mixture of marinated meat and chicken slices with vegetables", "image": "img/97.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 100, "name": "Classic Chicken Fajita", "category": "c19", "popular": false, "badge": "", "price": 386, "desc": "half pound of marinated chicken strips with vegetables", "image": "img/98.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 101, "name": "Classic Beef Fajita", "category": "c19", "popular": false, "badge": "", "price": 446, "desc": "Half a pound of marinated steak with vegetables", "image": "img/99.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 102, "name": "Mega Fish", "category": "c20", "popular": false, "badge": "", "price": 691, "desc": "Pepper Lemon Fish – Fish Gratin Seafood – Mix Fried Seafood – Mix Grilled Seafood", "image": "img/100.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 103, "name": "Mega chicken", "category": "c20", "popular": false, "badge": "", "price": 591, "desc": "Crispy Chicken Mushroom – Western Chicken – South Chicken & Shrimp – Hustle Buck", "image": "img/101.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 104, "name": "Oriantal sausage gratin pasta", "category": "c7", "popular": false, "badge": "", "price": 276, "desc": "", "image": "img/102.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 105, "name": "Lemon Puzzle Ala Cream Pasta", "category": "c7", "popular": false, "badge": "", "price": 206, "desc": "", "image": "img/103.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 106, "name": "Negresco pasta", "category": "c7", "popular": false, "badge": "", "price": 276, "desc": "", "image": "img/104.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 107, "name": "Arabiata Chicken Gratin", "category": "c7", "popular": false, "badge": "", "price": 276, "desc": "", "image": "img/105.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 108, "name": "Seafood Pasta", "category": "c7", "popular": false, "badge": "", "price": 356, "desc": "", "image": "img/106.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 109, "name": "Shrimp Pasta Ala Creame", "category": "c7", "popular": false, "badge": "", "price": 346, "desc": "Your choice of delicious cream sauce or tomato sauce on the Italian way", "image": "img/107.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 110, "name": "Marinara Shrimp Pasta", "category": "c7", "popular": false, "badge": "", "price": 346, "desc": "", "image": "img/108.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 111, "name": "Chicken Cajan Pasta", "category": "c7", "popular": false, "badge": "", "price": 266, "desc": "Pasta with cream sauce and spicy chicken breasts", "image": "img/109.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 112, "name": "Chicken & Shrimp Pasta", "category": "c7", "popular": false, "badge": "", "price": 311, "desc": "Pasta with chicken and shrimp pieces in our own way", "image": "img/110.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 113, "name": "Chicken Alfredo", "category": "c7", "popular": false, "badge": "", "price": 266, "desc": "Pasta with chicken, cream sauce and mushroom", "image": "img/111.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 114, "name": "Chicken Italian Salad", "category": "c6", "popular": false, "badge": "", "price": 206, "desc": "Brown chicken breasts with Italian tomato sauce, mozzarella cheese, olives, vegetables and cheddar cheese", "image": "img/112.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 115, "name": "Country Salad", "category": "c6", "popular": false, "badge": "", "price": 206, "desc": "Mixture of fresh vegetables with cheddar cheese and crispy chicken pieces", "image": "img/113.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 116, "name": "Chicken Caesar Salad", "category": "c6", "popular": false, "badge": "", "price": 206, "desc": "", "image": "img/114.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 117, "name": "Caesar Salad", "category": "c6", "popular": false, "badge": "", "price": 146, "desc": "The famous Caesar salad", "image": "img/115.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 118, "name": "Garden Salad", "category": "c6", "popular": false, "badge": "", "price": 96, "desc": "Bouquet of fresh vegetables", "image": "img/116.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 119, "name": "Chicken California Salad", "category": "c6", "popular": false, "badge": "", "price": 206, "desc": "Sweet corn kernels with grilled chicken slices and fresh vegetables", "image": "img/117.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 120, "name": "Greek Salad", "category": "c6", "popular": false, "badge": "", "price": 146, "desc": "Feta cheese with fresh vegetables, olives and olive oil", "image": "img/118.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 121, "name": "Nachos", "category": "c2", "popular": false, "badge": "", "price": 216, "desc": "Layers of roasted Mexican bread with chicken, cheddar cheese and Mexican spices", "image": "img/119.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 122, "name": "Boom Frit", "category": "c2", "popular": false, "badge": "", "price": 70, "desc": "", "image": "img/120.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 123, "name": "Mega Combo – For 2", "category": "c2", "popular": false, "badge": "", "price": 336, "desc": "Wings – cheese sticks – chicken strips – nachos", "image": "img/121.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 124, "name": "Crispy Chicken Strips", "category": "c2", "popular": false, "badge": "", "price": 156, "desc": "Crispy golden chicken fingers", "image": "img/122.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 125, "name": "Cream de Fule", "category": "c0", "popular": false, "badge": "", "price": 96, "desc": "The famous chef’s soup", "image": "img/123.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 126, "name": "Mushroom soup", "category": "c0", "popular": false, "badge": "", "price": 96, "desc": "Creamy mushroom soup", "image": "img/124.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 127, "name": "Italian soup", "category": "c0", "popular": false, "badge": "", "price": 166, "desc": "Italian soup with shrimp and mushroom", "image": "img/125.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 128, "name": "Mix Toast", "category": "c21", "popular": false, "badge": "", "price": 246, "desc": "Slices of beef bacon, smoked turkey and cream cheese", "image": "img/126.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 129, "name": "Club Sandwich", "category": "c21", "popular": false, "badge": "", "price": 276, "desc": "Layers of smoked turkey, cheddar cheese, tuna and eggs", "image": "img/127.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 130, "name": "Smoked Turkey", "category": "c21", "popular": false, "badge": "", "price": 246, "desc": "Smoked turkey slices with cheddar slices", "image": "img/128.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 131, "name": "cheese toast", "category": "c21", "popular": false, "badge": "", "price": 221, "desc": "Cheddar cheese with cream cheese", "image": "img/129.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 132, "name": "Chicken Toast", "category": "c21", "popular": false, "badge": "", "price": 246, "desc": "Grilled chicken breasts and cream cheese", "image": "img/130.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 133, "name": "Mexicano Spicy Chicken", "category": "c22", "popular": false, "badge": "", "price": 236, "desc": "Crispy chicken breasts with pico de gallo and cheddar cheese", "image": "img/131.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 134, "name": "Smoke Salmon", "category": "c22", "popular": false, "badge": "", "price": 286, "desc": "Smoked salmon slices with tartar sauce, lettuce and onion rings", "image": "img/132.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 135, "name": "Crispy Chicken Wrap", "category": "c22", "popular": false, "badge": "", "price": 236, "desc": "Crispy chicken breasts with lettuce, tomatoes, mayonnaise and cheddar cheese served in Mexican bread", "image": "img/133.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 136, "name": "Cordon Bleu", "category": "c22", "popular": false, "badge": "", "price": 236, "desc": "Chicken pane breasts with smoked beef, mozzarella cheese and fondue", "image": "img/134.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 137, "name": "Italian Chicken", "category": "c22", "popular": false, "badge": "", "price": 236, "desc": "Panne chicken breasts with marinara, mozzarella and olives", "image": "img/135.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 138, "name": "Champion Chicken", "category": "c22", "popular": false, "badge": "", "price": 236, "desc": "Crispy chicken fingers with spicy champagne sauce", "image": "img/136.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 139, "name": "Chicken Fajita", "category": "c22", "popular": false, "badge": "", "price": 236, "desc": "Chicken with mexican vegetables", "image": "img/137.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 140, "name": "Grilled Chicken BBQ Smoked", "category": "c22", "popular": false, "badge": "", "price": 236, "desc": "Grilled chicken breast covered with cheese and mushroom", "image": "img/138.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 141, "name": "Crispy Chicken BBQ Smoked", "category": "c22", "popular": false, "badge": "", "price": 236, "desc": "Crispy chicken breasts with mushrooms and mozzarella cheese", "image": "img/139.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 142, "name": "Beef Burger & Crispy Chicken", "category": "c23", "popular": false, "badge": "", "price": 286, "desc": "2pices crispy strips – bbq mayonnise sauce – slice smoked turkey – mozzarilla", "image": "img/140.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 143, "name": "Pizza Burger", "category": "c23", "popular": false, "badge": "", "price": 266, "desc": "� pound of our burger sandwiched between two layers of salami pizza", "image": "img/141.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 144, "name": "Western Burger", "category": "c23", "popular": false, "badge": "", "price": 266, "desc": "Burger covered with mushrooms and cheese", "image": "img/142.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 145, "name": "Blue cheese burger", "category": "c23", "popular": false, "badge": "", "price": 266, "desc": "Burger covered with mozzarella cheese and blue cheese", "image": "img/143.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 146, "name": "BBQ Burger Sticks", "category": "c23", "popular": false, "badge": "", "price": 266, "desc": "Burger covered with BBQ, mozzarella sticks and beef bacon", "image": "img/144.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 147, "name": "Mix Pablo Cheese burger", "category": "c23", "popular": false, "badge": "", "price": 251, "desc": "Seven ounces of ground beef, seasoned, topped with cheese and eggs", "image": "img/145.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 148, "name": "Pablo Cheese burger", "category": "c23", "popular": false, "badge": "", "price": 236, "desc": "Quarter pound of our burger covered with cheese", "image": "img/146.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 149, "name": "Big Tisty Pizza", "category": "c24", "popular": false, "badge": "", "price": 286, "desc": "", "image": "img/147.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 150, "name": "Mix Cheese Pizza", "category": "c24", "popular": false, "badge": "", "price": 286, "desc": "", "image": "img/148.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 151, "name": "Chicken Ranch Pizza", "category": "c24", "popular": false, "badge": "", "price": 286, "desc": "", "image": "img/149.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 152, "name": "Jungle Pizza", "category": "c24", "popular": false, "badge": "", "price": 321, "desc": "", "image": "img/150.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 153, "name": "Quattro Formaggi Pizza", "category": "c24", "popular": false, "badge": "", "price": 296, "desc": "", "image": "img/151.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 154, "name": "Oriantal Sausage pizza", "category": "c24", "popular": false, "badge": "", "price": 316, "desc": "Sausage – olives – mozzarella cheese – marinara – colored peppers", "image": "img/152.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 155, "name": "Mexican Pizza", "category": "c24", "popular": false, "badge": "", "price": 296, "desc": "Minced meat, spices and Mexican pepper", "image": "img/153.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 156, "name": "Seafood Pizza", "category": "c24", "popular": false, "badge": "", "price": 386, "desc": "Shrimp – crab – calimari – mussels – olives – marinara – colored pepper – mozzarella cheese", "image": "img/154.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 157, "name": "Chicken BBQ", "category": "c24", "popular": false, "badge": "", "price": 286, "desc": "Chicken breasts – BBQ – colored peppers – mozzarella cheese – olives", "image": "img/155.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 158, "name": "Pizza Margherita", "category": "c24", "popular": false, "badge": "", "price": 211, "desc": "Mozzarella cheese – marinara", "image": "img/156.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 159, "name": "Fajita Pizza", "category": "c24", "popular": false, "badge": "", "price": 256, "desc": "Mexican vegetables – chicken breasts – jalapeno – mozzarella cheese", "image": "img/157.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 160, "name": "Sausage Pizza", "category": "c24", "popular": false, "badge": "", "price": 296, "desc": "Sosis – mozzarella cheese – olives – colored peppers – marinara", "image": "img/158.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 161, "name": "Salami Pizza", "category": "c24", "popular": false, "badge": "", "price": 286, "desc": "Salami – mozzarella cheese – olives – marinara – colored peppers", "image": "img/159.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 162, "name": "Shrimp Pizza", "category": "c24", "popular": false, "badge": "", "price": 386, "desc": "Shrimp – vegetables – mozzarella cheese – olives – marinara", "image": "img/160.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 163, "name": "Pastrami Pizza", "category": "c24", "popular": false, "badge": "", "price": 296, "desc": "Pastrami – olives – mozzarella – colored peppers – marinara", "image": "img/161.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 164, "name": "Pablo Pizza", "category": "c24", "popular": false, "badge": "", "price": 316, "desc": "Chicken breasts – crab – shrimp – colored peppers – olives – mozzarella – marinara", "image": "img/162.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 165, "name": "Pastrami Omelette", "category": "c25", "popular": false, "badge": "", "price": 166, "desc": "All Omelettes Served with Wedges , bread and mushrooms", "image": "img/163.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 166, "name": "Oriental breakfast", "category": "c25", "popular": false, "badge": "", "price": 90, "desc": "All Omelettes Served with Wedges , bread and mushrooms", "image": "img/164.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 167, "name": "Oriental Sausage Omelette", "category": "c25", "popular": false, "badge": "", "price": 166, "desc": "All Omelettes Served with Wedges , bread and mushrooms", "image": "img/165.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 168, "name": "Spanish Omelette", "category": "c25", "popular": false, "badge": "", "price": 156, "desc": "All Omelettes Served with Wedges , bread and mushrooms", "image": "img/166.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 169, "name": "Hazelnut Chocolate Milkshake", "category": "c26", "popular": false, "badge": "", "price": 96, "desc": "", "image": "img/167.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 170, "name": "Hazelnut Chocolate Extreme", "category": "c26", "popular": false, "badge": "", "price": 126, "desc": "Nutella milkshake with Nutella donut, whip cream and Nutella sauce", "image": "img/168.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 171, "name": "Freak Shake Chocolate", "category": "c26", "popular": false, "badge": "", "price": 146, "desc": "Chocolate milkshake with brownies pieces, chocolate sauce and web cream", "image": "img/169.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 172, "name": "Oreo Heaven Freak Shake", "category": "c26", "popular": false, "badge": "", "price": 146, "desc": "Oreo Milk Shake – Oreo Biscuits – Whip Cream", "image": "img/170.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 173, "name": "Oreo Shake", "category": "c26", "popular": false, "badge": "", "price": 130, "desc": "Oreo biscuits with ice cream", "image": "img/171.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 174, "name": "Cherry Cola", "category": "c27", "popular": false, "badge": "", "price": 116, "desc": "Cola with cherry flavor", "image": "img/172.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 175, "name": "Orange Blue", "category": "c27", "popular": false, "badge": "", "price": 106, "desc": "Soda with orange juice, blue querceau and mojito", "image": "img/173.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 176, "name": "Mojito", "category": "c27", "popular": false, "badge": "", "price": 95, "desc": "Mojito Syrup – 7", "image": "img/174.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 177, "name": "Lemonade With Mint", "category": "c27", "popular": false, "badge": "", "price": 95, "desc": "", "image": "img/175.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 178, "name": "Sunshine", "category": "c27", "popular": false, "badge": "", "price": 106, "desc": "Pomegranate with Orange and Safin Up", "image": "img/176.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 179, "name": "Sunrise", "category": "c27", "popular": false, "badge": "", "price": 106, "desc": "Orange and mint juice with ships up", "image": "img/177.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 180, "name": "Peach Strawberry Smoothie", "category": "c28", "popular": false, "badge": "", "price": 106, "desc": "", "image": "img/178.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 181, "name": "Watermelon Mango Smoothie", "category": "c28", "popular": false, "badge": "", "price": 106, "desc": "", "image": "img/179.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 182, "name": "Blueberry Smoothie", "category": "c28", "popular": false, "badge": "", "price": 100, "desc": "", "image": "img/180.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 183, "name": "Fresh Lemon Mint Smoothie", "category": "c28", "popular": false, "badge": "", "price": 100, "desc": "", "image": "img/181.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 184, "name": "Mango Smoothie", "category": "c28", "popular": false, "badge": "", "price": 100, "desc": "", "image": "img/182.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 185, "name": "Kiwi Pineapple Smoothie", "category": "c28", "popular": false, "badge": "", "price": 100, "desc": "", "image": "img/183.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 186, "name": "Strawberry Smoothie", "category": "c28", "popular": false, "badge": "", "price": 100, "desc": "", "image": "img/184.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 187, "name": "Fruit Yoghurt", "category": "c29", "popular": false, "badge": "", "price": 106, "desc": "Yogurt with fresh fruits", "image": "img/185.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 188, "name": "Yogurt with honey", "category": "c29", "popular": false, "badge": "", "price": 100, "desc": "Yogurt with honey and milk", "image": "img/186.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 189, "name": "Strawberry Coconut Oats", "category": "c29", "popular": false, "badge": "", "price": 106, "desc": "", "image": "img/187.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 190, "name": "Strawberry banana oats", "category": "c29", "popular": false, "badge": "", "price": 106, "desc": "Strawberry – yogurt – banana – oats – honey", "image": "img/188.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 191, "name": "Blueberry Banana", "category": "c29", "popular": false, "badge": "", "price": 100, "desc": "Banana – blueberry – yogurt – honey", "image": "img/189.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 192, "name": "Hurricane", "category": "c29", "popular": false, "badge": "", "price": 100, "desc": "Kiwi – pineapple – mango – banana", "image": "img/190.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 193, "name": "Hawaii Splash", "category": "c29", "popular": false, "badge": "", "price": 100, "desc": "cherry – pineapple – orange – kiwi", "image": "img/191.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 194, "name": "Mango Colada", "category": "c29", "popular": false, "badge": "", "price": 100, "desc": "Mango – orange – peach – vanilla – ice cream – pashon peach", "image": "img/192.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 195, "name": "Kiwi Splash", "category": "c29", "popular": false, "badge": "", "price": 100, "desc": "cherry – pineapple – orange – kiwi", "image": "img/193.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 196, "name": "Florida Fresh Cocktail", "category": "c29", "popular": false, "badge": "", "price": 100, "desc": "Mango – guava – strawberry", "image": "img/194.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 197, "name": "Banana Berry", "category": "c29", "popular": false, "badge": "", "price": 100, "desc": "Strawberry – banana – blueberry – ice cream", "image": "img/195.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 198, "name": "Pina Colada", "category": "c29", "popular": false, "badge": "", "price": 100, "desc": "Coconut cream with pineapple juice", "image": "img/196.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 199, "name": "Pablo Cocktail", "category": "c29", "popular": false, "badge": "", "price": 93, "desc": "Mango – strawberry – guava – banana – pashon peach", "image": "img/197.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 200, "name": "Action Nuts", "category": "c29", "popular": false, "badge": "", "price": 146, "desc": "Nuts with ice cream", "image": "img/198.jpg", "hasSizes": false, "sizes": [], "addons": []}];
+
+const COMBO = { key: 'none', id: 0, name: '', price: 0 };
+
+const state = {
+  selectedCategory: 'all', searchQuery: '', orderMode: 'table', tableNumber: 'ترابيزة 3',
+  cart: [], activeModalItem: null, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1
+};
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON_PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategories(); renderMenu(); updateCartUI();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  ['previewModal', 'cartDrawer', 'itemModal'].some(id => {
+    if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); syncLock(); return true; }
   });
-  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
-  empty.classList.toggle('on',t&&hits===0);
+});
+
+function syncLock() {
+  const open = ['itemModal', 'cartDrawer', 'previewModal'].some(id => !$(id).classList.contains('hidden'));
+  document.documentElement.classList.toggle('lock', open);
 }
-q.addEventListener('input',e=>filter(e.target.value));
+
+/* ---------- order mode ---------- */
+function setOrderMode(mode) {
+  state.orderMode = mode;
+  const isTable = mode === 'table';
+  $('modeTableBtn').setAttribute('aria-checked', isTable);
+  $('modeDeliveryBtn').setAttribute('aria-checked', !isTable);
+  $('tableSelectorBox').classList.toggle('hidden', !isTable);
+  $('deliveryHintBox').classList.toggle('hidden', isTable);
+}
+function updateTableNumber(val) { state.tableNumber = val; showToast(`تم اختيار ${val}`); }
+
+/* ---------- categories / search ---------- */
+function renderCategories() {
+  $('categoryTabs').innerHTML = CATEGORIES.map(c =>
+    `<button class="tab" role="tab" aria-selected="${state.selectedCategory === c.id}" onclick="selectCategory('${c.id}')">${c.name}</button>`
+  ).join('');
+}
+function selectCategory(id) { state.selectedCategory = id; renderCategories(); renderMenu(); }
+function handleSearch(val) {
+  state.searchQuery = val.trim();
+  $('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+  renderMenu();
+}
+function clearSearch() { $('searchInput').value = ''; handleSearch(''); }
+function resetFilters() { clearSearch(); selectCategory('all'); }
+
+/* ---------- menu ---------- */
+function renderMenu() {
+  const filtered = MENU_ITEMS.filter(item => {
+    const inCat = state.selectedCategory === 'all' ? true
+      : state.selectedCategory === 'popular' ? item.popular
+      : item.category === state.selectedCategory;
+    const q = state.searchQuery;
+    return inCat && (!q || item.name.includes(q) || item.desc.includes(q));
+  });
+
+  const cat = CATEGORIES.find(c => c.id === state.selectedCategory);
+  $('currentCategoryTitle').textContent = state.searchQuery ? `نتائج البحث عن "${state.searchQuery}"` : (cat ? cat.name : 'كل الأصناف');
+  $('itemsCountLabel').textContent = `${filtered.length} صنف`;
+
+  const empty = filtered.length === 0;
+  $('emptyState').classList.toggle('hidden', !empty);
+  $('menuContainer').innerHTML = empty ? '' : filtered.map(item => {
+    const qty = state.cart.filter(c => c.itemId === item.id).reduce((s, c) => s + c.qty, 0);
+    const control = qty > 0
+      ? `<div class="stepper">
+           <button class="round" onclick="quickDecreaseItem(${item.id})" aria-label="تقليل">${ICON_MINUS}</button>
+           <span class="n">${qty}</span>
+           <button class="round fill" onclick="openItemModal(${item.id})" aria-label="زيادة">${ICON_PLUS}</button>
+         </div>`
+      : `<button class="round fill" onclick="quickAddSimple(${item.id})" aria-label="أضف ${esc(item.name)}">${ICON_PLUS}</button>`;
+    return `
+      <li class="item">
+        <div class="item-body">
+          <button class="item-name" onclick="openItemModal(${item.id})">${esc(item.name)}</button>
+          ${item.badge ? `<span class="item-tag">${esc(item.badge)}</span>` : ''}
+          <p class="item-desc">${esc(item.desc)}</p>
+          <div class="item-foot">
+            <span class="item-price">${fmt(item.price)}<small>ج.م</small></span>
+            ${control}
+          </div>
+        </div>
+        <button class="thumb" onclick="openItemModal(${item.id})" aria-label="تفاصيل ${esc(item.name)}" tabindex="-1">
+          <img src="${item.image}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(item.name).charAt(0)}'))">
+        </button>
+      </li>`;
+  }).join('');
+}
+
+function addToCart(entry) {
+  const i = state.cart.findIndex(c => c.cartKey === entry.cartKey);
+  if (i > -1) state.cart[i].qty += entry.qty; else state.cart.push(entry);
+}
+function refresh() { renderMenu(); updateCartUI(); }
+
+function quickAddCombo() {
+  addToCart({ cartKey: COMBO.key, itemId: COMBO.id, name: COMBO.name, unitPrice: COMBO.price, qty: 1, sizeName: '', addonsNames: [], note: '' });
+  refresh(); showToast('تمت إضافة عرض اليوم');
+}
+function quickAddSimple(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  const size = item.hasSizes && item.sizes.length ? item.sizes[0] : null;
+  const sizeName = size ? size.name : '';
+  addToCart({ cartKey: `${item.id}_${sizeName}__`, itemId: item.id, name: item.name,
+    unitPrice: item.price + (size ? size.extraPrice : 0), qty: 1, sizeName, addonsNames: [], note: '' });
+  refresh(); showToast(`تمت إضافة ${item.name}`);
+}
+function quickDecreaseItem(itemId) {
+  for (let i = state.cart.length - 1; i >= 0; i--) {
+    if (state.cart[i].itemId === itemId) {
+      if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1);
+      break;
+    }
+  }
+  refresh();
+}
+
+/* ---------- item sheet ---------- */
+function openItemModal(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  Object.assign(state, { activeModalItem: item, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1 });
+
+  $('modalCover').innerHTML = `
+    <img src="${item.image}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'${esc(item.name).charAt(0)}'}))">
+    <button class="close" onclick="closeItemModal()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+
+  $('modalItemName').textContent = item.name;
+  $('modalItemDesc').textContent = item.desc;
+  $('modalBasePrice').textContent = fmt(item.price);
+  $('modalItemNote').value = '';
+  $('modalQtyValue').textContent = '1';
+
+  const hasSizes = item.hasSizes && item.sizes.length > 0;
+  $('modalSizesSection').classList.toggle('hidden', !hasSizes);
+  if (hasSizes) renderModalSizes();
+
+  const hasAddons = item.addons && item.addons.length > 0;
+  $('modalAddonsSection').classList.toggle('hidden', !hasAddons);
+  if (hasAddons) renderModalAddons();
+
+  updateModalButtonPrice();
+  $('itemModal').classList.remove('hidden'); syncLock();
+}
+
+function priceLabel(n, zeroText) {
+  if (n === 0) return zeroText;
+  return n > 0 ? `+${fmt(n)} ج.م` : `−${fmt(Math.abs(n))} ج.م`;
+}
+function renderModalSizes() {
+  const item = state.activeModalItem;
+  $('modalSizesContainer').innerHTML = item.sizes.map((s, i) => `
+    <label class="opt radio">
+      <input type="radio" name="size" ${i === state.modalSelectedSizeIndex ? 'checked' : ''} onchange="selectModalSize(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(s.name)}</span>
+      <span class="pr">${priceLabel(s.extraPrice, '')}</span>
+    </label>`).join('');
+}
+function selectModalSize(i) { state.modalSelectedSizeIndex = i; updateModalButtonPrice(); }
+
+function renderModalAddons() {
+  const item = state.activeModalItem;
+  $('modalAddonsContainer').innerHTML = item.addons.map((a, i) => `
+    <label class="opt check">
+      <input type="checkbox" onchange="toggleModalAddon(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(a.name)}</span>
+      <span class="pr">${priceLabel(a.price, 'مجاناً')}</span>
+    </label>`).join('');
+}
+function toggleModalAddon(i) {
+  const p = state.modalSelectedAddons.indexOf(i);
+  if (p > -1) state.modalSelectedAddons.splice(p, 1); else state.modalSelectedAddons.push(i);
+  updateModalButtonPrice();
+}
+function changeModalQty(d) {
+  state.modalQty = Math.max(1, state.modalQty + d);
+  $('modalQtyValue').textContent = state.modalQty;
+  updateModalButtonPrice();
+}
+function calculateModalUnitPrice() {
+  const item = state.activeModalItem; if (!item) return 0;
+  let unit = item.price;
+  if (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) unit += item.sizes[state.modalSelectedSizeIndex].extraPrice;
+  state.modalSelectedAddons.forEach(i => { if (item.addons[i]) unit += item.addons[i].price; });
+  return unit;
+}
+function updateModalButtonPrice() { $('modalTotalBtnPrice').textContent = fmt(calculateModalUnitPrice() * state.modalQty); }
+
+function confirmAddItemToCart() {
+  const item = state.activeModalItem; if (!item) return;
+  const sizeName = (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) ? item.sizes[state.modalSelectedSizeIndex].name : '';
+  const addonsNames = state.modalSelectedAddons.map(i => item.addons[i].name);
+  const note = $('modalItemNote').value.trim();
+  addToCart({ cartKey: `${item.id}_${sizeName}_${addonsNames.join(',')}_${note}`, itemId: item.id, name: item.name,
+    unitPrice: calculateModalUnitPrice(), qty: state.modalQty, sizeName, addonsNames, note });
+  const q = state.modalQty;
+  closeItemModal(); refresh();
+  showToast(`تمت إضافة ${q} × ${item.name}`);
+}
+function closeItemModal() { $('itemModal').classList.add('hidden'); syncLock(); }
+
+/* ---------- cart ---------- */
+function updateCartUI() {
+  const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+  const total = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  $('floatingCartBar').classList.toggle('hidden', qty === 0);
+  $('cartBadgeCount').textContent = qty;
+  $('cartBarTotal').textContent = fmt(total);
+}
+function openCartDrawer() {
+  if (!state.cart.length) return;
+  const isTable = state.orderMode === 'table';
+  $('cartOrderTypeSubtitle').textContent = isTable ? `داخل المطعم، ${state.tableNumber}` : 'توصيل / تيك أواي';
+  $('deliveryAddressBox').classList.toggle('hidden', isTable);
+  renderCartItems();
+  $('cartDrawer').classList.remove('hidden'); syncLock();
+}
+function closeCartDrawer() { $('cartDrawer').classList.add('hidden'); syncLock(); }
+
+function renderCartItems() {
+  let subtotal = 0;
+  $('cartItemsList').innerHTML = state.cart.map((it, idx) => {
+    const t = it.unitPrice * it.qty; subtotal += t;
+    const det = [];
+    if (it.sizeName) det.push(`الحجم: ${esc(it.sizeName)}`);
+    if (it.addonsNames.length) det.push(`إضافات: ${it.addonsNames.map(esc).join('، ')}`);
+    if (it.note) det.push(`ملاحظة: ${esc(it.note)}`);
+    return `
+      <div class="line">
+        <div class="info">
+          <h4>${esc(it.name)}</h4>
+          ${det.length ? `<p class="det">${det.join(' | ')}</p>` : ''}
+          <p class="tot">${fmt(t)} ج.م</p>
+        </div>
+        <div class="stepper">
+          <button class="round" onclick="updateCartItemQty(${idx},-1)" aria-label="تقليل">${ICON_MINUS}</button>
+          <span class="n">${it.qty}</span>
+          <button class="round fill" onclick="updateCartItemQty(${idx},1)" aria-label="زيادة">${ICON_PLUS}</button>
+        </div>
+      </div>`;
+  }).join('');
+  $('summarySubtotal').textContent = fmt(subtotal);
+  $('summaryGrandTotal').textContent = fmt(subtotal);
+}
+function updateCartItemQty(i, d) {
+  state.cart[i].qty += d;
+  if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
+  refresh();
+  if (!state.cart.length) closeCartDrawer(); else renderCartItems();
+}
+function clearCart() { state.cart = []; refresh(); closeCartDrawer(); showToast('تم مسح السلة'); }
+
+/* ---------- WhatsApp ---------- */
+function buildWhatsAppMessage() {
+  const name = $('customerNameInput').value.trim();
+  const address = $('deliveryAddressInput').value.trim();
+  const note = $('generalOrderNote').value.trim();
+  const sep = '----------------';
+  let total = 0;
+  const L = [`*طلب جديد - ${CAFE_NAME}*`, sep];
+
+  if (state.orderMode === 'table') {
+    L.push(`نوع الطلب: داخل المطعم (${state.tableNumber})`);
+  } else {
+    L.push('نوع الطلب: توصيل / تيك أواي');
+    if (address) L.push(`العنوان / الموبايل: ${address}`);
+  }
+  if (name) L.push(`الاسم: ${name}`);
+  L.push(sep, '*الأصناف:*');
+
+  state.cart.forEach((it, i) => {
+    const t = it.unitPrice * it.qty; total += t;
+    let s = `${i + 1}. ${it.name} (×${it.qty}) - ${fmt(t)} ج.م`;
+    if (it.sizeName) s += `\n   الحجم: ${it.sizeName}`;
+    if (it.addonsNames.length) s += `\n   إضافات: ${it.addonsNames.join('، ')}`;
+    if (it.note) s += `\n   ملاحظة: ${it.note}`;
+    L.push(s);
+  });
+
+  L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
+  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
+  if (note) L.push(`ملاحظات: ${note}`);
+  return L.join('\n');
+}
+
+let lastGeneratedWhatsAppUrl = '';
+function submitOrderToWhatsApp(previewOnly) {
+  if (!previewOnly && state.orderMode === 'delivery' && !$('deliveryAddressInput').value.trim()) {
+    showToast('اكتب عنوان التوصيل أو رقم الموبايل');
+    $('deliveryAddressInput').focus();
+    return;
+  }
+  const msg = buildWhatsAppMessage();
+  lastGeneratedWhatsAppUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  if (previewOnly) {
+    $('whatsappMessagePreviewText').textContent = msg;
+    $('previewModal').classList.remove('hidden'); syncLock();
+  } else {
+    window.open(lastGeneratedWhatsAppUrl, '_blank');
+  }
+}
+function openRealWhatsApp() { if (lastGeneratedWhatsAppUrl) window.open(lastGeneratedWhatsAppUrl, '_blank'); }
+function closePreview() { $('previewModal').classList.add('hidden'); syncLock(); }
+function copyPreviewMessage() {
+  const text = $('whatsappMessagePreviewText').textContent;
+  const done = () => showToast('تم نسخ الطلب');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallbackCopy);
+  } else { fallbackCopy(); }
+  function fallbackCopy() {
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+  }
+}
+
+function closeModalOnBackdrop(e, id) {
+  if (e.target.id === id) { $(id).classList.add('hidden'); syncLock(); }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  $('toastText').textContent = msg;
+  $('toastNotification').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toastNotification').classList.add('hidden'), 2200);
+}
 </script>
 </body>
 </html>
