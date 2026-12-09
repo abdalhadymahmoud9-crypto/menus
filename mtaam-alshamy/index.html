@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطعم الشامي · بيتزا وكريب</title>
+<meta name="description" content="منيو مطعم الشامي: الأسعار والأصناف من منيو المطعم المنشور على mtaamalshamy.iaszone.com">
+<meta name="theme-color" content="#0f0c0a">
+<meta property="og:title" content="مطعم الشامي · بيتزا وكريب">
+<meta property="og:description" content="منيو مطعم الشامي">
+<meta property="og:type" content="restaurant.menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
+  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
+  --maxw:1000px;
+  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:700}
+button{font:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
+  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
+.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
+.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
+.topbar.on .brand{color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
+.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
+.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
+.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
+.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero-grad{position:absolute;inset:0;background:
+  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
+.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
+.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
+.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
+.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
+  border:1px solid transparent;transition:.2s}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
+.btn.primary:hover{background:var(--brand-dk)}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- sections ---------- */
+.sec{background:var(--paper);scroll-margin-top:108px}
+.sec.alt{background:var(--band)}
+.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
+.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
+.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
+.items{list-style:none;margin:0;padding:0}
+.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
+.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
+.item:last-child{border-bottom:0}
+.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
+.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
+.ibody{flex:1;min-width:0}
+.irow{display:flex;align-items:baseline;gap:8px}
+.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
+.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
+.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
+.price.from{font-size:13.5px;color:var(--brand)}
+.price.from i{color:var(--brand);opacity:.7}
+.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
+.vars b{font-weight:600;color:var(--ink)}
+.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.items.dense .item{padding:11px 0}
+.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
+.items.dense .irow h3{font-size:15px}
+
+/* ---------- photo band ---------- */
+.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
+.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
+  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
+@media(min-width:760px){
+  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
+  .band img{aspect-ratio:21/9}
+}
+
+/* ---------- footer ---------- */
+.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
+.foot-in{max-width:var(--maxw);margin:0 auto}
+.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
+.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
+.branches{display:grid;gap:10px}
+@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
+.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
+.branch:hover{background:rgba(255,255,255,.09)}
+.b-name{display:block;font-weight:600;font-size:15px}
+.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
+.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
+  background:var(--brand);padding:9px 14px;border-radius:11px}
+.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+
+/* ---------- order bar ---------- */
+.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.08)}
+.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
+.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
+.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+
+/* ---------- search ---------- */
+.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
+  transform:translateY(-105%);transition:transform .22s ease}
+.searchwrap.open{transform:translateY(0)}
+.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
+.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
+.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
+.empty.on{display:block}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .searchwrap{transition:none}
+}
+
+/* ---------- wide ---------- */
+@media(min-width:760px){
+  .sec-in{padding:44px 28px 10px}
+  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
+  .irow h3{font-size:17.5px}
+  .idesc{font-size:13.5px}
+  .strip{gap:12px;padding:0 28px}
+  .hero-in{padding:0 28px 44px}
+  .hero .tag{font-size:17px}
+}
+@media(min-width:1100px){
+  .hero{min-height:600px}
+}
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="brand" href="#top"><span>مطعم الشامي</span></a>
+    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">بيتزا فراخ</a><a class="chip" href="#s2">بيتزا لحوم</a><a class="chip" href="#s3">بيتزا جبن</a><a class="chip" href="#s4">بيتزا خضار</a><a class="chip" href="#s5">بيتزا كرسبي</a><a class="chip" href="#s6">كريب الشامي</a><a class="chip" href="#s7">سوري الشامي</a><a class="chip" href="#s8">فطاير لحوم</a><a class="chip" href="#s9">فطاير فراخ</a><a class="chip" href="#s10">فطاير سي فود</a><a class="chip" href="#s11">فطاير خضار</a><a class="chip" href="#s12">فطاير حلويات</a><a class="chip" href="#s13">ركن البرجر</a><a class="chip" href="#s14">ركن النجرسكو</a><a class="chip" href="#s15">ركن المشروبات</a><a class="chip" href="#s16">ركن الوافل</a><a class="chip" href="#s17">الإضافات</a></nav>
+</div>
+
+<div class="searchwrap" id="searchwrap">
+  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
+  <button id="qclose">إلغاء</button>
+</div>
+
+<header class="hero" id="top">
+  
+  <div class="hero-grad"></div>
+  <div class="hero-in">
+    <span class="kicker">بيتزا وكريب</span>
+    <h1>مطعم الشامي</h1>
+    <p class="tag">منيو مطعم الشامي</p>
+    <div class="hero-meta"><span>106 صنفًا في 17 أقسام</span><span>الطلب على واتساب</span><span>مطعم الشامي البدرشين ميت رهينه امام الاسعاف ونادي ميت رهينه وبجوار مجمع الملاهي</span></div>
+    <div class="hero-cta"><a class="btn primary" href="https://wa.me/201026922942" target="_blank" rel="noopener">اطلب من مطعم الشامي</a></div>
+  </div>
+</header>
+
+<main id="menu">
+<section class="sec" id="s1" data-sec="بيتزا فراخ"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>بيتزا فراخ</h2></div><span class="cnt">7 أصناف</span></div><ul class="items"><li class="item" data-k="بيتزا رانش "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا رانش</h3><span class="lead"></span><span class="price">115<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا تشكن باربيكو بيتزا باربيكو"><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا تشكن باربيكو</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>بيتزا باربيكو</p></div></li><li class="item" data-k="بيتزا شاورما فراخ "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا شاورما فراخ</h3><span class="lead"></span><span class="price">105<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا ميكس فراخ "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا ميكس فراخ</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا بانيه بيتزا بانيه بلدي"><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا بانيه</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>بيتزا بانيه بلدي</p></div></li><li class="item" data-k="بيتزا سوبر سوبريم "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا سوبر سوبريم</h3><span class="lead"></span><span class="price">125<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا سوبر سوبريم لارج بيتزا سوبر سوبريم"><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا سوبر سوبريم لارج</h3><span class="lead"></span><span class="price">140<i>ج.م</i></span></div><p class=idesc>بيتزا سوبر سوبريم</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="بيتزا لحوم"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>بيتزا لحوم</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="بيتزا ميكس لحوم "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا ميكس لحوم</h3><span class="lead"></span><span class="price">115<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا هوت دوج "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا هوت دوج</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا شاورما لحمة "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا شاورما لحمة</h3><span class="lead"></span><span class="price">105<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا سجق "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا سجق</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا سلامي "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا سلامي</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا جمبري "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا جمبري</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s3" data-sec="بيتزا جبن"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>بيتزا جبن</h2></div><span class="cnt">صنفان</span></div><ul class="items"><li class="item" data-k="بيتزا ميكس جبن "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا ميكس جبن</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا مارجريتا "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا مارجريتا</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="بيتزا خضار"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>بيتزا خضار</h2></div><span class="cnt">صنفان</span></div><ul class="items"><li class="item" data-k="بيتزا تونة "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا تونة</h3><span class="lead"></span><span class="price">105<i>ج.م</i></span></div></div></li><li class="item" data-k="بيتزا تشكن سبايسي "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا تشكن سبايسي</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s5" data-sec="بيتزا كرسبي"><div class="sec-in"><div class="sec-head"><div><span class="num">05</span><h2>بيتزا كرسبي</h2></div><span class="cnt">صنف واحد</span></div><ul class="items"><li class="item" data-k="بيتزا كرسبي "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيتزا كرسبي</h3><span class="lead"></span><span class="price">115<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s6" data-sec="كريب الشامي"><div class="sec-in"><div class="sec-head"><div><span class="num">06</span><h2>كريب الشامي</h2></div><span class="cnt">18 أصناف</span></div><ul class="items"><li class="item" data-k="كريب زنجر "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب زنجر</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب شاورما فراخ سيخ "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب شاورما فراخ سيخ</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب شيش طاووق "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب شيش طاووق</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب مشروم "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب مشروم</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب بطاطس "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب بطاطس</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب فاهيتا "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب فاهيتا</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب بانيه وسط كريب بانيه وسط"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب بانيه وسط</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div><p class=idesc>كريب بانيه وسط</p></div></li><li class="item" data-k="كريب شاورما لحمة كريب شاورما لحمة سيخ"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب شاورما لحمة</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div><p class=idesc>كريب شاورما لحمة سيخ</p></div></li><li class="item" data-k="كريب سجق "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب سجق</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب كفتة فحم "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب كفتة فحم</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب ميكس جبن "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب ميكس جبن</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب ميكس فراخ لارج كريب ميكس فراخ"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب ميكس فراخ لارج</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>كريب ميكس فراخ</p></div></li><li class="item" data-k="كريب ميكس لحوم لارج كريب ميكس لحوم"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب ميكس لحوم لارج</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>كريب ميكس لحوم</p></div></li><li class="item" data-k="كريب المزاج كريب الشامي"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب المزاج</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>كريب الشامي</p></div></li><li class="item" data-k="كريب هوت دوج "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب هوت دوج</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب ميكس الشامي "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب ميكس الشامي</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب ميكس فاير "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب ميكس فاير</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب ميكس نينجا "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب ميكس نينجا</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s7" data-sec="سوري الشامي"><div class="sec-in"><div class="sec-head"><div><span class="num">07</span><h2>سوري الشامي</h2></div><span class="cnt">12 أصناف</span></div><ul class="items"><li class="item" data-k="سوري بطاطس "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري بطاطس</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div></div></li><li class="item" data-k="سوري بطاطس سوبر "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري بطاطس سوبر</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="سوري زنجر سوري زنجر حار"><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري زنجر</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div><p class=idesc>سوري زنجر حار</p></div></li><li class="item" data-k="سوري بانيه سوري بانيه فريش"><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري بانيه</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div><p class=idesc>سوري بانيه فريش</p></div></li><li class="item" data-k="سوري بانيه وسط سوري بانيه"><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري بانيه وسط</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div><p class=idesc>سوري بانيه</p></div></li><li class="item" data-k="سوري شيش طاووق سوري شيش طاووق فحم"><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري شيش طاووق</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div><p class=idesc>سوري شيش طاووق فحم</p></div></li><li class="item" data-k="سوري شاورما فراخ سوري شاورما سيخ"><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري شاورما فراخ</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div><p class=idesc>سوري شاورما سيخ</p></div></li><li class="item" data-k="سوري سوسيس سوري هوت دوج"><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري سوسيس</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div><p class=idesc>سوري هوت دوج</p></div></li><li class="item" data-k="سوري كفتة فحم "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري كفتة فحم</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="سوري كرسبي "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري كرسبي</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="سوري فاهيتا "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري فاهيتا</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="سوري صاروخ الشامي سوري صاروخ الشامي (مع..."><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوري صاروخ الشامي</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div><p class=idesc>سوري صاروخ الشامي (مع...</p></div></li></ul></div></section><section class="sec alt" id="s8" data-sec="فطاير لحوم"><div class="sec-in"><div class="sec-head"><div><span class="num">08</span><h2>فطاير لحوم</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="فطيرة سجق "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة سجق</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div></div></li><li class="item" data-k="فطيرة لحمة "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة لحمة</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div></div></li><li class="item" data-k="فطيرة بسطرمة "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة بسطرمة</h3><span class="lead"></span><span class="price">135<i>ج.م</i></span></div></div></li><li class="item" data-k="فطيرة سوسيس "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة سوسيس</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div></div></li><li class="item" data-k="فطيرة ميكس لحم "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة ميكس لحم</h3><span class="lead"></span><span class="price">140<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s9" data-sec="فطاير فراخ"><div class="sec-in"><div class="sec-head"><div><span class="num">09</span><h2>فطاير فراخ</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="فطيرة تشكن رانش فطيرة فراخ رانش"><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة تشكن رانش</h3><span class="lead"></span><span class="price">135<i>ج.م</i></span></div><p class=idesc>فطيرة فراخ رانش</p></div></li><li class="item" data-k="فطيرة تشكن باربيكو فطيرة فراخ باربيكو"><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة تشكن باربيكو</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div><p class=idesc>فطيرة فراخ باربيكو</p></div></li><li class="item" data-k="فطيرة الشامي فطيرة ملوكي"><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة الشامي</h3><span class="lead"></span><span class="price">115<i>ج.م</i></span></div><p class=idesc>فطيرة ملوكي</p></div></li></ul></div></section><section class="sec alt" id="s10" data-sec="فطاير سي فود"><div class="sec-in"><div class="sec-head"><div><span class="num">10</span><h2>فطاير سي فود</h2></div><span class="cnt">صنفان</span></div><ul class="items"><li class="item" data-k="فطيرة تونة "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة تونة</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div></div></li><li class="item" data-k="فطيرة جمبري "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة جمبري</h3><span class="lead"></span><span class="price">170<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s11" data-sec="فطاير خضار"><div class="sec-in"><div class="sec-head"><div><span class="num">11</span><h2>فطاير خضار</h2></div><span class="cnt">صنف واحد</span></div><ul class="items"><li class="item" data-k="فطيرة مشروم "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة مشروم</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s12" data-sec="فطاير حلويات"><div class="sec-in"><div class="sec-head"><div><span class="num">12</span><h2>فطاير حلويات</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="فطيرة شيكولاته "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة شيكولاته</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item" data-k="فطيرة لوتس "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيرة لوتس</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item" data-k="فطيره بغاشه "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فطيره بغاشه</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s13" data-sec="ركن البرجر"><div class="sec-in"><div class="sec-head"><div><span class="num">13</span><h2>ركن البرجر</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="برجر كلاسيك "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>برجر كلاسيك</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="تشيز برجر "><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تشيز برجر</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li><li class="item" data-k="كرسبي تشيكن "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كرسبي تشيكن</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div></div></li><li class="item" data-k="جراند تشيكن "><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جراند تشيكن</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div></div></li><li class="item" data-k="سموكي عالفحم "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سموكي عالفحم</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="فاير برجر المزاج برجر الشامي"><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فاير برجر المزاج</h3><span class="lead"></span><span class="price">125<i>ج.م</i></span></div><p class=idesc>برجر الشامي</p></div></li></ul></div></section><section class="sec alt" id="s14" data-sec="ركن النجرسكو"><div class="sec-in"><div class="sec-head"><div><span class="num">14</span><h2>ركن النجرسكو</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="نجرسكو وايت صوص نجرسكو بشاميل"><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نجرسكو وايت صوص</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div><p class=idesc>نجرسكو بشاميل</p></div></li><li class="item" data-k="نجرسكو مفروم "><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نجرسكو مفروم</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="نجرسكو تشيكن رانش "><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نجرسكو تشيكن رانش</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div></div></li><li class="item" data-k="نجرسكو تشكن باربيكو نجرسكو باربيكو"><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نجرسكو تشكن باربيكو</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div><p class=idesc>نجرسكو باربيكو</p></div></li><li class="item" data-k="نجرسكو تشيكن شيدر "><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نجرسكو تشيكن شيدر</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div></div></li><li class="item" data-k="نجرسكو سوسيس "><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نجرسكو سوسيس</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s15" data-sec="ركن المشروبات"><div class="sec-in"><div class="sec-head"><div><span class="num">15</span><h2>ركن المشروبات</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="مياه معدنية "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مياه معدنية</h3><span class="lead"></span><span class="price">5<i>ج.م</i></span></div></div></li><li class="item" data-k="حاجة ساقعة ٧ كولا "><div class="thumb empty" aria-hidden="true"><span>ح</span></div><div class="ibody"><div class="irow"><h3>حاجة ساقعة ٧ كولا</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="كانز توست "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كانز توست</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="سبيرو سباتس "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سبيرو سباتس</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s16" data-sec="ركن الوافل"><div class="sec-in"><div class="sec-head"><div><span class="num">16</span><h2>ركن الوافل</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="وافل لوتس "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل لوتس</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل كراميل "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل كراميل</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل شوكولاته "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل شوكولاته</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل وايت "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل وايت</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل ميكس صوص "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل ميكس صوص</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="كريب حلو "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كريب حلو</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s17" data-sec="الإضافات"><div class="sec-in"><div class="sec-head"><div><span class="num">17</span><h2>الإضافات</h2></div><span class="cnt">22 أصناف</span></div><ul class="items"><li class="item" data-k="إضافة برجر "><div class="thumb empty" aria-hidden="true"><span>إ</span></div><div class="ibody"><div class="irow"><h3>إضافة برجر</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item" data-k="إضافة جبنة موتزريلا "><div class="thumb empty" aria-hidden="true"><span>إ</span></div><div class="ibody"><div class="irow"><h3>إضافة جبنة موتزريلا</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="إضافة شاورما "><div class="thumb empty" aria-hidden="true"><span>إ</span></div><div class="ibody"><div class="irow"><h3>إضافة شاورما</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item" data-k="إضافة شيش "><div class="thumb empty" aria-hidden="true"><span>إ</span></div><div class="ibody"><div class="irow"><h3>إضافة شيش</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item" data-k="إضافة فاهيتا "><div class="thumb empty" aria-hidden="true"><span>إ</span></div><div class="ibody"><div class="irow"><h3>إضافة فاهيتا</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div></div></li><li class="item" data-k="إضافة قطعة زنجر "><div class="thumb empty" aria-hidden="true"><span>إ</span></div><div class="ibody"><div class="irow"><h3>إضافة قطعة زنجر</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="لقمة عيش "><div class="thumb empty" aria-hidden="true"><span>ل</span></div><div class="ibody"><div class="irow"><h3>لقمة عيش</h3><span class="lead"></span><span class="price">5<i>ج.م</i></span></div></div></li><li class="item" data-k="تومية صغيرة "><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تومية صغيرة</h3><span class="lead"></span><span class="price">10<i>ج.م</i></span></div></div></li><li class="item" data-k="تومية كبيرة "><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تومية كبيرة</h3><span class="lead"></span><span class="price">15<i>ج.م</i></span></div></div></li><li class="item" data-k="كول سلو صغير "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كول سلو صغير</h3><span class="lead"></span><span class="price">15<i>ج.م</i></span></div></div></li><li class="item" data-k="كول سلو كبير "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كول سلو كبير</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div></div></li><li class="item" data-k="مخلل "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مخلل</h3><span class="lead"></span><span class="price">5<i>ج.م</i></span></div></div></li><li class="item" data-k="تومية سبايسي صغير "><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تومية سبايسي صغير</h3><span class="lead"></span><span class="price">10<i>ج.م</i></span></div></div></li><li class="item" data-k="تومية سبايسي كبير "><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تومية سبايسي كبير</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="باكيت بطاطس صغير "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>باكيت بطاطس صغير</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="باكيت بطاطس كبير "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>باكيت بطاطس كبير</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item" data-k="إضافة وش كونو "><div class="thumb empty" aria-hidden="true"><span>إ</span></div><div class="ibody"><div class="irow"><h3>إضافة وش كونو</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="باكيت بطاطس بالجبنة "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>باكيت بطاطس بالجبنة</h3><span class="lead"></span><span class="price">40<i>ج.م</i></span></div></div></li><li class="item" data-k="اضافة جبنه كيري "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>اضافة جبنه كيري</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="اضافة تكساس صوص "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>اضافة تكساس صوص</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="اضافة شيدر "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>اضافة شيدر</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="حشو اطراف للبيتزا "><div class="thumb empty" aria-hidden="true"><span>ح</span></div><div class="ibody"><div class="irow"><h3>حشو اطراف للبيتزا</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li></ul></div></section>
+<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
+</main>
+
+<footer class="foot" id="order">
+  <div class="foot-in">
+    <h2>اطلب من مطعم الشامي</h2>
+    <p class="sub">الطلب والاستفسار مباشرة مع المطعم.</p>
+    <div class="branches"><a class="branch" href="https://wa.me/201026922942" target="_blank" rel="noopener"><span class="b-name">فرع مطعم الشامي</span><span class="b-addr">مطعم الشامي البدرشين ميت رهينه امام الاسعاف ونادي ميت رهينه وبجوار مجمع الملاهي</span><span class="b-cta">اطلب على واتساب <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
+    <p class="note">الأصناف والأسعار منقولة كما هي من منيو مطعم الشامي المنشور على mtaamalshamy.iaszone.com. الأسعار بالجنيه المصري وقابلة للتغيير من المطعم. الصفحة غير رسمية وغير تابعة للمطعم.</p>
+  </div>
+</footer>
+
+<div class="orderbar">
+  <span class="lbl">اطلب على واتساب</span>
+  <a href="https://wa.me/201026922942" target="_blank" rel="noopener">مطعم الشامي</a>
+</div>
+
+<script>
+document.body.classList.add('js');
+const topbar=document.getElementById('topbar');
+const hero=document.querySelector('.hero');
+const chips=[...document.querySelectorAll('.chip')];
+const secs=[...document.querySelectorAll('.sec')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function onScroll(){
+  const past=window.scrollY>hero.offsetHeight-90;
+  topbar.classList.toggle('on',past);
+}
+onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+// scroll spy
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const id=e.target.id;
+      chips.forEach(c=>{
+        const on=c.getAttribute('href')==='#'+id;
+        c.classList.toggle('active',on);
+        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
+          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
+      });
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+
+// search
+const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
+document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
+document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
+function filter(t){
+  t=t.trim();
+  let hits=0;
+  secs.forEach(s=>{
+    let n=0;
+    s.querySelectorAll('.item').forEach(it=>{
+      const hit=!t||it.dataset.k.includes(t);
+      it.style.display=hit?'':'none';
+      if(hit)n++;
+    });
+    s.style.display=n?'':'none';
+    hits+=n;
+  });
+  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
+  empty.classList.toggle('on',t&&hits===0);
+}
+q.addEventListener('input',e=>filter(e.target.value));
+</script>
+</body>
+</html>
