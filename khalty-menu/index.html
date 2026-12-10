@@ -1,273 +1,958 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  قالب منيو أوردر — منيو خالتي
+  - سلة + أحجام + إضافات + ملاحظات صنف
+  - داخل المكان (اختيار ترابيزة) أو توصيل/تيك أواي
+  - معاينة الرسالة ونسخها، والإرسال على واتساب المطعم
+  طريقة الاستخدام: افتح الملف، عدّل SITE وCATEGORIES وMENU_ITEMS في الـscript،
+  وبعدين ارفعه كـ index.html في ريبو المطعم (GitHub Pages).
+-->
+
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>خالتي · المنيو الرسمي</title>
-<meta name="description" content="منيو مطعم وكافيه خالتي: المشويات، الطيور، الطواجن، الفتة، المحاشي والساندوتشات. سيدي جابر — الإسكندرية.">
-<meta name="theme-color" content="#171310">
-<meta property="og:title" content="خالتي · المنيو الرسمي">
-<meta property="og:description" content="مشويات وطواجن ومحاشي">
-<meta property="og:type" content="restaurant.menu">
+<meta name="theme-color" content="#4B2E1E">
+<meta name="description" content="">
+<title id="pageTitle"></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
-  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
-  --maxw:1000px;
-  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;font-weight:700}
-button{font:inherit}
-
-/* ---------- top bar ---------- */
-.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
-  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
-.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
-  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
-.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
-.topbar.on .brand{color:var(--ink)}
-.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
-.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
-.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
-.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
-.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
-.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
-.rail::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
-  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
-.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
-.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.hero-grad{position:absolute;inset:0;background:
-  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
-.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
-.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
-.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
-.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
-.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
-.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
-  border:1px solid transparent;transition:.2s}
-.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
-.btn.primary:hover{background:var(--brand-dk)}
-.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
-.btn.ghost:hover{background:rgba(255,255,255,.18)}
-
-/* ---------- sections ---------- */
-.sec{background:var(--paper);scroll-margin-top:108px}
-.sec.alt{background:var(--band)}
-.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
-.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
-.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
-.items{list-style:none;margin:0;padding:0}
-.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
-.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
-.item:last-child{border-bottom:0}
-.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
-.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
-.ibody{flex:1;min-width:0}
-.irow{display:flex;align-items:baseline;gap:8px}
-.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
-.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
-.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
-.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
-.price.from{font-size:13.5px;color:var(--brand)}
-.price.from i{color:var(--brand);opacity:.7}
-.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
-.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
-.vars b{font-weight:600;color:var(--ink)}
-.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
-.items.dense .item{padding:11px 0}
-.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
-.items.dense .irow h3{font-size:15px}
-
-/* ---------- photo band ---------- */
-.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
-.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
-  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
-@media(min-width:760px){
-  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
-  .band img{aspect-ratio:21/9}
+:root {
+  --paper: #FBFAF7;
+  --ink: #26201B;
+  --ink-2: #6B635B;
+  --line: #E7E2DA;
+  --fill: #F2EEE8;
+  --brand: #4B2E1E;
+  --wa: #1F8F4C;
+  --danger: #B3261E;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
 }
 
-/* ---------- footer ---------- */
-.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
-.foot-in{max-width:var(--maxw);margin:0 auto}
-.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
-.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
-.branches{display:grid;gap:10px}
-@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
-.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
-.branch:hover{background:rgba(255,255,255,.09)}
-.b-name{display:block;font-weight:600;font-size:15px}
-.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
-.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
-  background:var(--brand);padding:9px 14px;border-radius:11px}
-.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: 130px; }
+html.lock { overflow: hidden; }
 
-/* ---------- order bar ---------- */
-.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
-  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
-  border-top:1px solid rgba(255,255,255,.08)}
-.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
-.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
-.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
-
-/* ---------- search ---------- */
-.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
-  transform:translateY(-105%);transition:transform .22s ease}
-.searchwrap.open{transform:translateY(0)}
-.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
-.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
-.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
-.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
-.empty.on{display:block}
-
-/* ---------- motion ---------- */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .searchwrap{transition:none}
+body {
+  margin: 0;
+  background: #E9E5DE;
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- wide ---------- */
-@media(min-width:760px){
-  .sec-in{padding:44px 28px 10px}
-  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
-  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
-  .irow h3{font-size:17.5px}
-  .idesc{font-size:13.5px}
-  .strip{gap:12px;padding:0 28px}
-  .hero-in{padding:0 28px 44px}
-  .hero .tag{font-size:17px}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+.hidden { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--paper);
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
 }
-@media(min-width:1100px){
-  .hero{min-height:600px}
+
+/* ---------- Header ---------- */
+.top { padding: 28px 20px 20px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; }
+.top .sub { margin-top: 4px; color: var(--ink-2); }
+.top .hours { margin-top: 2px; color: var(--ink-2); font-size: 13px; }
+
+.mode {
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 20px; padding: 3px;
+  background: var(--fill); border-radius: var(--r-md);
+}
+.mode button {
+  padding: 9px 8px; border-radius: 9px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  transition: background .15s, color .15s;
+}
+.mode button[aria-checked="true"] {
+  background: #fff; color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(38,32,27,.12);
+}
+
+.mode-extra {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; font-size: 14px; color: var(--ink-2);
+}
+.select {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: var(--r-sm); padding: 7px 10px; font-size: 14px; font-weight: 500;
+}
+
+/* ---------- Sticky search + tabs ---------- */
+.sticky {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(251,250,247,.96);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.search { position: relative; padding: 12px 20px 4px; }
+.search input {
+  width: 100%; height: 42px;
+  border: 1px solid var(--line); background: #fff; border-radius: var(--r-md);
+  padding-inline: 40px 38px; font-size: 14px;
+}
+.search input::placeholder { color: #9A9188; }
+.search input:focus { outline: none; border-color: var(--brand); }
+.search .ico-search { position: absolute; inset-inline-start: 32px; top: 33px; transform: translateY(-50%); color: var(--ink-2); }
+.search .clear {
+  position: absolute; inset-inline-end: 24px; top: 33px; transform: translateY(-50%);
+  width: 28px; height: 28px; display: grid; place-items: center; color: var(--ink-2);
+}
+
+.tabs { display: flex; gap: 22px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; padding: 10px 0 11px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+}
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--brand); }
+
+/* ---------- Offer ---------- */
+.offer {
+  margin: 20px 20px 0; padding: 16px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.offer-label { font-size: 12px; color: var(--ink-2); }
+.offer h2 { font-size: 15px; font-weight: 600; line-height: 1.5; margin-top: 2px; }
+.offer .price { margin-top: 4px; font-size: 14px; }
+.offer .price strong { font-weight: 700; font-size: 17px; }
+.offer .price s { color: var(--ink-2); margin-inline-start: 8px; font-size: 13px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: var(--r-md);
+  font-size: 15px; font-weight: 600; transition: opacity .15s, background .15s;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { opacity: .92; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { opacity: .92; }
+.btn-line { border: 1px solid var(--line); background: #fff; }
+.btn-line:hover { background: var(--fill); }
+.btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; flex: none; }
+.btn-block { width: 100%; }
+
+/* ---------- List ---------- */
+.list-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 26px 20px 6px;
+}
+.list-head h2 { font-size: 18px; font-weight: 600; }
+.list-head span { font-size: 13px; color: var(--ink-2); }
+
+.items { padding: 0 20px; }
+.item {
+  display: flex; gap: 14px; padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-name { text-align: start; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.item-tag { font-size: 12px; color: var(--brand); font-weight: 500; margin-top: 1px; }
+.item-desc {
+  margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.item-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.item-price { font-size: 15px; font-weight: 600; }
+.item-price small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-inline-start: 3px; }
+
+.thumb {
+  flex: none; width: 96px; height: 96px; border-radius: var(--r-md);
+  background: var(--fill); overflow: hidden; display: grid; place-items: center;
+  font-size: 26px; font-weight: 600; color: var(--ink-2);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.round {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+}
+.round:hover { background: var(--fill); }
+.round.fill { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper .n { min-width: 20px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.empty { text-align: center; padding: 56px 20px; color: var(--ink-2); }
+.empty h3 { color: var(--ink); font-size: 16px; font-weight: 600; }
+.empty p { margin: 4px 0 18px; font-size: 14px; }
+
+.foot { margin-top: 24px; padding: 20px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-2); }
+.foot strong { display: block; color: var(--ink); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.foot .credit { margin-top: 10px; font-size: 12px; }
+
+/* ---------- Cart bar ---------- */
+.cartbar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  max-width: 480px; margin-inline: auto;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper) 70%, rgba(251,250,247,0));
+}
+.cartbar button {
+  width: 100%; min-height: 54px; padding: 0 18px;
+  background: var(--brand); color: #fff; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; box-shadow: 0 4px 14px rgba(38,32,27,.22);
+}
+.cartbar .count {
+  min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px;
+  background: rgba(255,255,255,.18); display: inline-grid; place-items: center;
+  font-size: 13px; margin-inline-end: 10px; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sheets ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(38,32,27,.5);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fade .2s ease-out;
+}
+.sheet {
+  width: 100%; max-width: 480px; max-height: 92vh;
+  background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: rise .28s cubic-bezier(.2,.8,.2,1);
+}
+.sheet-scroll { overflow-y: auto; flex: 1; }
+.sheet-foot {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line); background: var(--paper);
+}
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line);
+}
+.sheet-head h3 { font-size: 18px; font-weight: 600; }
+.sheet-head p { font-size: 13px; color: var(--ink-2); }
+
+.cover { position: relative; height: 190px; background: var(--fill); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .noimg { height: 100%; display: grid; place-items: center; font-size: 44px; font-weight: 600; color: var(--ink-2); }
+.cover .close {
+  position: absolute; top: 12px; inset-inline-start: 12px;
+  width: 36px; height: 36px; border-radius: 50%; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
+.pad { padding: 20px; }
+.m-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.m-title h3 { font-size: 21px; font-weight: 700; line-height: 1.4; }
+.m-title .p { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.m-title .p small { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.m-desc { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+
+.group { margin-top: 24px; }
+.group h4 { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+.group h4 span { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.opts { margin-top: 6px; }
+
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 14px;
+}
+.opts .opt:last-child { border-bottom: 0; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.mark {
+  flex: none; width: 20px; height: 20px; border: 1.5px solid #B9B1A6; background: #fff;
+  display: grid; place-items: center;
+}
+.opt.radio .mark { border-radius: 50%; }
+.opt.check .mark { border-radius: 5px; }
+.opt input:checked + .mark { border-color: var(--brand); background: var(--brand); }
+.opt input:checked + .mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.opt.check input:checked + .mark::after { width: 5px; height: 9px; border-radius: 0; background: none; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.opt input:focus-visible + .mark { outline: 2px solid var(--brand); outline-offset: 2px; }
+.opt .nm { flex: 1; }
+.opt .pr { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.field label { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.field input {
+  width: 100%; height: 44px; border: 1px solid var(--line); background: #fff;
+  border-radius: var(--r-md); padding: 0 14px; font-size: 14px;
+}
+.field input:focus { outline: none; border-color: var(--brand); }
+.field + .field { margin-top: 14px; }
+
+.add-row { display: flex; align-items: center; gap: 14px; }
+.add-row .btn { flex: 1; justify-content: space-between; }
+
+/* ---------- Cart ---------- */
+.line { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.line:last-child { border-bottom: 0; }
+.line .info { flex: 1; min-width: 0; }
+.line h4 { font-size: 15px; font-weight: 600; }
+.line .det { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.line .tot { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.line .stepper { align-self: center; }
+
+.panel { margin-top: 20px; }
+.panel h4 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.sum { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.sum div { display: flex; justify-content: space-between; padding: 3px 0; color: var(--ink-2); }
+.sum .grand { color: var(--ink); font-size: 17px; font-weight: 700; padding-top: 10px; }
+.link-danger { color: var(--danger); font-size: 14px; font-weight: 500; }
+.stack { display: grid; gap: 8px; }
+
+.preview {
+  background: var(--fill); border-radius: var(--r-md); padding: 16px;
+  font-size: 14px; line-height: 1.8; white-space: pre-line;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  z-index: 70; max-width: calc(100% - 32px);
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px;
+  font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (min-width: 560px) {
+  .overlay { align-items: center; }
+  .sheet { border-radius: var(--r-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
-<div class="topbar" id="topbar">
-  <div class="tb-in">
-    <a class="brand" href="#top"><span>خالتي</span></a>
-    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+<div class="app">
+
+  <header class="top">
+    <h1 id="brandName"></h1>
+    <p class="sub" id="brandTagline"></p>
+    <p class="hours" id="brandHours"></p>
+
+    <div class="mode" role="radiogroup" aria-label="نوع الطلب">
+      <button id="modeTableBtn" role="radio" aria-checked="true" onclick="setOrderMode('table')">داخل المطعم</button>
+      <button id="modeDeliveryBtn" role="radio" aria-checked="false" onclick="setOrderMode('delivery')">توصيل / تيك أواي</button>
+    </div>
+
+    <div id="tableSelectorBox" class="mode-extra">
+      <label for="tableNumberSelect">رقم الترابيزة</label>
+      <select id="tableNumberSelect" class="select" onchange="updateTableNumber(this.value)"></select>
+    </div>
+    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيوصل على واتساب المطعم.</p>
+  </header>
+  <section id="noticeBox" class="offer" aria-label="ملاحظة" style="display:block">
+    <p class="offer-label" id="noticeLabel"></p>
+    <h2 id="noticeTitle"></h2>
+    <p class="price" id="noticeText" style="font-size:13px;color:var(--ink-2);line-height:1.6"></p>
+  </section>
+
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="ابحث في المنيو" oninput="handleSearch(this.value)" aria-label="بحث في المنيو">
+      <button id="clearSearchBtn" class="clear hidden" onclick="clearSearch()" aria-label="مسح البحث">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="categoryTabs" class="tabs" role="tablist" aria-label="الأقسام"></div>
+  </div>
+
+
+  <main>
+    <div class="list-head">
+      <h2 id="currentCategoryTitle">كل الأصناف</h2>
+      <span id="itemsCountLabel"></span>
+    </div>
+    <ul id="menuContainer" class="items"></ul>
+
+    <div id="emptyState" class="empty hidden">
+      <h3>مفيش نتائج</h3>
+      <p>جرّب كلمة تانية أو اختار قسم مختلف.</p>
+      <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
+    </div>
+
+
+  </main>
+
+  <footer class="foot">
+    <strong id="footerTitle"></strong>
+    <span id="footerLine"></span>
+    <p class="credit" id="footerCredit"></p>
+  </footer>
+
+  <div id="floatingCartBar" class="cartbar hidden">
+    <button onclick="openCartDrawer()">
+      <span><span class="count" id="cartBadgeCount">0</span>مراجعة الطلب</span>
+      <span><span id="cartBarTotal">0</span> ج.م</span>
     </button>
   </div>
-  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">مشويات</a><a class="chip" href="#s2">طيور</a><a class="chip" href="#s3">طواجن</a><a class="chip" href="#s4">فتة</a><a class="chip" href="#s5">باستا</a><a class="chip" href="#s6">محاشي</a><a class="chip" href="#s7">الساندوتشات</a><a class="chip" href="#s8">حواوشي</a><a class="chip" href="#s9">صواني التوفير</a><a class="chip" href="#s10">المقبلات</a><a class="chip" href="#s11">سلطات و عيش</a><a class="chip" href="#s12">المشروبات</a><a class="chip" href="#s13">حلويات</a><a class="chip" href="#s14">الوجبات الفردية</a><a class="chip" href="#s15">ميكس خالتي</a><a class="chip" href="#s16">وجبات خالتي الفردية</a><a class="chip" href="#s17">وجبات خالتي العائلية</a><a class="chip" href="#s18">صواني خالتي</a></nav>
 </div>
 
-<div class="searchwrap" id="searchwrap">
-  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
-  <button id="qclose">إلغاء</button>
-</div>
+<!-- Item sheet -->
+<div id="itemModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'itemModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalItemName">
+    <div class="sheet-scroll">
+      <div class="cover" id="modalCover"></div>
+      <div class="pad">
+        <div class="m-title">
+          <h3 id="modalItemName"></h3>
+          <div class="p"><span id="modalBasePrice"></span> <small>ج.م</small></div>
+        </div>
+        <p id="modalItemDesc" class="m-desc"></p>
 
-<header class="hero" id="top">
-  <img class="hero-img" src="assets/hero.webp" alt="خالتي" fetchpriority="high" decoding="async">
-  <div class="hero-grad"></div>
-  <div class="hero-in">
-    <span class="kicker">المنيو الرسمي</span>
-    <h1>خالتي</h1>
-    <p class="tag">مشويات وطواجن ومحاشي</p>
-    <div class="hero-meta"><span>142 صنفًا في 15 قسمًا</span><span>سيدي جابر — الإسكندرية</span><span>تيك أواي وتوصيل</span></div>
-    <div class="hero-cta"><a class="btn primary" href="https://khalty.foodics.online/" target="_blank" rel="noopener">اطلب من سيدي جابر — الإسكندرية</a></div>
+        <div id="modalSizesSection" class="group">
+          <h4>الحجم <span>اختيار واحد</span></h4>
+          <div class="opts" id="modalSizesContainer"></div>
+        </div>
+
+        <div id="modalAddonsSection" class="group">
+          <h4>إضافات <span>اختياري</span></h4>
+          <div class="opts" id="modalAddonsContainer"></div>
+        </div>
+
+        <div class="group field">
+          <label for="modalItemNote">ملاحظات على الصنف</label>
+          <input id="modalItemNote" type="text" placeholder="مثال: سكر زيادة، بدون ثلج">
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <div class="stepper">
+          <button class="round" onclick="changeModalQty(-1)" aria-label="تقليل الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <span class="n" id="modalQtyValue">1</span>
+          <button class="round fill" onclick="changeModalQty(1)" aria-label="زيادة الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <button class="btn btn-primary" onclick="confirmAddItemToCart()">
+          <span>أضف للسلة</span><span><span id="modalTotalBtnPrice">0</span> ج.م</span>
+        </button>
+      </div>
+    </div>
   </div>
-</header>
-
-<main id="menu">
-<section class="sec" id="s1" data-sec="مشويات"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>مشويات</h2></div><span class="cnt">10 أصناف</span></div><ul class="items"><li class="item" data-k="كفتة الحاتي "><div class="thumb"><img src="assets/d00.webp" alt="كفتة الحاتي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كفتة الحاتي</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li><li class="item" data-k="كباب كندوز "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كباب كندوز</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div></div></li><li class="item" data-k="طرب ضاني "><div class="thumb empty" aria-hidden="true"><span>ط</span></div><div class="ibody"><div class="irow"><h3>طرب ضاني</h3><span class="lead"></span><span class="price">150<i>ج.م</i></span></div></div></li><li class="item" data-k="شيش/صدور "><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شيش/صدور</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="استيك "><div class="thumb"><img src="assets/d01.webp" alt="استيك" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>استيك</h3><span class="lead"></span><span class="price">175<i>ج.م</i></span></div></div></li><li class="item" data-k="سجق مشوي "><div class="thumb"><img src="assets/d02.webp" alt="سجق مشوي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سجق مشوي</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="بانيه / استبرس "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بانيه / استبرس</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li><li class="item" data-k="ورقة لحمة "><div class="thumb"><img src="assets/d03.webp" alt="ورقة لحمة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ورقة لحمة</h3><span class="lead"></span><span class="price">335<i>ج.م</i></span></div></div></li><li class="item" data-k="مشكل كفتة وكباب "><div class="thumb"><img src="assets/d04.webp" alt="مشكل كفتة وكباب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مشكل كفتة وكباب</h3><span class="lead"></span><span class="price">315<i>ج.م</i></span></div></div></li><li class="item" data-k="مشكل خالتي "><div class="thumb"><img src="assets/d05.webp" alt="مشكل خالتي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مشكل خالتي</h3><span class="lead"></span><span class="price">285<i>ج.م</i></span></div></div></li></ul></div></section><figure class="band"><img src="assets/d01.webp" alt="استيك" loading="lazy" decoding="async"><figcaption>استيك</figcaption></figure><section class="sec alt" id="s2" data-sec="طيور"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>طيور</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="فراخ شيش "><div class="thumb"><img src="assets/d06.webp" alt="فراخ شيش" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فراخ شيش</h3><span class="lead"></span><span class="price">115<i>ج.م</i></span></div></div></li><li class="item" data-k="فراخ تكا "><div class="thumb"><img src="assets/d07.webp" alt="فراخ تكا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فراخ تكا</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="فرخة محشية "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فرخة محشية</h3><span class="lead"></span><span class="price">495<i>ج.م</i></span></div></div></li><li class="item" data-k="بطة "><div class="thumb"><img src="assets/d08.webp" alt="بطة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بطة</h3><span class="lead"></span><span class="price">415<i>ج.م</i></span></div></div></li><li class="item" data-k="حمام "><div class="thumb"><img src="assets/d09.webp" alt="حمام" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>حمام</h3><span class="lead"></span><span class="price">235<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s3" data-sec="طواجن"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>طواجن</h2></div><span class="cnt">14 أصناف</span></div><ul class="items"><li class="item" data-k="طاجن لسان عصفور باللحمة "><div class="thumb"><img src="assets/d10.webp" alt="طاجن لسان عصفور باللحمة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طاجن لسان عصفور باللحمة</h3><span class="lead"></span><span class="price">285<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن لحمة بالبصل "><div class="thumb"><img src="assets/d11.webp" alt="طاجن لحمة بالبصل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طاجن لحمة بالبصل</h3><span class="lead"></span><span class="price">285<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن أرز معمر "><div class="thumb"><img src="assets/d12.webp" alt="طاجن أرز معمر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طاجن أرز معمر</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن ورق عنب باللحمة "><div class="thumb"><img src="assets/d13.webp" alt="طاجن ورق عنب باللحمة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طاجن ورق عنب باللحمة</h3><span class="lead"></span><span class="price">340<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن بطاطس "><div class="thumb"><img src="assets/d14.webp" alt="طاجن بطاطس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طاجن بطاطس</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن خضار مشكل "><div class="thumb"><img src="assets/d15.webp" alt="طاجن خضار مشكل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طاجن خضار مشكل</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن مسقعة "><div class="thumb"><img src="assets/d16.webp" alt="طاجن مسقعة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طاجن مسقعة</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن ملوخية "><div class="thumb"><img src="assets/d17.webp" alt="طاجن ملوخية" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طاجن ملوخية</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن بامية "><div class="thumb"><img src="assets/d18.webp" alt="طاجن بامية" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طاجن بامية</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="كوارع "><div class="thumb"><img src="assets/d19.webp" alt="كوارع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كوارع</h3><span class="lead"></span><span class="price">370<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن كفتة أرز "><div class="thumb empty" aria-hidden="true"><span>ط</span></div><div class="ibody"><div class="irow"><h3>طاجن كفتة أرز</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن ارز معمر باللحمة "><div class="thumb empty" aria-hidden="true"><span>ط</span></div><div class="ibody"><div class="irow"><h3>طاجن ارز معمر باللحمة</h3><span class="lead"></span><span class="price">285<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن حمام أرز بتحبيشة خالتي "><div class="thumb empty" aria-hidden="true"><span>ط</span></div><div class="ibody"><div class="irow"><h3>طاجن حمام أرز بتحبيشة خالتي</h3><span class="lead"></span><span class="price">265<i>ج.م</i></span></div></div></li><li class="item" data-k="طاجن حمام فريك بتحبيشة خالتي "><div class="thumb empty" aria-hidden="true"><span>ط</span></div><div class="ibody"><div class="irow"><h3>طاجن حمام فريك بتحبيشة خالتي</h3><span class="lead"></span><span class="price">285<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="فتة"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>فتة</h2></div><span class="cnt">8 أصناف</span></div><ul class="items"><li class="item" data-k="فتة سادة "><div class="thumb"><img src="assets/d20.webp" alt="فتة سادة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة سادة</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة كبدة "><div class="thumb"><img src="assets/d21.webp" alt="فتة كبدة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة كبدة</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة سجق "><div class="thumb"><img src="assets/d22.webp" alt="فتة سجق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة سجق</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة داوود باشا "><div class="thumb"><img src="assets/d23.webp" alt="فتة داوود باشا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة داوود باشا</h3><span class="lead"></span><span class="price">150<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة شيش "><div class="thumb"><img src="assets/d24.webp" alt="فتة شيش" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة شيش</h3><span class="lead"></span><span class="price">180<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة صدور "><div class="thumb"><img src="assets/d25.webp" alt="فتة صدور" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة صدور</h3><span class="lead"></span><span class="price">180<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة كباب كندوز "><div class="thumb"><img src="assets/d26.webp" alt="فتة كباب كندوز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة كباب كندوز</h3><span class="lead"></span><span class="price">235<i>ج.م</i></span></div></div></li><li class="item" data-k="فتة لحمة بلدي "><div class="thumb"><img src="assets/d27.webp" alt="فتة لحمة بلدي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة لحمة بلدي</h3><span class="lead"></span><span class="price">335<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s5" data-sec="باستا"><div class="sec-in"><div class="sec-head"><div><span class="num">05</span><h2>باستا</h2></div><span class="cnt">9 أصناف</span></div><ul class="items"><li class="item" data-k="مكرونة بالصلصة "><div class="thumb"><img src="assets/d28.webp" alt="مكرونة بالصلصة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكرونة بالصلصة</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div></div></li><li class="item" data-k="مكرونة كبدة "><div class="thumb"><img src="assets/d29.webp" alt="مكرونة كبدة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكرونة كبدة</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="مكرونة سجق "><div class="thumb"><img src="assets/d30.webp" alt="مكرونة سجق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكرونة سجق</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="مكرونة نجرسكو "><div class="thumb"><img src="assets/d31.webp" alt="مكرونة نجرسكو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكرونة نجرسكو</h3><span class="lead"></span><span class="price">180<i>ج.م</i></span></div></div></li><li class="item" data-k="مكرونة بشاميل "><div class="thumb"><img src="assets/d32.webp" alt="مكرونة بشاميل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكرونة بشاميل</h3><span class="lead"></span><span class="price">175<i>ج.م</i></span></div></div></li><li class="item" data-k="مكرونة ألفريدو "><div class="thumb"><img src="assets/d33.webp" alt="مكرونة ألفريدو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكرونة ألفريدو</h3><span class="lead"></span><span class="price">150<i>ج.م</i></span></div></div></li><li class="item" data-k="مكرونة بولونيز "><div class="thumb"><img src="assets/d34.webp" alt="مكرونة بولونيز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكرونة بولونيز</h3><span class="lead"></span><span class="price">145<i>ج.م</i></span></div></div></li><li class="item" data-k="مكرونة ميكس "><div class="thumb"><img src="assets/d35.webp" alt="مكرونة ميكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكرونة ميكس</h3><span class="lead"></span><span class="price">135<i>ج.م</i></span></div></div></li><li class="item" data-k="مكرونة ميكسيكان "><div class="thumb"><img src="assets/d36.webp" alt="مكرونة ميكسيكان" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مكرونة ميكسيكان</h3><span class="lead"></span><span class="price">180<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s6" data-sec="محاشي"><div class="sec-in"><div class="sec-head"><div><span class="num">06</span><h2>محاشي</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="ممبار "><div class="thumb"><img src="assets/d37.webp" alt="ممبار" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ممبار</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="ورق عنب "><div class="thumb"><img src="assets/d38.webp" alt="ورق عنب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ورق عنب</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="كرنب "><div class="thumb"><img src="assets/d39.webp" alt="كرنب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كرنب</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="محشي مشكل "><div class="thumb"><img src="assets/d40.webp" alt="محشي مشكل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>محشي مشكل</h3><span class="lead"></span><span class="price">125<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s7" data-sec="الساندوتشات"><div class="sec-in"><div class="sec-head"><div><span class="num">07</span><h2>الساندوتشات</h2></div><span class="cnt">10 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="كبدة اسكندراني "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كبدة اسكندراني</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item compact" data-k="سجق اسكندراني "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سجق اسكندراني</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item compact" data-k="شيش/صدور "><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شيش/صدور</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item compact" data-k="كباب كندوز "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كباب كندوز</h3><span class="lead"></span><span class="price">140<i>ج.م</i></span></div></div></li><li class="item compact" data-k="كفتة حاتي "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كفتة حاتي</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item compact" data-k="بانيه / استبرس "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بانيه / استبرس</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item compact" data-k="كرسبي "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كرسبي</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item compact" data-k="فاهيتا "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فاهيتا</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item compact" data-k="بطاطس "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بطاطس</h3><span class="lead"></span><span class="price">40<i>ج.م</i></span></div></div></li><li class="item compact" data-k="طرب ضاني "><div class="thumb empty" aria-hidden="true"><span>ط</span></div><div class="ibody"><div class="irow"><h3>طرب ضاني</h3><span class="lead"></span><span class="price">155<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s8" data-sec="حواوشي"><div class="sec-in"><div class="sec-head"><div><span class="num">08</span><h2>حواوشي</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="حواوشي موتزريلا "><div class="thumb"><img src="assets/d41.webp" alt="حواوشي موتزريلا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>حواوشي موتزريلا</h3><span class="lead"></span><span class="price">125<i>ج.م</i></span></div></div></li><li class="item" data-k="حواوشي ميكس "><div class="thumb"><img src="assets/d42.webp" alt="حواوشي ميكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>حواوشي ميكس</h3><span class="lead"></span><span class="price">160<i>ج.م</i></span></div></div></li><li class="item" data-k="حواوشي طرب "><div class="thumb"><img src="assets/d43.webp" alt="حواوشي طرب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>حواوشي طرب</h3><span class="lead"></span><span class="price">155<i>ج.م</i></span></div></div></li><li class="item" data-k="حواوشي خالتي "><div class="thumb"><img src="assets/d44.webp" alt="حواوشي خالتي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>حواوشي خالتي</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s9" data-sec="صواني التوفير"><div class="sec-in"><div class="sec-head"><div><span class="num">09</span><h2>صواني التوفير</h2></div><span class="cnt">10 أصناف</span></div><ul class="items"><li class="item" data-k="صينية رقاق "><div class="thumb"><img src="assets/d45.webp" alt="صينية رقاق" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية رقاق</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية مكرونة بشاميل "><div class="thumb"><img src="assets/d46.webp" alt="صينية مكرونة بشاميل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية مكرونة بشاميل</h3><span class="lead"></span><span class="price">300<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية جلاش بالجبنة "><div class="thumb"><img src="assets/d47.webp" alt="صينية جلاش بالجبنة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية جلاش بالجبنة</h3><span class="lead"></span><span class="price">195<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية جلاش باللحمة "><div class="thumb"><img src="assets/d48.webp" alt="صينية جلاش باللحمة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية جلاش باللحمة</h3><span class="lead"></span><span class="price">280<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية نجرسكو "><div class="thumb"><img src="assets/d49.webp" alt="صينية نجرسكو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية نجرسكو</h3><span class="lead"></span><span class="price">300<i>ج.م</i></span></div></div></li><li class="item" data-k="كوسة بالبشاميل "><div class="thumb"><img src="assets/d50.webp" alt="كوسة بالبشاميل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كوسة بالبشاميل</h3><span class="lead"></span><span class="price">290<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية كفتة أرز "><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صينية كفتة أرز</h3><span class="lead"></span><span class="price">240<i>ج.م</i></span></div></div></li><li class="item" data-k="مكرونة بشاميل فخار اسبيشيال وسط "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مكرونة بشاميل فخار اسبيشيال وسط</h3><span class="lead"></span><span class="price">335<i>ج.م</i></span></div></div></li><li class="item" data-k="كوسة بشاميل فخار اسبيشيال وسط "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كوسة بشاميل فخار اسبيشيال وسط</h3><span class="lead"></span><span class="price">325<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية بطاطس بالكفتة "><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صينية بطاطس بالكفتة</h3><span class="lead"></span><span class="price">475<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s10" data-sec="المقبلات"><div class="sec-in"><div class="sec-head"><div><span class="num">10</span><h2>المقبلات</h2></div><span class="cnt">22 أصناف</span></div><ul class="items"><li class="item" data-k="بيبسي و بطاطس "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بيبسي و بطاطس</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item" data-k="شوربة لسان عصفور "><div class="thumb"><img src="assets/d51.webp" alt="شوربة لسان عصفور" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوربة لسان عصفور</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div></div></li><li class="item" data-k="شوربة كريمة فراخ "><div class="thumb"><img src="assets/d52.webp" alt="شوربة كريمة فراخ" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوربة كريمة فراخ</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item" data-k="شوربة حمام ( نص حمامة ) "><div class="thumb"><img src="assets/d53.webp" alt="شوربة حمام ( نص حمامة )" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوربة حمام ( نص حمامة )</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق ممبار "><div class="thumb"><img src="assets/d54.webp" alt="طبق ممبار" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق ممبار</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق محشي ورق عنب "><div class="thumb"><img src="assets/d55.webp" alt="طبق محشي ورق عنب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق محشي ورق عنب</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق محشي كرنب "><div class="thumb"><img src="assets/d56.webp" alt="طبق محشي كرنب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق محشي كرنب</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="كشك كبير "><div class="thumb"><img src="assets/d57.webp" alt="كشك كبير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كشك كبير</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="كشك صغير "><div class="thumb"><img src="assets/d58.webp" alt="كشك صغير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كشك صغير</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="شوربة عدس+ عيش محمص "><div class="thumb"><img src="assets/d59.webp" alt="شوربة عدس+ عيش محمص" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوربة عدس+ عيش محمص</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item" data-k="شوربة عدس "><div class="thumb"><img src="assets/d60.webp" alt="شوربة عدس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوربة عدس</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div></div></li><li class="item" data-k="شوربة كوارع "><div class="thumb"><img src="assets/d61.webp" alt="شوربة كوارع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شوربة كوارع</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="باكت بطاطس "><div class="thumb"><img src="assets/d62.webp" alt="باكت بطاطس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>باكت بطاطس</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق خضار سوتيه "><div class="thumb"><img src="assets/d63.webp" alt="طبق خضار سوتيه" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق خضار سوتيه</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="سمبوسك 6 قطع جبنة "><div class="thumb"><img src="assets/d64.webp" alt="سمبوسك 6 قطع جبنة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمبوسك 6 قطع جبنة</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li><li class="item" data-k="سمبوسك 6 قطع لحم "><div class="thumb"><img src="assets/d65.webp" alt="سمبوسك 6 قطع لحم" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سمبوسك 6 قطع لحم</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق أرز مصري "><div class="thumb"><img src="assets/d66.webp" alt="طبق أرز مصري" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق أرز مصري</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق أرز بسمتي "><div class="thumb"><img src="assets/d67.webp" alt="طبق أرز بسمتي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق أرز بسمتي</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق أرز بالكبدة "><div class="thumb"><img src="assets/d68.webp" alt="طبق أرز بالكبدة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق أرز بالكبدة</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="طبق ربع كبدة اسكندراني "><div class="thumb"><img src="assets/d69.webp" alt="طبق ربع كبدة اسكندراني" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طبق ربع كبدة اسكندراني</h3><span class="lead"></span><span class="price">150<i>ج.م</i></span></div></div></li><li class="item" data-k="كيلو أرز مصري "><div class="thumb"><img src="assets/d70.webp" alt="كيلو أرز مصري" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كيلو أرز مصري</h3><span class="lead"></span><span class="price">160<i>ج.م</i></span></div></div></li><li class="item" data-k="كيلو أرز بسمتي "><div class="thumb"><img src="assets/d71.webp" alt="كيلو أرز بسمتي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كيلو أرز بسمتي</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s11" data-sec="سلطات و عيش"><div class="sec-in"><div class="sec-head"><div><span class="num">11</span><h2>سلطات و عيش</h2></div><span class="cnt">8 أصناف</span></div><ul class="items"><li class="item" data-k="سلطة طحينة "><div class="thumb"><img src="assets/d72.webp" alt="سلطة طحينة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سلطة طحينة</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div></div></li><li class="item" data-k="سلطة خضراء "><div class="thumb"><img src="assets/d73.webp" alt="سلطة خضراء" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سلطة خضراء</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="بابا غنوج "><div class="thumb"><img src="assets/d74.webp" alt="بابا غنوج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بابا غنوج</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item" data-k="2 عيش "><div class="thumb"><img src="assets/d75.webp" alt="2 عيش" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>2 عيش</h3><span class="lead"></span><span class="price">15<i>ج.م</i></span></div></div></li><li class="item" data-k="٤ عيش "><div class="thumb"><img src="assets/d76.webp" alt="٤ عيش" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>٤ عيش</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="باذنجان "><div class="thumb"><img src="assets/d77.webp" alt="باذنجان" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>باذنجان</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div></div></li><li class="item" data-k="مخلل بلدي "><div class="thumb"><img src="assets/d78.webp" alt="مخلل بلدي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مخلل بلدي</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="طماطم مخللة "><div class="thumb"><img src="assets/d79.webp" alt="طماطم مخللة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>طماطم مخللة</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s12" data-sec="المشروبات"><div class="sec-in"><div class="sec-head"><div><span class="num">12</span><h2>المشروبات</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="مياه صغيرة "><div class="thumb"><img src="assets/d80.webp" alt="مياه صغيرة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مياه صغيرة</h3><span class="lead"></span><span class="price">15<i>ج.م</i></span></div></div></li><li class="item" data-k="كانز "><div class="thumb"><img src="assets/d81.webp" alt="كانز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كانز</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item" data-k="شويبس "><div class="thumb"><img src="assets/d82.webp" alt="شويبس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شويبس</h3><span class="lead"></span><span class="price">40<i>ج.م</i></span></div></div></li><li class="item" data-k="مشروب غازي ١ لتر "><div class="thumb"><img src="assets/d83.webp" alt="مشروب غازي ١ لتر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مشروب غازي ١ لتر</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="مشروب غازي 2 لتر "><div class="thumb"><img src="assets/d84.webp" alt="مشروب غازي 2 لتر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مشروب غازي 2 لتر</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="عصير جهينة "><div class="thumb"><img src="assets/d85.webp" alt="عصير جهينة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>عصير جهينة</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s13" data-sec="حلويات"><div class="sec-in"><div class="sec-head"><div><span class="num">13</span><h2>حلويات</h2></div><span class="cnt">صنف واحد</span></div><ul class="items"><li class="item" data-k="أم علي "><div class="thumb"><img src="assets/d86.webp" alt="أم علي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>أم علي</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s14" data-sec="الوجبات الفردية"><div class="sec-in"><div class="sec-head"><div><span class="num">14</span><h2>الوجبات الفردية</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="وجبة فردية صنف واحد "><div class="thumb"><img src="assets/d87.webp" alt="وجبة فردية صنف واحد" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة فردية صنف واحد</h3><span class="lead"></span><span class="price">145<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة فردية 2 صنف "><div class="thumb"><img src="assets/d88.webp" alt="وجبة فردية 2 صنف" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة فردية 2 صنف</h3><span class="lead"></span><span class="price">230<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة فردية 3 صنف "><div class="thumb"><img src="assets/d89.webp" alt="وجبة فردية 3 صنف" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة فردية 3 صنف</h3><span class="lead"></span><span class="price">455<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة تشيكن جريل "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة تشيكن جريل</h3><span class="lead"></span><span class="price">155<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s15" data-sec="ميكس خالتي"><div class="sec-in"><div class="sec-head"><div><span class="num">15</span><h2>ميكس خالتي</h2></div><span class="cnt">4 أصناف</span></div><ul class="items"><li class="item" data-k="وجبة حمام ميكس "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة حمام ميكس</h3><span class="lead"></span><span class="price">300<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة بانيه و محشي "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة بانيه و محشي</h3><span class="lead"></span><span class="price">195<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة فراخ و بطاطس "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة فراخ و بطاطس</h3><span class="lead"></span><span class="price">240<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة ميكس جريل "><div class="thumb"><img src="assets/d90.webp" alt="وجبة ميكس جريل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة ميكس جريل</h3><span class="lead"></span><span class="price">230<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s16" data-sec="وجبات خالتي الفردية"><div class="sec-in"><div class="sec-head"><div><span class="num">16</span><h2>وجبات خالتي الفردية</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="وجبة خالتي الفردية 1 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة خالتي الفردية 1</h3><span class="lead"></span><span class="price">415<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة خالتي الفردية 2 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة خالتي الفردية 2</h3><span class="lead"></span><span class="price">345<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة خالتي الفردية 3 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة خالتي الفردية 3</h3><span class="lead"></span><span class="price">425<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة خالتي الفردية 4 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة خالتي الفردية 4</h3><span class="lead"></span><span class="price">450<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة خالتي الفردية 5 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة خالتي الفردية 5</h3><span class="lead"></span><span class="price">205<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة خالتي الفردية 6 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة خالتي الفردية 6</h3><span class="lead"></span><span class="price">235<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s17" data-sec="وجبات خالتي العائلية"><div class="sec-in"><div class="sec-head"><div><span class="num">17</span><h2>وجبات خالتي العائلية</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="وجبة 1 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة 1</h3><span class="lead"></span><span class="price">995<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة 2 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة 2</h3><span class="lead"></span><span class="price">1175<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة 3 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة 3</h3><span class="lead"></span><span class="price">1075<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة 4 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة 4</h3><span class="lead"></span><span class="price">665<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة 5 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة 5</h3><span class="lead"></span><span class="price">625<i>ج.م</i></span></div></div></li><li class="item" data-k="وجبة 6 "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وجبة 6</h3><span class="lead"></span><span class="price">1160<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s18" data-sec="صواني خالتي"><div class="sec-in"><div class="sec-head"><div><span class="num">18</span><h2>صواني خالتي</h2></div><span class="cnt">11 أصناف</span></div><ul class="items"><li class="item" data-k="صينية ست الكل الاقتصادية "><div class="thumb"><img src="assets/d91.webp" alt="صينية ست الكل الاقتصادية" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية ست الكل الاقتصادية</h3><span class="lead"></span><span class="price">545<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية ست الكل العائلية "><div class="thumb"><img src="assets/d92.webp" alt="صينية ست الكل العائلية" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية ست الكل العائلية</h3><span class="lead"></span><span class="price">1055<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية اللمة "><div class="thumb"><img src="assets/d93.webp" alt="صينية اللمة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية اللمة</h3><span class="lead"></span><span class="price">1140<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية الأكيلة "><div class="thumb"><img src="assets/d94.webp" alt="صينية الأكيلة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية الأكيلة</h3><span class="lead"></span><span class="price">1335<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية العيلة "><div class="thumb"><img src="assets/d95.webp" alt="صينية العيلة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية العيلة</h3><span class="lead"></span><span class="price">1350<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية بطة خالتي "><div class="thumb"><img src="assets/d96.webp" alt="صينية بطة خالتي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية بطة خالتي</h3><span class="lead"></span><span class="price">1210<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية بشاميل خالتي "><div class="thumb"><img src="assets/d97.webp" alt="صينية بشاميل خالتي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية بشاميل خالتي</h3><span class="lead"></span><span class="price">845<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية الحبايب "><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صينية الحبايب</h3><span class="lead"></span><span class="price">1570<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية بطاطس بالفراخ "><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صينية بطاطس بالفراخ</h3><span class="lead"></span><span class="price">380<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية بطاطس باللحمة "><div class="thumb"><img src="assets/d98.webp" alt="صينية بطاطس باللحمة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية بطاطس باللحمة</h3><span class="lead"></span><span class="price">1000<i>ج.م</i></span></div></div></li><li class="item" data-k="صينية بطاطس بالكفتة وسط "><div class="thumb"><img src="assets/d99.webp" alt="صينية بطاطس بالكفتة وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صينية بطاطس بالكفتة وسط</h3><span class="lead"></span><span class="price">475<i>ج.م</i></span></div></div></li></ul></div></section>
-<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
-</main>
-
-<footer class="foot" id="order">
-  <div class="foot-in">
-    <h2>اطلب من الفرع</h2>
-    <p class="sub">الطلب أونلاين من صفحة المطعم الرسمية.</p>
-    <div class="branches"><a class="branch" href="https://khalty.foodics.online/" target="_blank" rel="noopener"><span class="b-name">فرع سيدي جابر — الإسكندرية</span><span class="b-addr">سيدي جابر، الإسكندرية</span><span class="b-cta">اطلب على واتساب <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
-    <p class="note">الأسعار والأصناف منقولة كما هي من منيو خالتي على صفحة الطلب الرسمية. الصور من صور المطعم نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المطعم.</p>
-  </div>
-</footer>
-
-<div class="orderbar">
-  <span class="lbl">اطلب أونلاين</span>
-  <a href="https://khalty.foodics.online/" target="_blank" rel="noopener">سيدي جابر — الإسكندرية</a>
 </div>
+
+<!-- Cart sheet -->
+<div id="cartDrawer" class="overlay hidden" onclick="closeModalOnBackdrop(event,'cartDrawer')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="sheet-head">
+      <div>
+        <h3 id="cartTitle">مراجعة الطلب</h3>
+        <p id="cartOrderTypeSubtitle"></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="link-danger" onclick="clearCart()">مسح الكل</button>
+        <button class="round" onclick="closeCartDrawer()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+
+    <div class="sheet-scroll pad">
+      <div id="cartItemsList"></div>
+
+      <div class="panel">
+        <h4>بيانات الطلب</h4>
+        <div class="field">
+          <label for="customerNameInput">الاسم (اختياري)</label>
+          <input id="customerNameInput" type="text" placeholder="اكتب اسمك">
+        </div>
+        <div id="deliveryAddressBox" class="field hidden">
+          <label for="deliveryAddressInput">العنوان ورقم الموبايل</label>
+          <input id="deliveryAddressInput" type="text" placeholder="العنوان بالتفصيل ورقم للتواصل">
+        </div>
+        <div class="field">
+          <label for="generalOrderNote">ملاحظات على الطلب (اختياري)</label>
+          <input id="generalOrderNote" type="text" placeholder="مثال: استعجال الطلب">
+        </div>
+      </div>
+
+      <div class="sum">
+        <div><span>المجموع</span><span><span id="summarySubtotal">0</span> ج.م</span></div>
+        <div><span>الخدمة والضريبة</span><span>مشمولة</span></div>
+        <div class="grand"><span>الإجمالي</span><span><span id="summaryGrandTotal">0</span> ج.م</span></div>
+      </div>
+    </div>
+
+    <div class="sheet-foot stack">
+      <button class="btn btn-wa btn-block" onclick="submitOrderToWhatsApp(false)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>إرسال الطلب على واتساب</span>
+      </button>
+      <button class="btn btn-line btn-block" onclick="submitOrderToWhatsApp(true)">معاينة الرسالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message preview -->
+<div id="previewModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'previewModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="sheet-head">
+      <h3 id="previewTitle">معاينة الرسالة</h3>
+      <button class="round" onclick="closePreview()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-scroll pad">
+      <div class="preview" id="whatsappMessagePreviewText"></div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <button class="btn btn-line" style="flex:none" onclick="copyPreviewMessage()">نسخ</button>
+        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()">فتح واتساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastNotification" class="toast hidden" role="status"><span id="toastText"></span></div>
 
 <script>
-document.body.classList.add('js');
-const topbar=document.getElementById('topbar');
-const hero=document.querySelector('.hero');
-const chips=[...document.querySelectorAll('.chip')];
-const secs=[...document.querySelectorAll('.sec')];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* =========================================================================
+   قالب منيو أوردر — عدّل SITE والمنيو بس، والباقي بيشتغل لوحده.
+   السطور اللي لازم تتغير لكل مطعم:
+     1) SITE: الاسم، الوصف، المواعيد، رقم الواتساب (دولي بدون +)، ملاحظة الأسعار، الفوتر.
+     2) MENU_ITEMS: الأصناف (name / category / price / desc / image / sizes / addons).
+     3) CATEGORIES: الأقسام.
+   رقم واتساب فاضي = زرار الإرسال بيقف ويقول إن الرقم مش متظبط (مافيش أوردر بيروح لمكان غلط).
+   ========================================================================= */
 
-function onScroll(){
-  const past=window.scrollY>hero.offsetHeight-90;
-  topbar.classList.toggle('on',past);
+const SITE = {
+  "brand": "خالتي",
+  "tagline": "أكل بيتي مصري — الإسكندرية",
+  "hours": "الطلب أونلاين",
+  "whatsapp": "",
+  "currency": "ج.م",
+  "tables": [
+    "ترابيزة 1",
+    "ترابيزة 2",
+    "ترابيزة 3",
+    "ترابيزة 4"
+  ],
+  "delivery": true,
+  "notice": {
+    "label": "مصدر الأسعار",
+    "title": "الأسعار من منيو المطعم المنشور",
+    "text": "الأسعار والأصناف منقولة من منيو خالتي المنشور على https://khalty.foodics.online/، والصور من صور المطعم نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المطعم."
+  },
+  "footer": {
+    "title": "خالتي — الإسكندرية",
+    "line": "الأسعار من منيو خالتي المنشور على موقعه. الطلب على واتساب. للطلب: https://khalty.foodics.online/",
+    "credit": "الصفحة دي مش تابعة للمطعم. الأسعار والأصناف من المنشور بتاعه."
+  }
+};
+
+const CAFE_WHATSAPP_NUMBER = SITE.whatsapp;   // محتاجه buildWhatsAppMessage
+const CAFE_NAME = SITE.brand;
+
+const CATEGORIES = [
+  { id: 'all', name: 'الكل' },
+  { id: 'c0', name: "مشويات" },
+  { id: 'c1', name: "طيور" },
+  { id: 'c2', name: "طواجن" },
+  { id: 'c3', name: "فتة" },
+  { id: 'c4', name: "باستا" },
+  { id: 'c5', name: "محاشي" },
+  { id: 'c6', name: "الساندوتشات" },
+  { id: 'c7', name: "حواوشي" },
+  { id: 'c8', name: "صواني التوفير" },
+  { id: 'c9', name: "المقبلات" },
+  { id: 'c10', name: "سلطات و عيش" },
+  { id: 'c11', name: "المشروبات" },
+  { id: 'c12', name: "حلويات" },
+  { id: 'c13', name: "الوجبات الفردية" },
+  { id: 'c14', name: "ميكس خالتي" },
+  { id: 'c15', name: "وجبات خالتي الفردية" },
+  { id: 'c16', name: "وجبات خالتي العائلية" },
+  { id: 'c17', name: "صواني خالتي" }
+];
+
+const img = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop`;
+
+/* مثال بسيط: صنفين. انسخ الشكل ده لكل صنف في منيو المطعم. */
+const MENU_ITEMS = [{"id": 1, "name": "كفتة الحاتي", "category": "c0", "popular": false, "badge": "", "price": 90, "desc": "", "image": "https://cdn.getsolo.io/177297456569ad71e540ae7_13-6-2024_12_59_40_GomhuriaOnline_251718272780%20(1).jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 2, "name": "كباب كندوز", "category": "c0", "popular": false, "badge": "", "price": 200, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 3, "name": "طرب ضاني", "category": "c0", "popular": false, "badge": "", "price": 150, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 4, "name": "شيش/صدور", "category": "c0", "popular": false, "badge": "", "price": 110, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 5, "name": "استيك", "category": "c0", "popular": false, "badge": "", "price": 175, "desc": "", "image": "https://cdn.getsolo.io/177297515769ad74355f2a5_IMG_20260308_144706_630.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 6, "name": "سجق مشوي", "category": "c0", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://cdn.getsolo.io/177297523669ad748435c54_IMG_20260308_144700_211.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 7, "name": "بانيه / استبرس", "category": "c0", "popular": false, "badge": "", "price": 90, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 8, "name": "ورقة لحمة", "category": "c0", "popular": false, "badge": "", "price": 335, "desc": "", "image": "https://cdn.getsolo.io/177297534269ad74eed3b12_IMG_20260308_144822_106.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 9, "name": "مشكل كفتة وكباب", "category": "c0", "popular": false, "badge": "", "price": 315, "desc": "", "image": "https://cdn.getsolo.io/177297539069ad751e9005a_IMG_20260308_144710_073.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 10, "name": "مشكل خالتي", "category": "c0", "popular": false, "badge": "", "price": 285, "desc": "", "image": "https://cdn.getsolo.io/177297550669ad75929f95d_1000496262-removebg-preview.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 11, "name": "فراخ شيش", "category": "c1", "popular": false, "badge": "", "price": 115, "desc": "", "image": "https://cdn.getsolo.io/177297603969ad77a72dd00_IMG_20260308_144855_669.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 12, "name": "فراخ تكا", "category": "c1", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://cdn.getsolo.io/177297597069ad77623831b_WhatsAppImage2025-04-26at20.55.32_1b8233f6.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 13, "name": "فرخة محشية", "category": "c1", "popular": false, "badge": "", "price": 495, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 14, "name": "بطة", "category": "c1", "popular": false, "badge": "", "price": 415, "desc": "", "image": "https://cdn.getsolo.io/177297567069ad763674455_IMG_20260308_144850_372.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 15, "name": "حمام", "category": "c1", "popular": false, "badge": "", "price": 235, "desc": "", "image": "https://cdn.getsolo.io/177297559269ad75e836424_1000496261-removebg-preview.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 16, "name": "طاجن لسان عصفور باللحمة", "category": "c2", "popular": false, "badge": "", "price": 285, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753472788_9f7a3844-ca6a-43ec-88c2-63f5bcdcc631.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 17, "name": "طاجن لحمة بالبصل", "category": "c2", "popular": false, "badge": "", "price": 285, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753472848_9f7a389f-8db5-43ca-abc8-1f9967c2c82b.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 18, "name": "طاجن أرز معمر", "category": "c2", "popular": false, "badge": "", "price": 130, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753473064_9f7a39e9-740c-4274-bca2-b8eb2e1629a9.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 19, "name": "طاجن ورق عنب باللحمة", "category": "c2", "popular": false, "badge": "", "price": 340, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1768593869_a0da48ef-dff9-49e5-b745-f11b8638166e.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 20, "name": "طاجن بطاطس", "category": "c2", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://cdn.getsolo.io/177297610469ad77e8a4ed5_IMG_20260308_144801_239.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 21, "name": "طاجن خضار مشكل", "category": "c2", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://cdn.getsolo.io/177297615369ad7819d3056_IMG_20260308_144814_980.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 22, "name": "طاجن مسقعة", "category": "c2", "popular": false, "badge": "", "price": 70, "desc": "", "image": "https://cdn.getsolo.io/177297627569ad7893196a5_IMG_20260308_144550_269.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 23, "name": "طاجن ملوخية", "category": "c2", "popular": false, "badge": "", "price": 70, "desc": "", "image": "https://cdn.getsolo.io/177297637569ad78f73b9ad_IMG_20260308_144811_121.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 24, "name": "طاجن بامية", "category": "c2", "popular": false, "badge": "", "price": 75, "desc": "", "image": "https://cdn.getsolo.io/177297652569ad798d0528d_f3091f3af927d2104424c3bf398a00a6.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 25, "name": "كوارع", "category": "c2", "popular": false, "badge": "", "price": 370, "desc": "", "image": "https://cdn.getsolo.io/177297657369ad79bd0316c_IMG_20260308_144758_057.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 26, "name": "طاجن كفتة أرز", "category": "c2", "popular": false, "badge": "", "price": 130, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 27, "name": "طاجن ارز معمر باللحمة", "category": "c2", "popular": false, "badge": "", "price": 285, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 28, "name": "طاجن حمام أرز بتحبيشة خالتي", "category": "c2", "popular": false, "badge": "", "price": 265, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 29, "name": "طاجن حمام فريك بتحبيشة خالتي", "category": "c2", "popular": false, "badge": "", "price": 285, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 30, "name": "فتة سادة", "category": "c3", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753473115_9f7a3a37-05d3-4282-9a83-b9190af1a737.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 31, "name": "فتة كبدة", "category": "c3", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753476271_9f7a4d07-a9c7-4376-97a5-b8b80d5ba04a.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 32, "name": "فتة سجق", "category": "c3", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753473159_9f7a3a7a-fc80-4261-80b2-4cd8e67f5d42.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 33, "name": "فتة داوود باشا", "category": "c3", "popular": false, "badge": "", "price": 150, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753473213_9f7a3acc-a957-46d2-868e-61e1b00eb42c.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 34, "name": "فتة شيش", "category": "c3", "popular": false, "badge": "", "price": 180, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753473253_9f7a3b0a-e335-434e-bb1a-1ff45843a603.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 35, "name": "فتة صدور", "category": "c3", "popular": false, "badge": "", "price": 180, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753451660_9f79ba56-6a09-4b2e-91d7-fbf93b25b8c9.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 36, "name": "فتة كباب كندوز", "category": "c3", "popular": false, "badge": "", "price": 235, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753476365_9f7a4d96-a590-4ae4-be1e-dda9ea2efc36.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 37, "name": "فتة لحمة بلدي", "category": "c3", "popular": false, "badge": "", "price": 335, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753476417_9f7a4de5-5676-44dd-8d16-fb43a9e7ef87.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 38, "name": "مكرونة بالصلصة", "category": "c4", "popular": false, "badge": "", "price": 45, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753476604_9f7a4f03-05c5-4914-9a3a-cb862ed5058c.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 39, "name": "مكرونة كبدة", "category": "c4", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753476752_9f7a4fe5-66df-4e0a-9b1b-883e41a1c611.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 40, "name": "مكرونة سجق", "category": "c4", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753476685_9f7a4f7f-6add-4143-807f-13d021fee616.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 41, "name": "مكرونة نجرسكو", "category": "c4", "popular": false, "badge": "", "price": 180, "desc": "", "image": "https://cdn.getsolo.io/177297705869ad7ba2205db_IMG_20260308_153631_591.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 42, "name": "مكرونة بشاميل", "category": "c4", "popular": false, "badge": "", "price": 175, "desc": "", "image": "https://cdn.getsolo.io/177297701069ad7b725eb03_IMG_20260308_153631_591.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 43, "name": "مكرونة ألفريدو", "category": "c4", "popular": false, "badge": "", "price": 150, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753476809_9f7a503c-904f-4a2f-b1c8-45517b88c2d1.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 44, "name": "مكرونة بولونيز", "category": "c4", "popular": false, "badge": "", "price": 145, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753550260_9f7c0609-c701-4416-9ce3-2eb37422249f.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 45, "name": "مكرونة ميكس", "category": "c4", "popular": false, "badge": "", "price": 135, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753476974_9f7a5137-ba67-492f-beca-0724ba52c264.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 46, "name": "مكرونة ميكسيكان", "category": "c4", "popular": false, "badge": "", "price": 180, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753451188_9f79b785-f513-4b76-8557-8b952273cab3.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 47, "name": "ممبار", "category": "c5", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://cdn.getsolo.io/177297748069ad7d486d011_1000497371-removebg-preview.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 48, "name": "ورق عنب", "category": "c5", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://cdn.getsolo.io/177297743669ad7d1c62278_1000497385-removebg-preview.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 49, "name": "كرنب", "category": "c5", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://cdn.getsolo.io/177297737769ad7ce1a069e_1000497361-removebg-preview.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 50, "name": "محشي مشكل", "category": "c5", "popular": false, "badge": "", "price": 125, "desc": "", "image": "https://cdn.getsolo.io/177297717769ad7c19e916a_1000497383-removebg-preview.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 51, "name": "كبدة اسكندراني", "category": "c6", "popular": false, "badge": "", "price": 50, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 52, "name": "سجق اسكندراني", "category": "c6", "popular": false, "badge": "", "price": 55, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 53, "name": "شيش/صدور", "category": "c6", "popular": false, "badge": "", "price": 65, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 54, "name": "كباب كندوز", "category": "c6", "popular": false, "badge": "", "price": 140, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 55, "name": "كفتة حاتي", "category": "c6", "popular": false, "badge": "", "price": 70, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 56, "name": "بانيه / استبرس", "category": "c6", "popular": false, "badge": "", "price": 75, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 57, "name": "كرسبي", "category": "c6", "popular": false, "badge": "", "price": 70, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 58, "name": "فاهيتا", "category": "c6", "popular": false, "badge": "", "price": 65, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 59, "name": "بطاطس", "category": "c6", "popular": false, "badge": "", "price": 40, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 60, "name": "طرب ضاني", "category": "c6", "popular": false, "badge": "", "price": 155, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 61, "name": "حواوشي موتزريلا", "category": "c7", "popular": false, "badge": "", "price": 125, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753478096_9f7a57e8-6657-4280-bda0-1d2fc8488f13.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 62, "name": "حواوشي ميكس", "category": "c7", "popular": false, "badge": "", "price": 160, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753478157_9f7a5845-4c74-4488-9296-27e8fac0bdc7.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 63, "name": "حواوشي طرب", "category": "c7", "popular": false, "badge": "", "price": 155, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1768594428_a0da4c44-c50d-4a23-9979-928c7504daac.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 64, "name": "حواوشي خالتي", "category": "c7", "popular": false, "badge": "", "price": 90, "desc": "", "image": "https://cdn.getsolo.io/177297811269ad7fc09b1ff_hwawshy.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 65, "name": "صينية رقاق", "category": "c8", "popular": false, "badge": "", "price": 200, "desc": "", "image": "https://cdn.getsolo.io/177297822569ad803113ff4_IMG_20260308_144847_955.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 66, "name": "صينية مكرونة بشاميل", "category": "c8", "popular": false, "badge": "", "price": 300, "desc": "", "image": "https://cdn.getsolo.io/177297827269ad8060dc3be_IMG_20260308_144844_999.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 67, "name": "صينية جلاش بالجبنة", "category": "c8", "popular": false, "badge": "", "price": 195, "desc": "", "image": "https://cdn.getsolo.io/177297830769ad8083f38c8_IMG_20260308_144841_609.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 68, "name": "صينية جلاش باللحمة", "category": "c8", "popular": false, "badge": "", "price": 280, "desc": "", "image": "https://cdn.getsolo.io/177297834369ad80a7d98a6_IMG_20260308_144838_385.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 69, "name": "صينية نجرسكو", "category": "c8", "popular": false, "badge": "", "price": 300, "desc": "", "image": "https://cdn.getsolo.io/177297846169ad811d5de8b_IMG_20260308_144844_999.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 70, "name": "كوسة بالبشاميل", "category": "c8", "popular": false, "badge": "", "price": 290, "desc": "", "image": "https://cdn.getsolo.io/177297852469ad815cb77e1_IMG_20260308_144835_514.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 71, "name": "صينية كفتة أرز", "category": "c8", "popular": false, "badge": "", "price": 240, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 72, "name": "مكرونة بشاميل فخار اسبيشيال وسط", "category": "c8", "popular": false, "badge": "", "price": 335, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 73, "name": "كوسة بشاميل فخار اسبيشيال وسط", "category": "c8", "popular": false, "badge": "", "price": 325, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 74, "name": "صينية بطاطس بالكفتة", "category": "c8", "popular": false, "badge": "", "price": 475, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 75, "name": "بيبسي و بطاطس", "category": "c9", "popular": false, "badge": "", "price": 55, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 76, "name": "شوربة لسان عصفور", "category": "c9", "popular": false, "badge": "", "price": 45, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753475548_9f7a48b7-89cf-451f-9f77-07b3d1fd3221.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 77, "name": "شوربة كريمة فراخ", "category": "c9", "popular": false, "badge": "", "price": 100, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753549039_9f7bfec3-15d9-47f7-b151-31e1f8255404.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 78, "name": "شوربة حمام ( نص حمامة )", "category": "c9", "popular": false, "badge": "", "price": 130, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753464969_9f7a09aa-30ad-4d5b-bfa8-22012e6c2852.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 79, "name": "طبق ممبار", "category": "c9", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753466920_9f7a154a-4732-4cec-9369-24ec526a5560.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 80, "name": "طبق محشي ورق عنب", "category": "c9", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753465730_9f7a0e32-4466-4fd0-85b4-d700af5ef556.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 81, "name": "طبق محشي كرنب", "category": "c9", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753465051_9f7a0a27-222e-4560-ae73-cfcf077b807f.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 82, "name": "كشك كبير", "category": "c9", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467625_9f7a197f-04e4-4771-ac58-3cd9c9de874b.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 83, "name": "كشك صغير", "category": "c9", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467610_9f7a1967-a740-4ade-a926-8767c2170505.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 84, "name": "شوربة عدس+ عيش محمص", "category": "c9", "popular": false, "badge": "", "price": 55, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467100_9f7a165d-411b-4617-a24d-307386dac49d.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 85, "name": "شوربة عدس", "category": "c9", "popular": false, "badge": "", "price": 45, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467006_9f7a15ce-7a87-4f2c-b4b7-62f71fdd73dc.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 86, "name": "شوربة كوارع", "category": "c9", "popular": false, "badge": "", "price": 80, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753483543_9f7a785f-2195-49ae-a099-364c5de16b1a.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 87, "name": "باكت بطاطس", "category": "c9", "popular": false, "badge": "", "price": 45, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1764094404_a0718607-fbaa-429f-af64-0e661ff28843.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 88, "name": "طبق خضار سوتيه", "category": "c9", "popular": false, "badge": "", "price": 70, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467449_9f7a1872-7244-451b-9c20-49480a25c543.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 89, "name": "سمبوسك 6 قطع جبنة", "category": "c9", "popular": false, "badge": "", "price": 90, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467182_9f7a16db-2842-43ee-a7b8-9a7d182fc91a.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 90, "name": "سمبوسك 6 قطع لحم", "category": "c9", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467144_9f7a16a1-38e3-4c0c-80d9-07260a8a2757.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 91, "name": "طبق أرز مصري", "category": "c9", "popular": false, "badge": "", "price": 50, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467202_9f7a16f8-651f-45e1-a924-a290417ca123.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 92, "name": "طبق أرز بسمتي", "category": "c9", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467255_9f7a174a-487d-46e4-97d0-e41d7ca585b4.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 93, "name": "طبق أرز بالكبدة", "category": "c9", "popular": false, "badge": "", "price": 80, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467505_9f7a18c7-65c7-4fdb-b160-d26f29515240.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 94, "name": "طبق ربع كبدة اسكندراني", "category": "c9", "popular": false, "badge": "", "price": 150, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467566_9f7a1924-3c9d-4837-a82d-80ca498e14e5.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 95, "name": "كيلو أرز مصري", "category": "c9", "popular": false, "badge": "", "price": 160, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467218_9f7a1711-ad5c-4619-ae43-2aaaed0a97a7.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 96, "name": "كيلو أرز بسمتي", "category": "c9", "popular": false, "badge": "", "price": 200, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467276_9f7a176a-a49d-4991-a5c0-9d5ee684c92e.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 97, "name": "سلطة طحينة", "category": "c10", "popular": false, "badge": "", "price": 25, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467691_9f7a19e2-f478-47b0-8a33-b56a9a7df6ed.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 98, "name": "سلطة خضراء", "category": "c10", "popular": false, "badge": "", "price": 20, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467727_9f7a1a1a-0b64-41ef-9ed3-a9cc9de8bdc3.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 99, "name": "بابا غنوج", "category": "c10", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753467759_9f7a1a4b-614b-4434-8ae9-e8294a295c82.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 100, "name": "2 عيش", "category": "c10", "popular": false, "badge": "", "price": 15, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753468105_9f7a1c5a-a315-463c-b467-aaae902af4a2.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 101, "name": "٤ عيش", "category": "c10", "popular": false, "badge": "", "price": 20, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753468159_9f7a1cac-a92b-4575-b969-aa63db58d5d6.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 102, "name": "باذنجان", "category": "c10", "popular": false, "badge": "", "price": 25, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753468358_9f7a1ddd-9523-42ca-88f8-1e9f527aa620.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 103, "name": "مخلل بلدي", "category": "c10", "popular": false, "badge": "", "price": 20, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753468421_9f7a1e3d-69e7-47c4-98e2-57ac18e8f928.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 104, "name": "طماطم مخللة", "category": "c10", "popular": false, "badge": "", "price": 25, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1768594582_a0da4d2e-e56f-4083-a7a9-8a23cfb86b15.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 105, "name": "مياه صغيرة", "category": "c11", "popular": false, "badge": "", "price": 15, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753476138_9f7a4c3b-ed6e-4d5d-ade0-63ed9563af18.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 106, "name": "كانز", "category": "c11", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1764095579_a0718d08-cf50-4cc2-af47-8a5a4012357c.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 107, "name": "شويبس", "category": "c11", "popular": false, "badge": "", "price": 40, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753551705_9f7c0ea6-cc0f-4d42-9102-57344a2b9c27.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 108, "name": "مشروب غازي ١ لتر", "category": "c11", "popular": false, "badge": "", "price": 50, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1768594882_a0da4ef8-e7fb-4edb-9b5b-bfd5e96f67b2.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 109, "name": "مشروب غازي 2 لتر", "category": "c11", "popular": false, "badge": "", "price": 75, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1768594902_a0da4f17-37f1-44bf-a77a-b2f8bf09428b.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 110, "name": "عصير جهينة", "category": "c11", "popular": false, "badge": "", "price": 25, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1768594921_a0da4f33-c25a-40a8-a386-a0ed59c437b6.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 111, "name": "أم علي", "category": "c12", "popular": false, "badge": "", "price": 70, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753468520_9f7a1ed3-d0b0-44fa-8f9b-4465b42dbaf7.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 112, "name": "وجبة فردية صنف واحد", "category": "c13", "popular": false, "badge": "", "price": 145, "desc": "", "image": "https://cdn.getsolo.io/177297862469ad81c055893_IMG_20260308_145010_400.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 113, "name": "وجبة فردية 2 صنف", "category": "c13", "popular": false, "badge": "", "price": 230, "desc": "", "image": "https://cdn.getsolo.io/177297874769ad823b577de_c9a68d2fc0f0ea62d52ab42fd3f93a20.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 114, "name": "وجبة فردية 3 صنف", "category": "c13", "popular": false, "badge": "", "price": 455, "desc": "", "image": "https://cdn.getsolo.io/177297878469ad8260ae612_images_f5eea2dc-8769-45c1-a29a-dab378cb03c7.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 115, "name": "وجبة تشيكن جريل", "category": "c13", "popular": false, "badge": "", "price": 155, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 116, "name": "وجبة حمام ميكس", "category": "c14", "popular": false, "badge": "", "price": 300, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 117, "name": "وجبة بانيه و محشي", "category": "c14", "popular": false, "badge": "", "price": 195, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 118, "name": "وجبة فراخ و بطاطس", "category": "c14", "popular": false, "badge": "", "price": 240, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 119, "name": "وجبة ميكس جريل", "category": "c14", "popular": false, "badge": "", "price": 230, "desc": "", "image": "https://cdn.getsolo.io/177297886169ad82ad6141b_1000497384-removebg-preview.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 120, "name": "وجبة خالتي الفردية 1", "category": "c15", "popular": false, "badge": "", "price": 415, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 121, "name": "وجبة خالتي الفردية 2", "category": "c15", "popular": false, "badge": "", "price": 345, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 122, "name": "وجبة خالتي الفردية 3", "category": "c15", "popular": false, "badge": "", "price": 425, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 123, "name": "وجبة خالتي الفردية 4", "category": "c15", "popular": false, "badge": "", "price": 450, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 124, "name": "وجبة خالتي الفردية 5", "category": "c15", "popular": false, "badge": "", "price": 205, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 125, "name": "وجبة خالتي الفردية 6", "category": "c15", "popular": false, "badge": "", "price": 235, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 126, "name": "وجبة 1", "category": "c16", "popular": false, "badge": "", "price": 995, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 127, "name": "وجبة 2", "category": "c16", "popular": false, "badge": "", "price": 1175, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 128, "name": "وجبة 3", "category": "c16", "popular": false, "badge": "", "price": 1075, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 129, "name": "وجبة 4", "category": "c16", "popular": false, "badge": "", "price": 665, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 130, "name": "وجبة 5", "category": "c16", "popular": false, "badge": "", "price": 625, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 131, "name": "وجبة 6", "category": "c16", "popular": false, "badge": "", "price": 1160, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 132, "name": "صينية ست الكل الاقتصادية", "category": "c17", "popular": false, "badge": "", "price": 545, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753452376_9f79be9a-e5c9-4b7b-8021-812e4fb32df2.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 133, "name": "صينية ست الكل العائلية", "category": "c17", "popular": false, "badge": "", "price": 1055, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753452329_9f79be53-7036-483a-bed0-6cf1552e2282.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 134, "name": "صينية اللمة", "category": "c17", "popular": false, "badge": "", "price": 1140, "desc": "", "image": "https://cdn.getsolo.io/177297775569ad7e5bdd071_Screenshot_2024-12-24_005055.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 135, "name": "صينية الأكيلة", "category": "c17", "popular": false, "badge": "", "price": 1335, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753452080_9f79bcd7-4b8b-4e9a-89c1-38aedb1f265d.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 136, "name": "صينية العيلة", "category": "c17", "popular": false, "badge": "", "price": 1350, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753452023_9f79bc7f-d29a-4e20-ab82-915ca7077837.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 137, "name": "صينية بطة خالتي", "category": "c17", "popular": false, "badge": "", "price": 1210, "desc": "", "image": "https://cdn.getsolo.io/177297782269ad7e9e06fcf_IMG_20260308_144642_978.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 138, "name": "صينية بشاميل خالتي", "category": "c17", "popular": false, "badge": "", "price": 845, "desc": "", "image": "https://cdn.getsolo.io/177297756069ad7d98f3a7b_Screenshot_2026-01-30-18-11-41-324_com.android.chrome-edit.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 139, "name": "صينية الحبايب", "category": "c17", "popular": false, "badge": "", "price": 1570, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 140, "name": "صينية بطاطس بالفراخ", "category": "c17", "popular": false, "badge": "", "price": 380, "desc": "", "image": "", "hasSizes": false, "sizes": [], "addons": []}, {"id": 141, "name": "صينية بطاطس باللحمة", "category": "c17", "popular": false, "badge": "", "price": 1000, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753449467_9f79ad43-ca91-43bb-a98e-ad42c0c81ec4.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 142, "name": "صينية بطاطس بالكفتة وسط", "category": "c17", "popular": false, "badge": "", "price": 475, "desc": "", "image": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/942985_1753449263_9f79ac0b-d34d-41d6-8a0c-716ffdeb2c02.jpg", "hasSizes": false, "sizes": [], "addons": []}];
+
+const COMBO = { key: 'none', id: 0, name: '', price: 0 };
+
+const state = {
+  selectedCategory: 'all', searchQuery: '', orderMode: 'table', tableNumber: 'ترابيزة 3',
+  cart: [], activeModalItem: null, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1
+};
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON_PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+
+
+/* ---------- تعبئة الصفحة من SITE ---------- */
+function renderSite() {
+  document.title = SITE.brand + ' — اطلب من الموبايل';
+  $('brandName').textContent = SITE.brand;
+  $('brandTagline').textContent = SITE.tagline;
+  $('brandHours').textContent = SITE.hours;
+
+  $('tableNumberSelect').innerHTML = (SITE.tables || []).map((t, i) =>
+    `<option${i === 0 ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  state.tableNumber = (SITE.tables && SITE.tables[0]) || '';
+
+  const n = SITE.notice || {};
+  const showNotice = !!(n.title || n.text);
+  $('noticeBox').classList.toggle('hidden', !showNotice);
+  $('noticeLabel').textContent = n.label || '';
+  $('noticeTitle').textContent = n.title || '';
+  $('noticeText').textContent = n.text || '';
+
+  const f = SITE.footer || {};
+  $('footerTitle').textContent = f.title || SITE.brand;
+  $('footerLine').textContent = f.line || '';
+  $('footerCredit').textContent = f.credit || '';
+  $('footerCredit').classList.toggle('hidden', !f.credit);
+
+  if (!SITE.delivery) {
+    $('modeDeliveryBtn').classList.add('hidden');
+    $('modeTableBtn').style.gridColumn = 'span 2';
+  }
 }
-onScroll();window.addEventListener('scroll',onScroll,{passive:true});
 
-// scroll spy
-if('IntersectionObserver' in window){
-  const spy=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(!e.isIntersecting)return;
-      const id=e.target.id;
-      chips.forEach(c=>{
-        const on=c.getAttribute('href')==='#'+id;
-        c.classList.toggle('active',on);
-        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
-          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
-      });
-    });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  secs.forEach(s=>spy.observe(s));
-}
+document.addEventListener('DOMContentLoaded', renderSite);
 
-// search
-const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
-document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
-document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
-function filter(t){
-  t=t.trim();
-  let hits=0;
-  secs.forEach(s=>{
-    let n=0;
-    s.querySelectorAll('.item').forEach(it=>{
-      const hit=!t||it.dataset.k.includes(t);
-      it.style.display=hit?'':'none';
-      if(hit)n++;
-    });
-    s.style.display=n?'':'none';
-    hits+=n;
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategories(); renderMenu(); updateCartUI();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  ['previewModal', 'cartDrawer', 'itemModal'].some(id => {
+    if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); syncLock(); return true; }
   });
-  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
-  empty.classList.toggle('on',t&&hits===0);
+});
+
+function syncLock() {
+  const open = ['itemModal', 'cartDrawer', 'previewModal'].some(id => !$(id).classList.contains('hidden'));
+  document.documentElement.classList.toggle('lock', open);
 }
-q.addEventListener('input',e=>filter(e.target.value));
+
+/* ---------- order mode ---------- */
+function setOrderMode(mode) {
+  state.orderMode = mode;
+  const isTable = mode === 'table';
+  $('modeTableBtn').setAttribute('aria-checked', isTable);
+  $('modeDeliveryBtn').setAttribute('aria-checked', !isTable);
+  $('tableSelectorBox').classList.toggle('hidden', !isTable);
+  $('deliveryHintBox').classList.toggle('hidden', isTable);
+}
+function updateTableNumber(val) { state.tableNumber = val; showToast(`تم اختيار ${val}`); }
+
+/* ---------- categories / search ---------- */
+function renderCategories() {
+  $('categoryTabs').innerHTML = CATEGORIES.map(c =>
+    `<button class="tab" role="tab" aria-selected="${state.selectedCategory === c.id}" onclick="selectCategory('${c.id}')">${c.name}</button>`
+  ).join('');
+}
+function selectCategory(id) { state.selectedCategory = id; renderCategories(); renderMenu(); }
+function handleSearch(val) {
+  state.searchQuery = val.trim();
+  $('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+  renderMenu();
+}
+function clearSearch() { $('searchInput').value = ''; handleSearch(''); }
+function resetFilters() { clearSearch(); selectCategory('all'); }
+
+/* ---------- menu ---------- */
+function renderMenu() {
+  const filtered = MENU_ITEMS.filter(item => {
+    const inCat = state.selectedCategory === 'all' ? true
+      : state.selectedCategory === 'popular' ? item.popular
+      : item.category === state.selectedCategory;
+    const q = state.searchQuery;
+    return inCat && (!q || item.name.includes(q) || item.desc.includes(q));
+  });
+
+  const cat = CATEGORIES.find(c => c.id === state.selectedCategory);
+  $('currentCategoryTitle').textContent = state.searchQuery ? `نتائج البحث عن "${state.searchQuery}"` : (cat ? cat.name : 'كل الأصناف');
+  $('itemsCountLabel').textContent = `${filtered.length} صنف`;
+
+  const empty = filtered.length === 0;
+  $('emptyState').classList.toggle('hidden', !empty);
+  $('menuContainer').innerHTML = empty ? '' : filtered.map(item => {
+    const qty = state.cart.filter(c => c.itemId === item.id).reduce((s, c) => s + c.qty, 0);
+    const control = qty > 0
+      ? `<div class="stepper">
+           <button class="round" onclick="quickDecreaseItem(${item.id})" aria-label="تقليل">${ICON_MINUS}</button>
+           <span class="n">${qty}</span>
+           <button class="round fill" onclick="openItemModal(${item.id})" aria-label="زيادة">${ICON_PLUS}</button>
+         </div>`
+      : `<button class="round fill" onclick="quickAddSimple(${item.id})" aria-label="أضف ${esc(item.name)}">${ICON_PLUS}</button>`;
+    return `
+      <li class="item">
+        <div class="item-body">
+          <button class="item-name" onclick="openItemModal(${item.id})">${esc(item.name)}</button>
+          ${item.badge ? `<span class="item-tag">${esc(item.badge)}</span>` : ''}
+          <p class="item-desc">${esc(item.desc)}</p>
+          <div class="item-foot">
+            <span class="item-price">${fmt(item.price)}<small>ج.م</small></span>
+            ${control}
+          </div>
+        </div>
+        <button class="thumb" onclick="openItemModal(${item.id})" aria-label="تفاصيل ${esc(item.name)}" tabindex="-1">
+          <img src="${item.image}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(item.name).charAt(0)}'))">
+        </button>
+      </li>`;
+  }).join('');
+}
+
+function addToCart(entry) {
+  const i = state.cart.findIndex(c => c.cartKey === entry.cartKey);
+  if (i > -1) state.cart[i].qty += entry.qty; else state.cart.push(entry);
+}
+function refresh() { renderMenu(); updateCartUI(); }
+
+function quickAddCombo() {
+  addToCart({ cartKey: COMBO.key, itemId: COMBO.id, name: COMBO.name, unitPrice: COMBO.price, qty: 1, sizeName: '', addonsNames: [], note: '' });
+  refresh(); showToast('تمت إضافة عرض اليوم');
+}
+function quickAddSimple(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  const size = item.hasSizes && item.sizes.length ? item.sizes[0] : null;
+  const sizeName = size ? size.name : '';
+  addToCart({ cartKey: `${item.id}_${sizeName}__`, itemId: item.id, name: item.name,
+    unitPrice: item.price + (size ? size.extraPrice : 0), qty: 1, sizeName, addonsNames: [], note: '' });
+  refresh(); showToast(`تمت إضافة ${item.name}`);
+}
+function quickDecreaseItem(itemId) {
+  for (let i = state.cart.length - 1; i >= 0; i--) {
+    if (state.cart[i].itemId === itemId) {
+      if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1);
+      break;
+    }
+  }
+  refresh();
+}
+
+/* ---------- item sheet ---------- */
+function openItemModal(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  Object.assign(state, { activeModalItem: item, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1 });
+
+  $('modalCover').innerHTML = `
+    <img src="${item.image}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'${esc(item.name).charAt(0)}'}))">
+    <button class="close" onclick="closeItemModal()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+
+  $('modalItemName').textContent = item.name;
+  $('modalItemDesc').textContent = item.desc;
+  $('modalBasePrice').textContent = fmt(item.price);
+  $('modalItemNote').value = '';
+  $('modalQtyValue').textContent = '1';
+
+  const hasSizes = item.hasSizes && item.sizes.length > 0;
+  $('modalSizesSection').classList.toggle('hidden', !hasSizes);
+  if (hasSizes) renderModalSizes();
+
+  const hasAddons = item.addons && item.addons.length > 0;
+  $('modalAddonsSection').classList.toggle('hidden', !hasAddons);
+  if (hasAddons) renderModalAddons();
+
+  updateModalButtonPrice();
+  $('itemModal').classList.remove('hidden'); syncLock();
+}
+
+function priceLabel(n, zeroText) {
+  if (n === 0) return zeroText;
+  return n > 0 ? `+${fmt(n)} ج.م` : `−${fmt(Math.abs(n))} ج.م`;
+}
+function renderModalSizes() {
+  const item = state.activeModalItem;
+  $('modalSizesContainer').innerHTML = item.sizes.map((s, i) => `
+    <label class="opt radio">
+      <input type="radio" name="size" ${i === state.modalSelectedSizeIndex ? 'checked' : ''} onchange="selectModalSize(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(s.name)}</span>
+      <span class="pr">${priceLabel(s.extraPrice, '')}</span>
+    </label>`).join('');
+}
+function selectModalSize(i) { state.modalSelectedSizeIndex = i; updateModalButtonPrice(); }
+
+function renderModalAddons() {
+  const item = state.activeModalItem;
+  $('modalAddonsContainer').innerHTML = item.addons.map((a, i) => `
+    <label class="opt check">
+      <input type="checkbox" onchange="toggleModalAddon(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(a.name)}</span>
+      <span class="pr">${priceLabel(a.price, 'مجاناً')}</span>
+    </label>`).join('');
+}
+function toggleModalAddon(i) {
+  const p = state.modalSelectedAddons.indexOf(i);
+  if (p > -1) state.modalSelectedAddons.splice(p, 1); else state.modalSelectedAddons.push(i);
+  updateModalButtonPrice();
+}
+function changeModalQty(d) {
+  state.modalQty = Math.max(1, state.modalQty + d);
+  $('modalQtyValue').textContent = state.modalQty;
+  updateModalButtonPrice();
+}
+function calculateModalUnitPrice() {
+  const item = state.activeModalItem; if (!item) return 0;
+  let unit = item.price;
+  if (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) unit += item.sizes[state.modalSelectedSizeIndex].extraPrice;
+  state.modalSelectedAddons.forEach(i => { if (item.addons[i]) unit += item.addons[i].price; });
+  return unit;
+}
+function updateModalButtonPrice() { $('modalTotalBtnPrice').textContent = fmt(calculateModalUnitPrice() * state.modalQty); }
+
+function confirmAddItemToCart() {
+  const item = state.activeModalItem; if (!item) return;
+  const sizeName = (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) ? item.sizes[state.modalSelectedSizeIndex].name : '';
+  const addonsNames = state.modalSelectedAddons.map(i => item.addons[i].name);
+  const note = $('modalItemNote').value.trim();
+  addToCart({ cartKey: `${item.id}_${sizeName}_${addonsNames.join(',')}_${note}`, itemId: item.id, name: item.name,
+    unitPrice: calculateModalUnitPrice(), qty: state.modalQty, sizeName, addonsNames, note });
+  const q = state.modalQty;
+  closeItemModal(); refresh();
+  showToast(`تمت إضافة ${q} × ${item.name}`);
+}
+function closeItemModal() { $('itemModal').classList.add('hidden'); syncLock(); }
+
+/* ---------- cart ---------- */
+function updateCartUI() {
+  const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+  const total = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  $('floatingCartBar').classList.toggle('hidden', qty === 0);
+  $('cartBadgeCount').textContent = qty;
+  $('cartBarTotal').textContent = fmt(total);
+}
+function openCartDrawer() {
+  if (!state.cart.length) return;
+  const isTable = state.orderMode === 'table';
+  $('cartOrderTypeSubtitle').textContent = isTable ? `داخل المطعم، ${state.tableNumber}` : 'توصيل / تيك أواي';
+  $('deliveryAddressBox').classList.toggle('hidden', isTable);
+  renderCartItems();
+  $('cartDrawer').classList.remove('hidden'); syncLock();
+}
+function closeCartDrawer() { $('cartDrawer').classList.add('hidden'); syncLock(); }
+
+function renderCartItems() {
+  let subtotal = 0;
+  $('cartItemsList').innerHTML = state.cart.map((it, idx) => {
+    const t = it.unitPrice * it.qty; subtotal += t;
+    const det = [];
+    if (it.sizeName) det.push(`الحجم: ${esc(it.sizeName)}`);
+    if (it.addonsNames.length) det.push(`إضافات: ${it.addonsNames.map(esc).join('، ')}`);
+    if (it.note) det.push(`ملاحظة: ${esc(it.note)}`);
+    return `
+      <div class="line">
+        <div class="info">
+          <h4>${esc(it.name)}</h4>
+          ${det.length ? `<p class="det">${det.join(' | ')}</p>` : ''}
+          <p class="tot">${fmt(t)} ج.م</p>
+        </div>
+        <div class="stepper">
+          <button class="round" onclick="updateCartItemQty(${idx},-1)" aria-label="تقليل">${ICON_MINUS}</button>
+          <span class="n">${it.qty}</span>
+          <button class="round fill" onclick="updateCartItemQty(${idx},1)" aria-label="زيادة">${ICON_PLUS}</button>
+        </div>
+      </div>`;
+  }).join('');
+  $('summarySubtotal').textContent = fmt(subtotal);
+  $('summaryGrandTotal').textContent = fmt(subtotal);
+}
+function updateCartItemQty(i, d) {
+  state.cart[i].qty += d;
+  if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
+  refresh();
+  if (!state.cart.length) closeCartDrawer(); else renderCartItems();
+}
+function clearCart() { state.cart = []; refresh(); closeCartDrawer(); showToast('تم مسح السلة'); }
+
+/* ---------- WhatsApp ---------- */
+function buildWhatsAppMessage() {
+  const name = $('customerNameInput').value.trim();
+  const address = $('deliveryAddressInput').value.trim();
+  const note = $('generalOrderNote').value.trim();
+  const sep = '----------------';
+  let total = 0;
+  const L = [`*طلب جديد - ${CAFE_NAME}*`, sep];
+
+  if (state.orderMode === 'table') {
+    L.push(`نوع الطلب: داخل المطعم (${state.tableNumber})`);
+  } else {
+    L.push('نوع الطلب: توصيل / تيك أواي');
+    if (address) L.push(`العنوان / الموبايل: ${address}`);
+  }
+  if (name) L.push(`الاسم: ${name}`);
+  L.push(sep, '*الأصناف:*');
+
+  state.cart.forEach((it, i) => {
+    const t = it.unitPrice * it.qty; total += t;
+    let s = `${i + 1}. ${it.name} (×${it.qty}) - ${fmt(t)} ج.م`;
+    if (it.sizeName) s += `\n   الحجم: ${it.sizeName}`;
+    if (it.addonsNames.length) s += `\n   إضافات: ${it.addonsNames.join('، ')}`;
+    if (it.note) s += `\n   ملاحظة: ${it.note}`;
+    L.push(s);
+  });
+
+  L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
+  if (SITE.notice && SITE.notice.title) L.push('', (SITE.notice.label ? SITE.notice.label + ': ' : '') + SITE.notice.title);
+  if (note) L.push(`ملاحظات: ${note}`);
+  return L.join('\n');
+}
+
+let lastGeneratedWhatsAppUrl = '';
+function submitOrderToWhatsApp(previewOnly) {
+  if (!CAFE_WHATSAPP_NUMBER) { showToast('رقم واتساب المطعم مش متظبط في الصفحة'); return; }
+  if (!previewOnly && state.orderMode === 'delivery' && !$('deliveryAddressInput').value.trim()) {
+    showToast('اكتب عنوان التوصيل أو رقم الموبايل');
+    $('deliveryAddressInput').focus();
+    return;
+  }
+  const msg = buildWhatsAppMessage();
+  lastGeneratedWhatsAppUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  if (previewOnly) {
+    $('whatsappMessagePreviewText').textContent = msg;
+    $('previewModal').classList.remove('hidden'); syncLock();
+  } else {
+    window.open(lastGeneratedWhatsAppUrl, '_blank');
+  }
+}
+function openRealWhatsApp() { if (lastGeneratedWhatsAppUrl) window.open(lastGeneratedWhatsAppUrl, '_blank'); }
+function closePreview() { $('previewModal').classList.add('hidden'); syncLock(); }
+function copyPreviewMessage() {
+  const text = $('whatsappMessagePreviewText').textContent;
+  const done = () => showToast('تم نسخ الطلب');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallbackCopy);
+  } else { fallbackCopy(); }
+  function fallbackCopy() {
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+  }
+}
+
+function closeModalOnBackdrop(e, id) {
+  if (e.target.id === id) { $(id).classList.add('hidden'); syncLock(); }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  $('toastText').textContent = msg;
+  $('toastNotification').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toastNotification').classList.add('hidden'), 2200);
+}
 </script>
 </body>
 </html>

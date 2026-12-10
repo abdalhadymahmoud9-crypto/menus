@@ -1,273 +1,948 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  قالب منيو أوردر — منيو بازوكا
+  - سلة + أحجام + إضافات + ملاحظات صنف
+  - داخل المكان (اختيار ترابيزة) أو توصيل/تيك أواي
+  - معاينة الرسالة ونسخها، والإرسال على واتساب المطعم
+  طريقة الاستخدام: افتح الملف، عدّل SITE وCATEGORIES وMENU_ITEMS في الـscript،
+  وبعدين ارفعه كـ index.html في ريبو المطعم (GitHub Pages).
+-->
+
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>بازوكا · المنيو الرسمي</title>
-<meta name="description" content="منيو بازوكا: العروض، ساندوتشات الدجاج واللحوم، الوجبات، المقبلات والمشروبات. فرع الإسكندرية — الإقبال.">
-<meta name="theme-color" content="#16110d">
-<meta property="og:title" content="بازوكا · المنيو الرسمي">
-<meta property="og:description" content="فرايد تشيكن وساندوتشات">
-<meta property="og:type" content="restaurant.menu">
+<meta name="theme-color" content="#4B2E1E">
+<meta name="description" content="">
+<title id="pageTitle"></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
-  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
-  --maxw:1000px;
-  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;font-weight:700}
-button{font:inherit}
-
-/* ---------- top bar ---------- */
-.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
-  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
-.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
-  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
-.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
-.topbar.on .brand{color:var(--ink)}
-.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
-.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
-.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
-.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
-.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
-.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
-.rail::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
-  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
-.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
-.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.hero-grad{position:absolute;inset:0;background:
-  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
-.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
-.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
-.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
-.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
-.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
-.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
-  border:1px solid transparent;transition:.2s}
-.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
-.btn.primary:hover{background:var(--brand-dk)}
-.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
-.btn.ghost:hover{background:rgba(255,255,255,.18)}
-
-/* ---------- sections ---------- */
-.sec{background:var(--paper);scroll-margin-top:108px}
-.sec.alt{background:var(--band)}
-.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
-.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
-.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
-.items{list-style:none;margin:0;padding:0}
-.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
-.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
-.item:last-child{border-bottom:0}
-.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
-.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
-.ibody{flex:1;min-width:0}
-.irow{display:flex;align-items:baseline;gap:8px}
-.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
-.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
-.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
-.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
-.price.from{font-size:13.5px;color:var(--brand)}
-.price.from i{color:var(--brand);opacity:.7}
-.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
-.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
-.vars b{font-weight:600;color:var(--ink)}
-.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
-.items.dense .item{padding:11px 0}
-.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
-.items.dense .irow h3{font-size:15px}
-
-/* ---------- photo band ---------- */
-.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
-.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
-  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
-@media(min-width:760px){
-  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
-  .band img{aspect-ratio:21/9}
+:root {
+  --paper: #FBFAF7;
+  --ink: #26201B;
+  --ink-2: #6B635B;
+  --line: #E7E2DA;
+  --fill: #F2EEE8;
+  --brand: #4B2E1E;
+  --wa: #1F8F4C;
+  --danger: #B3261E;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
 }
 
-/* ---------- footer ---------- */
-.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
-.foot-in{max-width:var(--maxw);margin:0 auto}
-.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
-.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
-.branches{display:grid;gap:10px}
-@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
-.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
-.branch:hover{background:rgba(255,255,255,.09)}
-.b-name{display:block;font-weight:600;font-size:15px}
-.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
-.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
-  background:var(--brand);padding:9px 14px;border-radius:11px}
-.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: 130px; }
+html.lock { overflow: hidden; }
 
-/* ---------- order bar ---------- */
-.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
-  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
-  border-top:1px solid rgba(255,255,255,.08)}
-.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
-.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
-.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
-
-/* ---------- search ---------- */
-.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
-  transform:translateY(-105%);transition:transform .22s ease}
-.searchwrap.open{transform:translateY(0)}
-.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
-.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
-.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
-.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
-.empty.on{display:block}
-
-/* ---------- motion ---------- */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .searchwrap{transition:none}
+body {
+  margin: 0;
+  background: #E9E5DE;
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- wide ---------- */
-@media(min-width:760px){
-  .sec-in{padding:44px 28px 10px}
-  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
-  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
-  .irow h3{font-size:17.5px}
-  .idesc{font-size:13.5px}
-  .strip{gap:12px;padding:0 28px}
-  .hero-in{padding:0 28px 44px}
-  .hero .tag{font-size:17px}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+.hidden { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--paper);
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
 }
-@media(min-width:1100px){
-  .hero{min-height:600px}
+
+/* ---------- Header ---------- */
+.top { padding: 28px 20px 20px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; }
+.top .sub { margin-top: 4px; color: var(--ink-2); }
+.top .hours { margin-top: 2px; color: var(--ink-2); font-size: 13px; }
+
+.mode {
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 20px; padding: 3px;
+  background: var(--fill); border-radius: var(--r-md);
+}
+.mode button {
+  padding: 9px 8px; border-radius: 9px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  transition: background .15s, color .15s;
+}
+.mode button[aria-checked="true"] {
+  background: #fff; color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(38,32,27,.12);
+}
+
+.mode-extra {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; font-size: 14px; color: var(--ink-2);
+}
+.select {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: var(--r-sm); padding: 7px 10px; font-size: 14px; font-weight: 500;
+}
+
+/* ---------- Sticky search + tabs ---------- */
+.sticky {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(251,250,247,.96);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.search { position: relative; padding: 12px 20px 4px; }
+.search input {
+  width: 100%; height: 42px;
+  border: 1px solid var(--line); background: #fff; border-radius: var(--r-md);
+  padding-inline: 40px 38px; font-size: 14px;
+}
+.search input::placeholder { color: #9A9188; }
+.search input:focus { outline: none; border-color: var(--brand); }
+.search .ico-search { position: absolute; inset-inline-start: 32px; top: 33px; transform: translateY(-50%); color: var(--ink-2); }
+.search .clear {
+  position: absolute; inset-inline-end: 24px; top: 33px; transform: translateY(-50%);
+  width: 28px; height: 28px; display: grid; place-items: center; color: var(--ink-2);
+}
+
+.tabs { display: flex; gap: 22px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; padding: 10px 0 11px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+}
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--brand); }
+
+/* ---------- Offer ---------- */
+.offer {
+  margin: 20px 20px 0; padding: 16px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.offer-label { font-size: 12px; color: var(--ink-2); }
+.offer h2 { font-size: 15px; font-weight: 600; line-height: 1.5; margin-top: 2px; }
+.offer .price { margin-top: 4px; font-size: 14px; }
+.offer .price strong { font-weight: 700; font-size: 17px; }
+.offer .price s { color: var(--ink-2); margin-inline-start: 8px; font-size: 13px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: var(--r-md);
+  font-size: 15px; font-weight: 600; transition: opacity .15s, background .15s;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { opacity: .92; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { opacity: .92; }
+.btn-line { border: 1px solid var(--line); background: #fff; }
+.btn-line:hover { background: var(--fill); }
+.btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; flex: none; }
+.btn-block { width: 100%; }
+
+/* ---------- List ---------- */
+.list-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 26px 20px 6px;
+}
+.list-head h2 { font-size: 18px; font-weight: 600; }
+.list-head span { font-size: 13px; color: var(--ink-2); }
+
+.items { padding: 0 20px; }
+.item {
+  display: flex; gap: 14px; padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-name { text-align: start; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.item-tag { font-size: 12px; color: var(--brand); font-weight: 500; margin-top: 1px; }
+.item-desc {
+  margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.item-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.item-price { font-size: 15px; font-weight: 600; }
+.item-price small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-inline-start: 3px; }
+
+.thumb {
+  flex: none; width: 96px; height: 96px; border-radius: var(--r-md);
+  background: var(--fill); overflow: hidden; display: grid; place-items: center;
+  font-size: 26px; font-weight: 600; color: var(--ink-2);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.round {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+}
+.round:hover { background: var(--fill); }
+.round.fill { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper .n { min-width: 20px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.empty { text-align: center; padding: 56px 20px; color: var(--ink-2); }
+.empty h3 { color: var(--ink); font-size: 16px; font-weight: 600; }
+.empty p { margin: 4px 0 18px; font-size: 14px; }
+
+.foot { margin-top: 24px; padding: 20px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-2); }
+.foot strong { display: block; color: var(--ink); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.foot .credit { margin-top: 10px; font-size: 12px; }
+
+/* ---------- Cart bar ---------- */
+.cartbar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  max-width: 480px; margin-inline: auto;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper) 70%, rgba(251,250,247,0));
+}
+.cartbar button {
+  width: 100%; min-height: 54px; padding: 0 18px;
+  background: var(--brand); color: #fff; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; box-shadow: 0 4px 14px rgba(38,32,27,.22);
+}
+.cartbar .count {
+  min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px;
+  background: rgba(255,255,255,.18); display: inline-grid; place-items: center;
+  font-size: 13px; margin-inline-end: 10px; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sheets ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(38,32,27,.5);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fade .2s ease-out;
+}
+.sheet {
+  width: 100%; max-width: 480px; max-height: 92vh;
+  background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: rise .28s cubic-bezier(.2,.8,.2,1);
+}
+.sheet-scroll { overflow-y: auto; flex: 1; }
+.sheet-foot {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line); background: var(--paper);
+}
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line);
+}
+.sheet-head h3 { font-size: 18px; font-weight: 600; }
+.sheet-head p { font-size: 13px; color: var(--ink-2); }
+
+.cover { position: relative; height: 190px; background: var(--fill); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .noimg { height: 100%; display: grid; place-items: center; font-size: 44px; font-weight: 600; color: var(--ink-2); }
+.cover .close {
+  position: absolute; top: 12px; inset-inline-start: 12px;
+  width: 36px; height: 36px; border-radius: 50%; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
+.pad { padding: 20px; }
+.m-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.m-title h3 { font-size: 21px; font-weight: 700; line-height: 1.4; }
+.m-title .p { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.m-title .p small { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.m-desc { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+
+.group { margin-top: 24px; }
+.group h4 { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+.group h4 span { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.opts { margin-top: 6px; }
+
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 14px;
+}
+.opts .opt:last-child { border-bottom: 0; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.mark {
+  flex: none; width: 20px; height: 20px; border: 1.5px solid #B9B1A6; background: #fff;
+  display: grid; place-items: center;
+}
+.opt.radio .mark { border-radius: 50%; }
+.opt.check .mark { border-radius: 5px; }
+.opt input:checked + .mark { border-color: var(--brand); background: var(--brand); }
+.opt input:checked + .mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.opt.check input:checked + .mark::after { width: 5px; height: 9px; border-radius: 0; background: none; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.opt input:focus-visible + .mark { outline: 2px solid var(--brand); outline-offset: 2px; }
+.opt .nm { flex: 1; }
+.opt .pr { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.field label { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.field input {
+  width: 100%; height: 44px; border: 1px solid var(--line); background: #fff;
+  border-radius: var(--r-md); padding: 0 14px; font-size: 14px;
+}
+.field input:focus { outline: none; border-color: var(--brand); }
+.field + .field { margin-top: 14px; }
+
+.add-row { display: flex; align-items: center; gap: 14px; }
+.add-row .btn { flex: 1; justify-content: space-between; }
+
+/* ---------- Cart ---------- */
+.line { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.line:last-child { border-bottom: 0; }
+.line .info { flex: 1; min-width: 0; }
+.line h4 { font-size: 15px; font-weight: 600; }
+.line .det { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.line .tot { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.line .stepper { align-self: center; }
+
+.panel { margin-top: 20px; }
+.panel h4 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.sum { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.sum div { display: flex; justify-content: space-between; padding: 3px 0; color: var(--ink-2); }
+.sum .grand { color: var(--ink); font-size: 17px; font-weight: 700; padding-top: 10px; }
+.link-danger { color: var(--danger); font-size: 14px; font-weight: 500; }
+.stack { display: grid; gap: 8px; }
+
+.preview {
+  background: var(--fill); border-radius: var(--r-md); padding: 16px;
+  font-size: 14px; line-height: 1.8; white-space: pre-line;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  z-index: 70; max-width: calc(100% - 32px);
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px;
+  font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (min-width: 560px) {
+  .overlay { align-items: center; }
+  .sheet { border-radius: var(--r-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
-<div class="topbar" id="topbar">
-  <div class="tb-in">
-    <a class="brand" href="#top"><span>بازوكا</span></a>
-    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+<div class="app">
+
+  <header class="top">
+    <h1 id="brandName"></h1>
+    <p class="sub" id="brandTagline"></p>
+    <p class="hours" id="brandHours"></p>
+
+    <div class="mode" role="radiogroup" aria-label="نوع الطلب">
+      <button id="modeTableBtn" role="radio" aria-checked="true" onclick="setOrderMode('table')">داخل المطعم</button>
+      <button id="modeDeliveryBtn" role="radio" aria-checked="false" onclick="setOrderMode('delivery')">توصيل / تيك أواي</button>
+    </div>
+
+    <div id="tableSelectorBox" class="mode-extra">
+      <label for="tableNumberSelect">رقم الترابيزة</label>
+      <select id="tableNumberSelect" class="select" onchange="updateTableNumber(this.value)"></select>
+    </div>
+    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيوصل على واتساب المطعم.</p>
+  </header>
+  <section id="noticeBox" class="offer" aria-label="ملاحظة" style="display:block">
+    <p class="offer-label" id="noticeLabel"></p>
+    <h2 id="noticeTitle"></h2>
+    <p class="price" id="noticeText" style="font-size:13px;color:var(--ink-2);line-height:1.6"></p>
+  </section>
+
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="ابحث في المنيو" oninput="handleSearch(this.value)" aria-label="بحث في المنيو">
+      <button id="clearSearchBtn" class="clear hidden" onclick="clearSearch()" aria-label="مسح البحث">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="categoryTabs" class="tabs" role="tablist" aria-label="الأقسام"></div>
+  </div>
+
+
+  <main>
+    <div class="list-head">
+      <h2 id="currentCategoryTitle">كل الأصناف</h2>
+      <span id="itemsCountLabel"></span>
+    </div>
+    <ul id="menuContainer" class="items"></ul>
+
+    <div id="emptyState" class="empty hidden">
+      <h3>مفيش نتائج</h3>
+      <p>جرّب كلمة تانية أو اختار قسم مختلف.</p>
+      <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
+    </div>
+
+
+  </main>
+
+  <footer class="foot">
+    <strong id="footerTitle"></strong>
+    <span id="footerLine"></span>
+    <p class="credit" id="footerCredit"></p>
+  </footer>
+
+  <div id="floatingCartBar" class="cartbar hidden">
+    <button onclick="openCartDrawer()">
+      <span><span class="count" id="cartBadgeCount">0</span>مراجعة الطلب</span>
+      <span><span id="cartBarTotal">0</span> ج.م</span>
     </button>
   </div>
-  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">offers</a><a class="chip" href="#s2">Chicken Sandwich</a><a class="chip" href="#s3">Beef Sandwich</a><a class="chip" href="#s4">Family Meal</a><a class="chip" href="#s5">Meals</a><a class="chip" href="#s6">Extras</a><a class="chip" href="#s7">Appetizers</a><a class="chip" href="#s8">Soft Drinks</a></nav>
 </div>
 
-<div class="searchwrap" id="searchwrap">
-  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
-  <button id="qclose">إلغاء</button>
-</div>
+<!-- Item sheet -->
+<div id="itemModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'itemModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalItemName">
+    <div class="sheet-scroll">
+      <div class="cover" id="modalCover"></div>
+      <div class="pad">
+        <div class="m-title">
+          <h3 id="modalItemName"></h3>
+          <div class="p"><span id="modalBasePrice"></span> <small>ج.م</small></div>
+        </div>
+        <p id="modalItemDesc" class="m-desc"></p>
 
-<header class="hero" id="top">
-  <img class="hero-img" src="assets/hero.webp" alt="بازوكا" fetchpriority="high" decoding="async">
-  <div class="hero-grad"></div>
-  <div class="hero-in">
-    <span class="kicker">المنيو الرسمي</span>
-    <h1>بازوكا</h1>
-    <p class="tag">فرايد تشيكن وساندوتشات</p>
-    <div class="hero-meta"><span>112 صنفًا في 8 أقسام</span><span>فرع الإسكندرية — الإقبال</span><span>تيك أواي وتوصيل</span></div>
-    <div class="hero-cta"><a class="btn primary" href="tel:+201106541777" target="_blank" rel="noopener">اطلب من الإسكندرية — الإقبال</a></div>
+        <div id="modalSizesSection" class="group">
+          <h4>الحجم <span>اختيار واحد</span></h4>
+          <div class="opts" id="modalSizesContainer"></div>
+        </div>
+
+        <div id="modalAddonsSection" class="group">
+          <h4>إضافات <span>اختياري</span></h4>
+          <div class="opts" id="modalAddonsContainer"></div>
+        </div>
+
+        <div class="group field">
+          <label for="modalItemNote">ملاحظات على الصنف</label>
+          <input id="modalItemNote" type="text" placeholder="مثال: سكر زيادة، بدون ثلج">
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <div class="stepper">
+          <button class="round" onclick="changeModalQty(-1)" aria-label="تقليل الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <span class="n" id="modalQtyValue">1</span>
+          <button class="round fill" onclick="changeModalQty(1)" aria-label="زيادة الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <button class="btn btn-primary" onclick="confirmAddItemToCart()">
+          <span>أضف للسلة</span><span><span id="modalTotalBtnPrice">0</span> ج.م</span>
+        </button>
+      </div>
+    </div>
   </div>
-</header>
-
-<main id="menu">
-<section class="sec" id="s1" data-sec="offers"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>offers</h2></div><span class="cnt">20 أصناف</span></div><ul class="items"><li class="item" data-k="7 قطع بنص السعر - 320 جنيه بس 7 قطع فرايد تشيكن بدون أجنحة + 2 عيش قرمشة ووفر"><div class="thumb empty" aria-hidden="true"><span>7</span></div><div class="ibody"><div class="irow"><h3>7 قطع بنص السعر - 320 جنيه بس</h3><span class="lead"></span><span class="price">320<i>ج.م</i></span></div><p class=idesc>7 قطع فرايد تشيكن بدون أجنحة + 2 عيش قرمشة ووفر</p></div></li><li class="item" data-k="وزير السعادة — 250 جنيه 2 ساندوتش سنجل من اختيارك (تشيكن أو بيف) + 2 شيبسي"><div class="thumb"><img src="assets/d00.webp" alt="وزير السعادة — 250 جنيه" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وزير السعادة — 250 جنيه</h3><span class="lead"></span><span class="price">250<i>ج.م</i></span></div><p class=idesc>2 ساندوتش سنجل من اختيارك (تشيكن أو بيف) + 2 شيبسي</p></div></li><li class="item" data-k="كبير القرمشه 10 قطع فرايد تشيكن بدون أجنحة + 3 عيش قرمشة تكفي اللمة كلها بنص السعر!"><div class="thumb"><img src="assets/d01.webp" alt="كبير القرمشه" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كبير القرمشه</h3><span class="lead"></span><span class="price">480<i>ج.م</i></span></div><p class=idesc>10 قطع فرايد تشيكن بدون أجنحة + 3 عيش قرمشة تكفي اللمة كلها بنص السعر!</p></div></li><li class="item" data-k="كبير الصيف — 430 جنيه 4 ساندوتشات من اختيارك اطلبها واستمتع وجبة تجمع الكل!"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كبير الصيف — 430 جنيه</h3><span class="lead"></span><span class="price">430<i>ج.م</i></span></div><p class=idesc>4 ساندوتشات من اختيارك اطلبها واستمتع وجبة تجمع الكل!</p></div></li><li class="item" data-k="راب السعاده 4 ساندوتشات راب ( 2 تشكن + 1 برجر + 1 مسحب )."><div class="thumb"><img src="assets/d02.webp" alt="راب السعاده" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>راب السعاده</h3><span class="lead"></span><span class="price">330<i>ج.م</i></span></div><p class=idesc>4 ساندوتشات راب ( 2 تشكن + 1 برجر + 1 مسحب ).</p></div></li><li class="item" data-k="دبل القرمشة 6قطع بروست+2كول سلو+2خبز+2ارز وسط بسمتي"><div class="thumb"><img src="assets/d03.webp" alt="دبل القرمشة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>دبل القرمشة</h3><span class="lead"></span><span class="price">390<i>ج.م</i></span></div><p class=idesc>6قطع بروست+2كول سلو+2خبز+2ارز وسط بسمتي</p></div></li><li class="item" data-k="رجة السعادة 3قطع استريبس متقطعه +خص وصوص مختار (صوص تشيلي حار +هالبينو او صوص ديناميت حار او صوص بازوكا عادي)"><div class="thumb"><img src="assets/d04.webp" alt="رجة السعادة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>رجة السعادة</h3><span class="lead"></span><span class="price">119<i>ج.م</i></span></div><p class=idesc>3قطع استريبس متقطعه +خص وصوص مختار (صوص تشيلي حار +هالبينو او صوص ديناميت حار او صوص بازوكا عادي)</p></div></li><li class="item" data-k="فلاش ميكس ميكس يشبعك الأكثر طلبًا 3قطع فرايد تشكين + ساندوتش سنجل او ساندوتش راب + كول سلو + فرايز"><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فلاش ميكس ميكس يشبعك الأكثر طلبًا</h3><span class="lead"></span><span class="price">310<i>ج.م</i></span></div><p class=idesc>3قطع فرايد تشكين + ساندوتش سنجل او ساندوتش راب + كول سلو + فرايز</p></div></li><li class="item" data-k="فاير سوبريم كومبو (ساندوتش زنجر سوبر سوبريم +كومبو (فرايز +مشروب"><div class="thumb"><img src="assets/d05.webp" alt="فاير سوبريم كومبو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فاير سوبريم كومبو</h3><span class="lead"></span><span class="price">165<i>ج.م</i></span></div><p class=idesc>(ساندوتش زنجر سوبر سوبريم +كومبو (فرايز +مشروب</p></div></li><li class="item" data-k="كومبو سنجل عرض بسعر ساندوتش ساندوتش بيف او تشيكن سنجل+كومبو(فرايز+مشروب)"><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كومبو سنجل عرض بسعر ساندوتش</h3><span class="lead"></span><span class="price">170<i>ج.م</i></span></div><p class=idesc>ساندوتش بيف او تشيكن سنجل+كومبو(فرايز+مشروب)</p></div></li><li class="item" data-k="بوم بوكس سنجل قطعه دجاج + ساندوتش برجر تشكن او بيف +كول سلو وسط +مشروب+ ارز"><div class="thumb"><img src="assets/d06.webp" alt="بوم بوكس سنجل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بوم بوكس سنجل</h3><span class="lead"></span><span class="price">175<i>ج.م</i></span></div><p class=idesc>قطعه دجاج + ساندوتش برجر تشكن او بيف +كول سلو وسط +مشروب+ ارز</p></div></li><li class="item" data-k="هرمون السعادة 2قطعتين دجاج + ارز + كول سلو وسط + قطعة خبز"><div class="thumb"><img src="assets/d07.webp" alt="هرمون السعادة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>هرمون السعادة</h3><span class="lead"></span><span class="price">165<i>ج.م</i></span></div><p class=idesc>2قطعتين دجاج + ارز + كول سلو وسط + قطعة خبز</p></div></li><li class="item" data-k="كومبو سوبر كرانشي ساندوتش + فرايز + مشروب"><div class="thumb"><img src="assets/d08.webp" alt="كومبو سوبر كرانشي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كومبو سوبر كرانشي</h3><span class="lead"></span><span class="price">220<i>ج.م</i></span></div><p class=idesc>ساندوتش + فرايز + مشروب</p></div></li><li class="item" data-k="شير كومبو سنجل ساندوتش تشكن او بيف + ساندوتش برجر تشكن او بيف + فرايز وسط + مشروب"><div class="thumb"><img src="assets/d09.webp" alt="شير كومبو سنجل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>شير كومبو سنجل</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div><p class=idesc>ساندوتش تشكن او بيف + ساندوتش برجر تشكن او بيف + فرايز وسط + مشروب</p></div></li><li class="item" data-k="كومبو دبل ساندوتش دبل تشكن او بيف + فرايز وسط + مشروب"><div class="thumb"><img src="assets/d10.webp" alt="كومبو دبل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كومبو دبل</h3><span class="lead"></span><span class="price">250<i>ج.م</i></span></div><p class=idesc>ساندوتش دبل تشكن او بيف + فرايز وسط + مشروب</p></div></li><li class="item" data-k="ملوك السعادة 1 (4قطع) 4قطع دجاج +ارز +كول سلو وسط +قطعة خبز+ مشروب"><div class="thumb"><img src="assets/d11.webp" alt="ملوك السعادة 1 (4قطع)" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ملوك السعادة 1 (4قطع)</h3><span class="lead"></span><span class="price">285<i>ج.م</i></span></div><p class=idesc>4قطع دجاج +ارز +كول سلو وسط +قطعة خبز+ مشروب</p></div></li><li class="item" data-k="دويتو 2(6 قطع ) 6قطع دجاج + 2خبز+2كلوسلو"><div class="thumb"><img src="assets/d12.webp" alt="دويتو 2(6 قطع )" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>دويتو 2(6 قطع )</h3><span class="lead"></span><span class="price">340<i>ج.م</i></span></div><p class=idesc>6قطع دجاج + 2خبز+2كلوسلو</p></div></li><li class="item" data-k="بوكس فلاش السعادة... يشبع فردين 2ساندوتش سنجل تشيكن اوبرجر+2فرايز"><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بوكس فلاش السعادة... يشبع فردين</h3><span class="lead"></span><span class="price">280<i>ج.م</i></span></div><p class=idesc>2ساندوتش سنجل تشيكن اوبرجر+2فرايز</p></div></li><li class="item" data-k="فلاش القرمشة خصم 50% ⏳ لفترة محدودة 3 قطع +خبز+ كول سلو"><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فلاش القرمشة خصم 50% ⏳ لفترة محدودة</h3><span class="lead"></span><span class="price">190<i>ج.م</i></span></div><p class=idesc>3 قطع +خبز+ كول سلو</p></div></li><li class="item" data-k="فلاش السيطرة 3قطع دجاج +ارز +كول سلو وسط +قطعة خبز"><div class="thumb"><img src="assets/d13.webp" alt="فلاش السيطرة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فلاش السيطرة</h3><span class="lead"></span><span class="price">210<i>ج.م</i></span></div><p class=idesc>3قطع دجاج +ارز +كول سلو وسط +قطعة خبز</p></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="Chicken Sandwich"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>Chicken Sandwich</h2></div><span class="cnt">14 أصناف</span></div><ul class="items"><li class="item" data-k="تشيكن باربيكيو صدور الدجاج الكرسبي بصوص البربيكيو ، صوص الجبنه السايحه خس ، طماطم ، خيار مخلل ،حلقات بصل مقليه"><div class="thumb"><img src="assets/d14.webp" alt="تشيكن باربيكيو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تشيكن باربيكيو</h3><span class="lead"></span><span class="price">160<i>ج.م</i></span></div><p class=idesc>صدور الدجاج الكرسبي بصوص البربيكيو ، صوص الجبنه السايحه خس ، طماطم ، خيار مخلل ،حلقات بصل مقليه</p></div></li><li class="item" data-k="تشيكن رانش صدور الدجاج الكرسبي، صوص رانش، موتزاريلا استكس ، خس ، خيار مخلل"><div class="thumb"><img src="assets/d15.webp" alt="تشيكن رانش" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تشيكن رانش</h3><span class="lead"></span><span class="price">160<i>ج.م</i></span></div><p class=idesc>صدور الدجاج الكرسبي، صوص رانش، موتزاريلا استكس ، خس ، خيار مخلل</p></div></li><li class="item" data-k="تشيكن تركي صدور الدجاج الكرسبي تركي مدخن صوص الجبنه السايحه حلقات بصل خس ، طماطم ، خيار مخلل ، مايونيز"><div class="thumb"><img src="assets/d16.webp" alt="تشيكن تركي" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تشيكن تركي</h3><span class="lead"></span><span class="price">160<i>ج.م</i></span></div><p class=idesc>صدور الدجاج الكرسبي تركي مدخن صوص الجبنه السايحه حلقات بصل خس ، طماطم ، خيار مخلل ، مايونيز</p></div></li><li class="item" data-k="هالبينو تشيكن كرسبى صدور الدجاج الكرسبي الحاره+هالوبينو+صوص الجبنه الشيدر+صوص تشيلي+خس+طماطم"><div class="thumb"><img src="assets/d17.webp" alt="هالبينو تشيكن كرسبى" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>هالبينو تشيكن كرسبى</h3><span class="lead"></span><span class="price">160<i>ج.م</i></span></div><p class=idesc>صدور الدجاج الكرسبي الحاره+هالوبينو+صوص الجبنه الشيدر+صوص تشيلي+خس+طماطم</p></div></li><li class="item" data-k="بازوكا تشكين فاير دجاج زنجر حار + صوص مايونيز حار + خس + طماطم + صوص جبنة شيدر"><div class="thumb"><img src="assets/d18.webp" alt="بازوكا تشكين فاير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا تشكين فاير</h3><span class="lead"></span><span class="price">210<i>ج.م</i></span></div><p class=idesc>دجاج زنجر حار + صوص مايونيز حار + خس + طماطم + صوص جبنة شيدر</p></div></li><li class="item" data-k="تشيكن برجر تشكن برجر+صوص بازوكا+خس"><div class="thumb"><img src="assets/d19.webp" alt="تشيكن برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>تشيكن برجر</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div><p class=idesc>تشكن برجر+صوص بازوكا+خس</p></div></li><li class="item" data-k="كرانشي تشكن راب قطعتين من شرائح الدجاج (عادي + حار) مايونيز بالفلفل + خس + طماطم"><div class="thumb"><img src="assets/d20.webp" alt="كرانشي تشكن راب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كرانشي تشكن راب</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>قطعتين من شرائح الدجاج (عادي + حار) مايونيز بالفلفل + خس + طماطم</p></div></li><li class="item" data-k="بيج فاير بازوكا 3قطع استريبس سبايسي .شريحة جبنه.تركي مدخن.فلفل هالبينو.صوص تشيلي .خس .طماطم"><div class="thumb"><img src="assets/d21.webp" alt="بيج فاير بازوكا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بيج فاير بازوكا</h3><span class="lead"></span><span class="price">210<i>ج.م</i></span></div><p class=idesc>3قطع استريبس سبايسي .شريحة جبنه.تركي مدخن.فلفل هالبينو.صوص تشيلي .خس .طماطم</p></div></li><li class="item" data-k="بازوكا سوبر كرانشى 3 قطع دجاج ستريبس عادي +شريحه جبنه+تركي مدخن+مايونيز عادي+خس+طماطم+خيار مخلل"><div class="thumb"><img src="assets/d22.webp" alt="بازوكا سوبر كرانشى" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا سوبر كرانشى</h3><span class="lead"></span><span class="price">210<i>ج.م</i></span></div><p class=idesc>3 قطع دجاج ستريبس عادي +شريحه جبنه+تركي مدخن+مايونيز عادي+خس+طماطم+خيار مخلل</p></div></li><li class="item" data-k="فاير سوبر بازوكا قطعة دجاج حار + تركي مدخن + شريحة جبن امريكي + صوص تشيلي حار + خس + طماطم"><div class="thumb"><img src="assets/d23.webp" alt="فاير سوبر بازوكا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فاير سوبر بازوكا</h3><span class="lead"></span><span class="price">150<i>ج.م</i></span></div><p class=idesc>قطعة دجاج حار + تركي مدخن + شريحة جبن امريكي + صوص تشيلي حار + خس + طماطم</p></div></li><li class="item" data-k="دبل راب تشيكن خبز تورتيلا + قطعتين فيليه + لحم رومي مدخن + صوص بيبر مايونيز + خس + طماطم + شريحة جبن"><div class="thumb"><img src="assets/d24.webp" alt="دبل راب تشيكن" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>دبل راب تشيكن</h3><span class="lead"></span><span class="price">195<i>ج.م</i></span></div><p class=idesc>خبز تورتيلا + قطعتين فيليه + لحم رومي مدخن + صوص بيبر مايونيز + خس + طماطم + شريحة جبن</p></div></li><li class="item" data-k="راب مسحب 3 قطع مسحب(حار او عادي)+شريحه جبنه+خس+(صوص بيبر مايونيز عادي او صوص مايونيز حار)"><div class="thumb"><img src="assets/d25.webp" alt="راب مسحب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>راب مسحب</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>3 قطع مسحب(حار او عادي)+شريحه جبنه+خس+(صوص بيبر مايونيز عادي او صوص مايونيز حار)</p></div></li><li class="item" data-k="كلاسيك سوبر بازوكا قطعة دجاج عادي + تركي مدخن + شريحة جبن امريكي + صوص مايونيز عادي + خس + طماطم"><div class="thumb"><img src="assets/d26.webp" alt="كلاسيك سوبر بازوكا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كلاسيك سوبر بازوكا</h3><span class="lead"></span><span class="price">150<i>ج.م</i></span></div><p class=idesc>قطعة دجاج عادي + تركي مدخن + شريحة جبن امريكي + صوص مايونيز عادي + خس + طماطم</p></div></li><li class="item" data-k="فاهيتا راب قطع دجاج صدور مشوي+بصل+فلفل الوان+صوص سويت شيلي+صوص باربكيو+صوص سان جورج+خبر التورتيلا"><div class="thumb"><img src="assets/d27.webp" alt="فاهيتا راب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فاهيتا راب</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>قطع دجاج صدور مشوي+بصل+فلفل الوان+صوص سويت شيلي+صوص باربكيو+صوص سان جورج+خبر التورتيلا</p></div></li></ul></div></section><section class="sec" id="s3" data-sec="Beef Sandwich"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>Beef Sandwich</h2></div><span class="cnt">8 أصناف</span></div><ul class="items"><li class="item" data-k="سنايبر برجر برجر مشوي+صوص باربكيو+شريحه جبنه+خس+خيار+محلل+طماطم+2حلقات بصل مقلي"><div class="thumb"><img src="assets/d28.webp" alt="سنايبر برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سنايبر برجر</h3><span class="lead"></span><span class="price">170<i>ج.م</i></span></div><p class=idesc>برجر مشوي+صوص باربكيو+شريحه جبنه+خس+خيار+محلل+طماطم+2حلقات بصل مقلي</p></div></li><li class="item" data-k="اباتشى برجر برجر لحم + اصابع الموتزاريلا + شريحة جبن + صوص مايونيز + خس + مخلل + طماطم + بصل طازج"><div class="thumb"><img src="assets/d29.webp" alt="اباتشى برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اباتشى برجر</h3><span class="lead"></span><span class="price">170<i>ج.م</i></span></div><p class=idesc>برجر لحم + اصابع الموتزاريلا + شريحة جبن + صوص مايونيز + خس + مخلل + طماطم + بصل طازج</p></div></li><li class="item" data-k="بازوكا هالبينو البرجر المشوي+هالبينو+تشيلي حار+شريحه جبنه+خس+طماطم+بصل فريش"><div class="thumb"><img src="assets/d30.webp" alt="بازوكا هالبينو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا هالبينو</h3><span class="lead"></span><span class="price">170<i>ج.م</i></span></div><p class=idesc>البرجر المشوي+هالبينو+تشيلي حار+شريحه جبنه+خس+طماطم+بصل فريش</p></div></li><li class="item" data-k="بيج بازوكا برجر برجر لحم + بصل فريش + شريحة جبن + خس + طماطم +خيار مخلل + صوص بازوكا المميز"><div class="thumb"><img src="assets/d31.webp" alt="بيج بازوكا برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بيج بازوكا برجر</h3><span class="lead"></span><span class="price">170<i>ج.م</i></span></div><p class=idesc>برجر لحم + بصل فريش + شريحة جبن + خس + طماطم +خيار مخلل + صوص بازوكا المميز</p></div></li><li class="item" data-k="كلاسيك برجر قطعه برجر +خس+طماطم+خيار+مايونيز+جبنه شرائح+ بصل فريش"><div class="thumb"><img src="assets/d32.webp" alt="كلاسيك برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كلاسيك برجر</h3><span class="lead"></span><span class="price">130<i>ج.م</i></span></div><p class=idesc>قطعه برجر +خس+طماطم+خيار+مايونيز+جبنه شرائح+ بصل فريش</p></div></li><li class="item" data-k="بيف برجر برجر بيف+جبنه +كاتشب +خيار"><div class="thumb"><img src="assets/d33.webp" alt="بيف برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بيف برجر</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div><p class=idesc>برجر بيف+جبنه +كاتشب +خيار</p></div></li><li class="item" data-k="راب برجر برجر مشوي+صوص بازوكا المميز+شريحه جبنه+خس+طماطم+بصل فريش"><div class="thumb"><img src="assets/d34.webp" alt="راب برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>راب برجر</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>برجر مشوي+صوص بازوكا المميز+شريحه جبنه+خس+طماطم+بصل فريش</p></div></li><li class="item" data-k="دبل راب برجر 2قطعه من البرجر المشوي+صوص بازوكا المميز+خس+طماطم+شريحه جبنه+حلقات بصل مقلي+تورتيلا"><div class="thumb"><img src="assets/d35.webp" alt="دبل راب برجر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>دبل راب برجر</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div><p class=idesc>2قطعه من البرجر المشوي+صوص بازوكا المميز+خس+طماطم+شريحه جبنه+حلقات بصل مقلي+تورتيلا</p></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="Family Meal"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>Family Meal</h2></div><span class="cnt">9 أصناف</span></div><ul class="items"><li class="item" data-k="وجبة بازوكا 6قطع 6 قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 2 كولسلو وسط + لتر مشروب + 3 خبز"><div class="thumb"><img src="assets/d36.webp" alt="وجبة بازوكا 6قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة بازوكا 6قطع</h3><span class="lead"></span><span class="price">505<i>ج.م</i></span></div><p class=idesc>6 قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 2 كولسلو وسط + لتر مشروب + 3 خبز</p></div></li><li class="item" data-k="وجبة بازوكا 9قطع 9قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 4 كولسلو وسط + لتر مشروب + 4 خبز"><div class="thumb"><img src="assets/d37.webp" alt="وجبة بازوكا 9قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة بازوكا 9قطع</h3><span class="lead"></span><span class="price">719<i>ج.م</i></span></div><p class=idesc>9قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 4 كولسلو وسط + لتر مشروب + 4 خبز</p></div></li><li class="item" data-k="وجبة بازوكا 12قطع 12قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 4 كولسلو وسط + لتر مشروب + 6 خبز"><div class="thumb"><img src="assets/d38.webp" alt="وجبة بازوكا 12قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة بازوكا 12قطع</h3><span class="lead"></span><span class="price">840<i>ج.م</i></span></div><p class=idesc>12قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 4 كولسلو وسط + لتر مشروب + 6 خبز</p></div></li><li class="item" data-k="وجبة بازوكا 15قطع 15قطع فرايد تشيكن بدون اجنحه+ بطاطس عائلية + 4 كولسلو وسط + لتر مشروب + 7 خبز"><div class="thumb"><img src="assets/d39.webp" alt="وجبة بازوكا 15قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة بازوكا 15قطع</h3><span class="lead"></span><span class="price">940<i>ج.م</i></span></div><p class=idesc>15قطع فرايد تشيكن بدون اجنحه+ بطاطس عائلية + 4 كولسلو وسط + لتر مشروب + 7 خبز</p></div></li><li class="item" data-k="وجبة بازوكا 18قطع 18 قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 4 سلطة كول سلو متوسطة + لتر مشروب + 9 خبز"><div class="thumb"><img src="assets/d40.webp" alt="وجبة بازوكا 18قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة بازوكا 18قطع</h3><span class="lead"></span><span class="price">519<i>ج.م</i></span></div><p class=idesc>18 قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 4 سلطة كول سلو متوسطة + لتر مشروب + 9 خبز</p></div></li><li class="item" data-k="وجبة بازوكا12قطع مكس 6قطع فرايد تشيكن بدون اجنحه + 6قطع استربس+فاميلي فرايز+4كول سلو وسط+مشروب لتر+6خبز"><div class="thumb"><img src="assets/d41.webp" alt="وجبة بازوكا12قطع مكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة بازوكا12قطع مكس</h3><span class="lead"></span><span class="price">719<i>ج.م</i></span></div><p class=idesc>6قطع فرايد تشيكن بدون اجنحه + 6قطع استربس+فاميلي فرايز+4كول سلو وسط+مشروب لتر+6خبز</p></div></li><li class="item" data-k="وجبة التوفير12قطع 12 قطع فرايد تشيكن بدون اجنحه + 3عيش"><div class="thumb"><img src="assets/d42.webp" alt="وجبة التوفير12قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة التوفير12قطع</h3><span class="lead"></span><span class="price">690<i>ج.م</i></span></div><p class=idesc>12 قطع فرايد تشيكن بدون اجنحه + 3عيش</p></div></li><li class="item" data-k="وجبة التوفير15قطع 15قطع فرايد تشيكن بدون اجنحه + 3عيش"><div class="thumb"><img src="assets/d43.webp" alt="وجبة التوفير15قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة التوفير15قطع</h3><span class="lead"></span><span class="price">790<i>ج.م</i></span></div><p class=idesc>15قطع فرايد تشيكن بدون اجنحه + 3عيش</p></div></li><li class="item" data-k="وجبة التوفير18قطع 18 قطع فرايد تشيكن بدون اجنحه + 3عيش"><div class="thumb"><img src="assets/d44.webp" alt="وجبة التوفير18قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة التوفير18قطع</h3><span class="lead"></span><span class="price">900<i>ج.م</i></span></div><p class=idesc>18 قطع فرايد تشيكن بدون اجنحه + 3عيش</p></div></li></ul></div></section><section class="sec" id="s5" data-sec="Meals"><div class="sec-in"><div class="sec-head"><div><span class="num">05</span><h2>Meals</h2></div><span class="cnt">17 أصناف</span></div><ul class="items"><li class="item" data-k="بازوكا جولدن سنايبر بوكس 3قطع فرايد تشيكن بدون اجنحه . باكيت فرايز . كلوسلو وسط . 1مشروب . خبز"><div class="thumb"><img src="assets/d45.webp" alt="بازوكا جولدن سنايبر بوكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا جولدن سنايبر بوكس</h3><span class="lead"></span><span class="price">265<i>ج.م</i></span></div><p class=idesc>3قطع فرايد تشيكن بدون اجنحه . باكيت فرايز . كلوسلو وسط . 1مشروب . خبز</p></div></li><li class="item" data-k="بازوكا جولدن فاريتى لارج 3قطع فرايد تشيكن بدون اجنحه . 2 قطعه كرسبي ستربس . فرايز . كلوسلو وسط .مشروب . عيش"><div class="thumb"><img src="assets/d46.webp" alt="بازوكا جولدن فاريتى لارج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا جولدن فاريتى لارج</h3><span class="lead"></span><span class="price">315<i>ج.م</i></span></div><p class=idesc>3قطع فرايد تشيكن بدون اجنحه . 2 قطعه كرسبي ستربس . فرايز . كلوسلو وسط .مشروب . عيش</p></div></li><li class="item" data-k="بازوكا جولدن لارج 2قطعه فرايد تشيكن بدون اجنحه . 2 قطعه كرسبي ستربس . فرايز . كلوسلو وسط .مشروب. عيش"><div class="thumb"><img src="assets/d47.webp" alt="بازوكا جولدن لارج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا جولدن لارج</h3><span class="lead"></span><span class="price">265<i>ج.م</i></span></div><p class=idesc>2قطعه فرايد تشيكن بدون اجنحه . 2 قطعه كرسبي ستربس . فرايز . كلوسلو وسط .مشروب. عيش</p></div></li><li class="item" data-k="بازوكا جولدن سناك بوكس 2 قطع فرايد تشيكن بدون اجنحه . باكيت فرايز . كلوسلو وسط . 1 مشروب . عيش"><div class="thumb"><img src="assets/d48.webp" alt="بازوكا جولدن سناك بوكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا جولدن سناك بوكس</h3><span class="lead"></span><span class="price">185<i>ج.م</i></span></div><p class=idesc>2 قطع فرايد تشيكن بدون اجنحه . باكيت فرايز . كلوسلو وسط . 1 مشروب . عيش</p></div></li><li class="item" data-k="بازوكا جولدن بوكس 4 قطع فرايد تشيكن بدون اجنحه . باكيت فرايز . كلوسلو وسط . 1 مشروب. عيش."><div class="thumb"><img src="assets/d49.webp" alt="بازوكا جولدن بوكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا جولدن بوكس</h3><span class="lead"></span><span class="price">315<i>ج.م</i></span></div><p class=idesc>4 قطع فرايد تشيكن بدون اجنحه . باكيت فرايز . كلوسلو وسط . 1 مشروب. عيش.</p></div></li><li class="item" data-k="بازوكا كينج بوكس ساندوتش سنجل,واحد قطعه دجاج يقدم مع بطاطس مقليه وكول سلو ومشروب"><div class="thumb"><img src="assets/d50.webp" alt="بازوكا كينج بوكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا كينج بوكس</h3><span class="lead"></span><span class="price">265<i>ج.م</i></span></div><p class=idesc>ساندوتش سنجل,واحد قطعه دجاج يقدم مع بطاطس مقليه وكول سلو ومشروب</p></div></li><li class="item" data-k="بازوكا راب بوكس ساندوتش راب سبايسي او اوريجنال+قطعه دجاج+كلو سلو وسط+فرايز وسط+1مشروب"><div class="thumb"><img src="assets/d51.webp" alt="بازوكا راب بوكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا راب بوكس</h3><span class="lead"></span><span class="price">240<i>ج.م</i></span></div><p class=idesc>ساندوتش راب سبايسي او اوريجنال+قطعه دجاج+كلو سلو وسط+فرايز وسط+1مشروب</p></div></li><li class="item" data-k="بازوكا اكستريم بوكس 3 قطع فرايد تشيكن بدون اجنحه + 1ريزو + سلطة كول سلو مديم + مشروب"><div class="thumb"><img src="assets/d52.webp" alt="بازوكا اكستريم بوكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا اكستريم بوكس</h3><span class="lead"></span><span class="price">305<i>ج.م</i></span></div><p class=idesc>3 قطع فرايد تشيكن بدون اجنحه + 1ريزو + سلطة كول سلو مديم + مشروب</p></div></li><li class="item" data-k="وجبة مسحب 7قطع 7قطع تشيكن مسحب . 2صوص . 1عيش . فرايز"><div class="thumb"><img src="assets/d53.webp" alt="وجبة مسحب 7قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة مسحب 7قطع</h3><span class="lead"></span><span class="price">200<i>ج.م</i></span></div><p class=idesc>7قطع تشيكن مسحب . 2صوص . 1عيش . فرايز</p></div></li><li class="item" data-k="وجبة مسحب 10قطع 10قطع تشيكن مسحب . 2صوص . 2عيش . فرايز"><div class="thumb"><img src="assets/d54.webp" alt="وجبة مسحب 10قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة مسحب 10قطع</h3><span class="lead"></span><span class="price">235<i>ج.م</i></span></div><p class=idesc>10قطع تشيكن مسحب . 2صوص . 2عيش . فرايز</p></div></li><li class="item" data-k="وجبة مسحب 14قطع 14قطع تشيكن مسحب . 2صوص . 2عيش . فرايز"><div class="thumb"><img src="assets/d55.webp" alt="وجبة مسحب 14قطع" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة مسحب 14قطع</h3><span class="lead"></span><span class="price">309<i>ج.م</i></span></div><p class=idesc>14قطع تشيكن مسحب . 2صوص . 2عيش . فرايز</p></div></li><li class="item" data-k="بازوكا سناك بوكس 2 قطع فرايد تشيكن بدون اجنحه + فرايز + عيش"><div class="thumb"><img src="assets/d56.webp" alt="بازوكا سناك بوكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا سناك بوكس</h3><span class="lead"></span><span class="price">145<i>ج.م</i></span></div><p class=idesc>2 قطع فرايد تشيكن بدون اجنحه + فرايز + عيش</p></div></li><li class="item" data-k="بازوكا سنايبر 3قطع فرايد تشيكن بدون اجنحه . فرايز . كلو سلو وسط . عيش"><div class="thumb"><img src="assets/d57.webp" alt="بازوكا سنايبر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا سنايبر</h3><span class="lead"></span><span class="price">230<i>ج.م</i></span></div><p class=idesc>3قطع فرايد تشيكن بدون اجنحه . فرايز . كلو سلو وسط . عيش</p></div></li><li class="item" data-k="بازوكا كرسبي استربس 3قطعه كرسبي ستربس . فرايز . كلو سلو. عيش"><div class="thumb"><img src="assets/d58.webp" alt="بازوكا كرسبي استربس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا كرسبي استربس</h3><span class="lead"></span><span class="price">165<i>ج.م</i></span></div><p class=idesc>3قطعه كرسبي ستربس . فرايز . كلو سلو. عيش</p></div></li><li class="item" data-k="بازوكا سوبركرسبي استربس 5قطعه كرسبي ستربس . فرايز . كلو سلو وسط . عيش"><div class="thumb"><img src="assets/d59.webp" alt="بازوكا سوبركرسبي استربس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بازوكا سوبركرسبي استربس</h3><span class="lead"></span><span class="price">255<i>ج.م</i></span></div><p class=idesc>5قطعه كرسبي ستربس . فرايز . كلو سلو وسط . عيش</p></div></li><li class="item" data-k="وجبة اطفال قطعة دجاج 2قطع استربس او 4قطع مسحب مع فرايز ومشروب ولعبة"><div class="thumb"><img src="assets/d60.webp" alt="وجبة اطفال" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة اطفال</h3><span class="lead"></span><span class="price">155<i>ج.م</i></span></div><p class=idesc>قطعة دجاج 2قطع استربس او 4قطع مسحب مع فرايز ومشروب ولعبة</p></div></li><li class="item" data-k="وجبة اطفال بدون لعبة او ساندوتش تشيكن او قطعه مسحب او قطعه دجاج ساندوتش برجر مع فرايز ومشروب."><div class="thumb"><img src="assets/d61.webp" alt="وجبة اطفال بدون لعبة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>وجبة اطفال بدون لعبة</h3><span class="lead"></span><span class="price">125<i>ج.م</i></span></div><p class=idesc>او ساندوتش تشيكن او قطعه مسحب او قطعه دجاج ساندوتش برجر مع فرايز ومشروب.</p></div></li></ul></div></section><figure class="band"><img src="assets/d15.webp" alt="تشيكن رانش" loading="lazy" decoding="async"><figcaption>تشيكن رانش</figcaption></figure><section class="sec alt" id="s6" data-sec="Extras"><div class="sec-in"><div class="sec-head"><div><span class="num">06</span><h2>Extras</h2></div><span class="cnt">16 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="ارز صغير "><div class="thumb"><img src="assets/d62.webp" alt="ارز صغير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ارز صغير</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اضافة خبز "><div class="thumb"><img src="assets/d63.webp" alt="اضافة خبز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اضافة خبز</h3><span class="lead"></span><span class="price">8<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اضافة تركى مدخن "><div class="thumb"><img src="assets/d64.webp" alt="اضافة تركى مدخن" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اضافة تركى مدخن</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اكسترا هالبينو "><div class="thumb"><img src="assets/d65.webp" alt="اكسترا هالبينو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكسترا هالبينو</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اكسترا شيلى "><div class="thumb"><img src="assets/d66.webp" alt="اكسترا شيلى" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكسترا شيلى</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اكسترا باربيكيو "><div class="thumb"><img src="assets/d67.webp" alt="اكسترا باربيكيو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكسترا باربيكيو</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item compact" data-k="باكت شيدر "><div class="thumb"><img src="assets/d68.webp" alt="باكت شيدر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>باكت شيدر</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اكسترا رانش "><div class="thumb"><img src="assets/d69.webp" alt="اكسترا رانش" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكسترا رانش</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اكسترا تايجر صوص اسبايسى "><div class="thumb"><img src="assets/d70.webp" alt="اكسترا تايجر صوص اسبايسى" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكسترا تايجر صوص اسبايسى</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اكسترا سويت شيلى "><div class="thumb"><img src="assets/d71.webp" alt="اكسترا سويت شيلى" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكسترا سويت شيلى</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item compact" data-k="صوص مسحب باربيكيو "><div class="thumb"><img src="assets/d72.webp" alt="صوص مسحب باربيكيو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صوص مسحب باربيكيو</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item compact" data-k="صوص كوكتيل مسحب "><div class="thumb"><img src="assets/d73.webp" alt="صوص كوكتيل مسحب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>صوص كوكتيل مسحب</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اكسترا كاتشب "><div class="thumb"><img src="assets/d74.webp" alt="اكسترا كاتشب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكسترا كاتشب</h3><span class="lead"></span><span class="price">5<i>ج.م</i></span></div></div></li><li class="item compact" data-k="اكسترا مايونيز "><div class="thumb"><img src="assets/d75.webp" alt="اكسترا مايونيز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اكسترا مايونيز</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item compact" data-k="ارز بسمتى وسط "><div class="thumb"><img src="assets/d76.webp" alt="ارز بسمتى وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ارز بسمتى وسط</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item compact" data-k="ارز بسمتى كبير "><div class="thumb"><img src="assets/d77.webp" alt="ارز بسمتى كبير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ارز بسمتى كبير</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s7" data-sec="Appetizers"><div class="sec-in"><div class="sec-head"><div><span class="num">07</span><h2>Appetizers</h2></div><span class="cnt">23 أصناف</span></div><ul class="items"><li class="item" data-k="قنبلة تشيزي فرايز وسط فرايز + صوص ( 3باكت جبنة او رانش او تشيلي )"><div class="thumb"><img src="assets/d78.webp" alt="قنبلة تشيزي فرايز وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>قنبلة تشيزي فرايز وسط</h3><span class="lead"></span><span class="price">95<i>ج.م</i></span></div><p class=idesc>فرايز + صوص ( 3باكت جبنة او رانش او تشيلي )</p></div></li><li class="item" data-k="قنبلة هوت تشيكن فرايز وسط 150جرام فرايز + 2قطعه ستربس سبايسي + قطع هالبينو + 3باكت جبنه + صوص من اختيارك (باربكيو ,رانش ,تايجر )"><div class="thumb"><img src="assets/d79.webp" alt="قنبلة هوت تشيكن فرايز وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>قنبلة هوت تشيكن فرايز وسط</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div><p class=idesc>150جرام فرايز + 2قطعه ستربس سبايسي + قطع هالبينو + 3باكت جبنه + صوص من اختيارك (باربكيو ,رانش ,تايجر )</p></div></li><li class="item" data-k="قنبلة تشيزي فرايز هالبينو وسط بطاطس + صوص(3باكت جبنة، رانش، أو تشيلي ) + قطع فلفل هالبينو"><div class="thumb"><img src="assets/d80.webp" alt="قنبلة تشيزي فرايز هالبينو وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>قنبلة تشيزي فرايز هالبينو وسط</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div><p class=idesc>بطاطس + صوص(3باكت جبنة، رانش، أو تشيلي ) + قطع فلفل هالبينو</p></div></li><li class="item" data-k="موتزاريلا استيكس 3اصابع جبنه مقليه + صوص من اختيارك (باربيكيو صوص , كوكتيل صوص )"><div class="thumb"><img src="assets/d81.webp" alt="موتزاريلا استيكس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>موتزاريلا استيكس</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div><p class=idesc>3اصابع جبنه مقليه + صوص من اختيارك (باربيكيو صوص , كوكتيل صوص )</p></div></li><li class="item" data-k="جار جبنة "><div class="thumb"><img src="assets/d82.webp" alt="جار جبنة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جار جبنة</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div></div></li><li class="item" data-k="جار جبنة وسط "><div class="thumb"><img src="assets/d83.webp" alt="جار جبنة وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>جار جبنة وسط</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="ريزو ارز مع قطع استربس +صوص(باربكيواوتايجر)"><div class="thumb"><img src="assets/d84.webp" alt="ريزو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ريزو</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>ارز مع قطع استربس +صوص(باربكيواوتايجر)</p></div></li><li class="item" data-k="اضافة قطعة استربس "><div class="thumb"><img src="assets/d85.webp" alt="اضافة قطعة استربس" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اضافة قطعة استربس</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="اضاقة قطعة دجاج "><div class="thumb"><img src="assets/d86.webp" alt="اضاقة قطعة دجاج" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اضاقة قطعة دجاج</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="اضافة قطعة فيلية "><div class="thumb"><img src="assets/d87.webp" alt="اضافة قطعة فيلية" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اضافة قطعة فيلية</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="حلقات بصل "><div class="thumb"><img src="assets/d88.webp" alt="حلقات بصل" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>حلقات بصل</h3><span class="lead"></span><span class="price">40<i>ج.م</i></span></div></div></li><li class="item" data-k="كومبو فرايز + مشروب"><div class="thumb"><img src="assets/d89.webp" alt="كومبو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كومبو</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div><p class=idesc>فرايز + مشروب</p></div></li><li class="item" data-k="فرايز "><div class="thumb"><img src="assets/d90.webp" alt="فرايز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فرايز</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item" data-k="فاميلى فرايز "><div class="thumb"><img src="assets/d91.webp" alt="فاميلى فرايز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فاميلى فرايز</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li><li class="item" data-k="سلطة كولسلو "><div class="thumb"><img src="assets/d92.webp" alt="سلطة كولسلو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>سلطة كولسلو</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="ريزو مسحب ارز + قطع مسحب +صوص باربيكيو (اورجينال ) او صوص تايجر (سبايسي )"><div class="thumb"><img src="assets/d93.webp" alt="ريزو مسحب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>ريزو مسحب</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>ارز + قطع مسحب +صوص باربيكيو (اورجينال ) او صوص تايجر (سبايسي )</p></div></li><li class="item" data-k="قنبلة تشيزى فرايز فرايز+ 4باكت شيدر,او صوص رانش,او مايونيز حار"><div class="thumb"><img src="assets/d94.webp" alt="قنبلة تشيزى فرايز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>قنبلة تشيزى فرايز</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div><p class=idesc>فرايز+ 4باكت شيدر,او صوص رانش,او مايونيز حار</p></div></li><li class="item" data-k="قنبلة تشيزى فرايزهالبينو فرايز+ 4باكت شيدر,او صوصو رانش,او مايونيز حار+هالبينو"><div class="thumb"><img src="assets/d95.webp" alt="قنبلة تشيزى فرايزهالبينو" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>قنبلة تشيزى فرايزهالبينو</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div><p class=idesc>فرايز+ 4باكت شيدر,او صوصو رانش,او مايونيز حار+هالبينو</p></div></li><li class="item" data-k="قنبلة هوت تشيكن فرايز 250جرام فرايز + 2قطعه ستربس سبايسي + قطع هالبينو + 3باكت جبنه + صوص من اختيارك (باربكيو ,رانش ,تايجر )"><div class="thumb"><img src="assets/d96.webp" alt="قنبلة هوت تشيكن فرايز" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>قنبلة هوت تشيكن فرايز</h3><span class="lead"></span><span class="price">155<i>ج.م</i></span></div><p class=idesc>250جرام فرايز + 2قطعه ستربس سبايسي + قطع هالبينو + 3باكت جبنه + صوص من اختيارك (باربكيو ,رانش ,تايجر )</p></div></li><li class="item" data-k="كشري أرز بسمتي+بخز توست+صوص جبنه شيدر+صوص(بازوكا او رانش او باربيكو او تايجر)+2قطعه استربس"><div class="thumb"><img src="assets/d97.webp" alt="كشري" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كشري</h3><span class="lead"></span><span class="price">165<i>ج.م</i></span></div><p class=idesc>أرز بسمتي+بخز توست+صوص جبنه شيدر+صوص(بازوكا او رانش او باربيكو او تايجر)+2قطعه استربس</p></div></li><li class="item" data-k="فتة ارز بسمتي+(2قطعه تشيكن او5قطع مسحب او 3ستريبس)+ عيش توست+جبنه+ صوص من اختيارك"><div class="thumb"><img src="assets/d98.webp" alt="فتة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>فتة</h3><span class="lead"></span><span class="price">180<i>ج.م</i></span></div><p class=idesc>ارز بسمتي+(2قطعه تشيكن او5قطع مسحب او 3ستريبس)+ عيش توست+جبنه+ صوص من اختيارك</p></div></li><li class="item" data-k="كشرى وسط ارز بسمتي + 2قطع ستربس+عيش توست +صوص شيدر + صوص من اختيارك (باربيكيو ,رانش ,بازوكا ,تايجر )"><div class="thumb"><img src="assets/d99.webp" alt="كشرى وسط" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>كشرى وسط</h3><span class="lead"></span><span class="price">125<i>ج.م</i></span></div><p class=idesc>ارز بسمتي + 2قطع ستربس+عيش توست +صوص شيدر + صوص من اختيارك (باربيكيو ,رانش ,بازوكا ,تايجر )</p></div></li><li class="item" data-k="اضافة قطعة مسحب "><div class="thumb"><img src="assets/d100.webp" alt="اضافة قطعة مسحب" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>اضافة قطعة مسحب</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s8" data-sec="Soft Drinks"><div class="sec-in"><div class="sec-head"><div><span class="num">08</span><h2>Soft Drinks</h2></div><span class="cnt">5 أصناف</span></div><ul class="items dense"><li class="item compact" data-k="عصير "><div class="thumb"><img src="assets/d101.webp" alt="عصير" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>عصير</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item compact" data-k="بيج كولا "><div class="thumb"><img src="assets/d102.webp" alt="بيج كولا" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بيج كولا</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item compact" data-k="بيج كولا لتر "><div class="thumb"><img src="assets/d103.webp" alt="بيج كولا لتر" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>بيج كولا لتر</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item compact" data-k="مياة صغيرة "><div class="thumb"><img src="assets/d104.webp" alt="مياة صغيرة" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>مياة صغيرة</h3><span class="lead"></span><span class="price">15<i>ج.م</i></span></div></div></li><li class="item compact" data-k="V Cola "><div class="thumb"><img src="assets/d105.webp" alt="V Cola" width="160" height="160" loading="lazy" decoding="async"></div><div class="ibody"><div class="irow"><h3>V Cola</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li></ul></div></section>
-<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
-</main>
-
-<footer class="foot" id="order">
-  <div class="foot-in">
-    <h2>اطلب من الفرع</h2>
-    <p class="sub">الطلب والاستفسار على رقم الفرع مباشرة.</p>
-    <div class="branches"><a class="branch" href="tel:+201106541777" target="_blank" rel="noopener"><span class="b-name">فرع الإسكندرية — الإقبال</span><span class="b-addr">الإقبال، الإسكندرية</span><span class="b-cta">اطلب على واتساب <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
-    <p class="note">الأسعار والأصناف منقولة كما هي من منيو بازوكا على موقع الطلب الرسمي للفرع. الصور من صور المطعم نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المطعم.</p>
-  </div>
-</footer>
-
-<div class="orderbar">
-  <span class="lbl">اتصل بالفرع</span>
-  <a href="tel:+201106541777" target="_blank" rel="noopener">الإسكندرية — الإقبال</a>
 </div>
+
+<!-- Cart sheet -->
+<div id="cartDrawer" class="overlay hidden" onclick="closeModalOnBackdrop(event,'cartDrawer')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="sheet-head">
+      <div>
+        <h3 id="cartTitle">مراجعة الطلب</h3>
+        <p id="cartOrderTypeSubtitle"></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="link-danger" onclick="clearCart()">مسح الكل</button>
+        <button class="round" onclick="closeCartDrawer()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+
+    <div class="sheet-scroll pad">
+      <div id="cartItemsList"></div>
+
+      <div class="panel">
+        <h4>بيانات الطلب</h4>
+        <div class="field">
+          <label for="customerNameInput">الاسم (اختياري)</label>
+          <input id="customerNameInput" type="text" placeholder="اكتب اسمك">
+        </div>
+        <div id="deliveryAddressBox" class="field hidden">
+          <label for="deliveryAddressInput">العنوان ورقم الموبايل</label>
+          <input id="deliveryAddressInput" type="text" placeholder="العنوان بالتفصيل ورقم للتواصل">
+        </div>
+        <div class="field">
+          <label for="generalOrderNote">ملاحظات على الطلب (اختياري)</label>
+          <input id="generalOrderNote" type="text" placeholder="مثال: استعجال الطلب">
+        </div>
+      </div>
+
+      <div class="sum">
+        <div><span>المجموع</span><span><span id="summarySubtotal">0</span> ج.م</span></div>
+        <div><span>الخدمة والضريبة</span><span>مشمولة</span></div>
+        <div class="grand"><span>الإجمالي</span><span><span id="summaryGrandTotal">0</span> ج.م</span></div>
+      </div>
+    </div>
+
+    <div class="sheet-foot stack">
+      <button class="btn btn-wa btn-block" onclick="submitOrderToWhatsApp(false)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>إرسال الطلب على واتساب</span>
+      </button>
+      <button class="btn btn-line btn-block" onclick="submitOrderToWhatsApp(true)">معاينة الرسالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message preview -->
+<div id="previewModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'previewModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="sheet-head">
+      <h3 id="previewTitle">معاينة الرسالة</h3>
+      <button class="round" onclick="closePreview()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-scroll pad">
+      <div class="preview" id="whatsappMessagePreviewText"></div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <button class="btn btn-line" style="flex:none" onclick="copyPreviewMessage()">نسخ</button>
+        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()">فتح واتساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastNotification" class="toast hidden" role="status"><span id="toastText"></span></div>
 
 <script>
-document.body.classList.add('js');
-const topbar=document.getElementById('topbar');
-const hero=document.querySelector('.hero');
-const chips=[...document.querySelectorAll('.chip')];
-const secs=[...document.querySelectorAll('.sec')];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* =========================================================================
+   قالب منيو أوردر — عدّل SITE والمنيو بس، والباقي بيشتغل لوحده.
+   السطور اللي لازم تتغير لكل مطعم:
+     1) SITE: الاسم، الوصف، المواعيد، رقم الواتساب (دولي بدون +)، ملاحظة الأسعار، الفوتر.
+     2) MENU_ITEMS: الأصناف (name / category / price / desc / image / sizes / addons).
+     3) CATEGORIES: الأقسام.
+   رقم واتساب فاضي = زرار الإرسال بيقف ويقول إن الرقم مش متظبط (مافيش أوردر بيروح لمكان غلط).
+   ========================================================================= */
 
-function onScroll(){
-  const past=window.scrollY>hero.offsetHeight-90;
-  topbar.classList.toggle('on',past);
+const SITE = {
+  "brand": "بازوكا",
+  "tagline": "ساندوتشات ووجبات سريعة — الإقبال، الإسكندرية",
+  "hours": "الطلب على واتساب",
+  "whatsapp": "201106541777",
+  "currency": "ج.م",
+  "tables": [
+    "ترابيزة 1",
+    "ترابيزة 2",
+    "ترابيزة 3",
+    "ترابيزة 4"
+  ],
+  "delivery": true,
+  "notice": {
+    "label": "مصدر الأسعار",
+    "title": "الأسعار من منيو المطعم المنشور",
+    "text": "الأسعار والأصناف منقولة من منيو بازوكا المنشور على https://bazookaegy.com/، والصور من صور المطعم نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المطعم."
+  },
+  "footer": {
+    "title": "بازوكا — الإسكندرية",
+    "line": "الأسعار من منيو بازوكا المنشور على موقعه. الطلب على واتساب.",
+    "credit": "الصفحة دي مش تابعة للمطعم. الأسعار والأصناف من المنشور بتاعه."
+  }
+};
+
+const CAFE_WHATSAPP_NUMBER = SITE.whatsapp;   // محتاجه buildWhatsAppMessage
+const CAFE_NAME = SITE.brand;
+
+const CATEGORIES = [
+  { id: 'all', name: 'الكل' },
+  { id: 'c0', name: "offers" },
+  { id: 'c1', name: "Chicken Sandwich" },
+  { id: 'c2', name: "Beef Sandwich" },
+  { id: 'c3', name: "Family Meal" },
+  { id: 'c4', name: "Meals" },
+  { id: 'c5', name: "Extras" },
+  { id: 'c6', name: "Appetizers" },
+  { id: 'c7', name: "Soft Drinks" }
+];
+
+const img = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop`;
+
+/* مثال بسيط: صنفين. انسخ الشكل ده لكل صنف في منيو المطعم. */
+const MENU_ITEMS = [{"id": 1, "name": "7 قطع بنص السعر - 320 جنيه بس", "category": "c0", "popular": false, "badge": "", "price": 320, "desc": "7 قطع فرايد تشيكن بدون أجنحة + 2 عيش قرمشة ووفر", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1779620015185530.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 2, "name": "وزير السعادة — 250 جنيه", "category": "c0", "popular": false, "badge": "", "price": 250, "desc": "2 ساندوتش سنجل من اختيارك (تشيكن أو بيف) + 2 شيبسي", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1788540049322138.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 3, "name": "كبير القرمشه", "category": "c0", "popular": false, "badge": "", "price": 480, "desc": "10 قطع فرايد تشيكن بدون أجنحة + 3 عيش قرمشة تكفي اللمة كلها بنص السعر!", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1776593428202336.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 4, "name": "كبير الصيف — 430 جنيه", "category": "c0", "popular": false, "badge": "", "price": 430, "desc": "4 ساندوتشات من اختيارك اطلبها واستمتع وجبة تجمع الكل!", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1766307402174605.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 5, "name": "راب السعاده", "category": "c0", "popular": false, "badge": "", "price": 330, "desc": "4 ساندوتشات راب ( 2 تشكن + 1 برجر + 1 مسحب ).", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_178143179540184.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 6, "name": "دبل القرمشة", "category": "c0", "popular": false, "badge": "", "price": 390, "desc": "6قطع بروست+2كول سلو+2خبز+2ارز وسط بسمتي", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1770212836488160.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 7, "name": "رجة السعادة", "category": "c0", "popular": false, "badge": "", "price": 119, "desc": "3قطع استريبس متقطعه +خص وصوص مختار (صوص تشيلي حار +هالبينو او صوص ديناميت حار او صوص بازوكا عادي)", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1785948382718818.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 8, "name": "فلاش ميكس ميكس يشبعك الأكثر طلبًا", "category": "c0", "popular": false, "badge": "", "price": 310, "desc": "3قطع فرايد تشكين + ساندوتش سنجل او ساندوتش راب + كول سلو + فرايز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1762172492979461.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 9, "name": "فاير سوبريم كومبو", "category": "c0", "popular": false, "badge": "", "price": 165, "desc": "(ساندوتش زنجر سوبر سوبريم +كومبو (فرايز +مشروب", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738172773651671.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 10, "name": "كومبو سنجل عرض بسعر ساندوتش", "category": "c0", "popular": false, "badge": "", "price": 170, "desc": "ساندوتش بيف او تشيكن سنجل+كومبو(فرايز+مشروب)", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738172270374828.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 11, "name": "بوم بوكس سنجل", "category": "c0", "popular": false, "badge": "", "price": 175, "desc": "قطعه دجاج + ساندوتش برجر تشكن او بيف +كول سلو وسط +مشروب+ ارز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_173817197598681.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 12, "name": "هرمون السعادة", "category": "c0", "popular": false, "badge": "", "price": 165, "desc": "2قطعتين دجاج + ارز + كول سلو وسط + قطعة خبز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_174862714180952.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 13, "name": "كومبو سوبر كرانشي", "category": "c0", "popular": false, "badge": "", "price": 220, "desc": "ساندوتش + فرايز + مشروب", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738170959173455.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 14, "name": "شير كومبو سنجل", "category": "c0", "popular": false, "badge": "", "price": 200, "desc": "ساندوتش تشكن او بيف + ساندوتش برجر تشكن او بيف + فرايز وسط + مشروب", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738169591504954.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 15, "name": "كومبو دبل", "category": "c0", "popular": false, "badge": "", "price": 250, "desc": "ساندوتش دبل تشكن او بيف + فرايز وسط + مشروب", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738169246482969.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 16, "name": "ملوك السعادة 1 (4قطع)", "category": "c0", "popular": false, "badge": "", "price": 285, "desc": "4قطع دجاج +ارز +كول سلو وسط +قطعة خبز+ مشروب", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738168951981057.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 17, "name": "دويتو 2(6 قطع )", "category": "c0", "popular": false, "badge": "", "price": 340, "desc": "6قطع دجاج + 2خبز+2كلوسلو", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738407181445661.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 18, "name": "بوكس فلاش السعادة... يشبع فردين", "category": "c0", "popular": false, "badge": "", "price": 280, "desc": "2ساندوتش سنجل تشيكن اوبرجر+2فرايز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1758729015344935.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 19, "name": "فلاش القرمشة خصم 50% ⏳ لفترة محدودة", "category": "c0", "popular": false, "badge": "", "price": 190, "desc": "3 قطع +خبز+ كول سلو", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_17694372552467.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 20, "name": "فلاش السيطرة", "category": "c0", "popular": false, "badge": "", "price": 210, "desc": "3قطع دجاج +ارز +كول سلو وسط +قطعة خبز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1775056755814636.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 21, "name": "تشيكن باربيكيو", "category": "c1", "popular": false, "badge": "", "price": 160, "desc": "صدور الدجاج الكرسبي بصوص البربيكيو ، صوص الجبنه السايحه خس ، طماطم ، خيار مخلل ،حلقات بصل مقليه", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738168187193737.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 22, "name": "تشيكن رانش", "category": "c1", "popular": false, "badge": "", "price": 160, "desc": "صدور الدجاج الكرسبي، صوص رانش، موتزاريلا استكس ، خس ، خيار مخلل", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738169113800016.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 23, "name": "تشيكن تركي", "category": "c1", "popular": false, "badge": "", "price": 160, "desc": "صدور الدجاج الكرسبي تركي مدخن صوص الجبنه السايحه حلقات بصل خس ، طماطم ، خيار مخلل ، مايونيز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738169888523965.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 24, "name": "هالبينو تشيكن كرسبى", "category": "c1", "popular": false, "badge": "", "price": 160, "desc": "صدور الدجاج الكرسبي الحاره+هالوبينو+صوص الجبنه الشيدر+صوص تشيلي+خس+طماطم", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738575486518206.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 25, "name": "بازوكا تشكين فاير", "category": "c1", "popular": false, "badge": "", "price": 210, "desc": "دجاج زنجر حار + صوص مايونيز حار + خس + طماطم + صوص جبنة شيدر", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738575903624040.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 26, "name": "تشيكن برجر", "category": "c1", "popular": false, "badge": "", "price": 80, "desc": "تشكن برجر+صوص بازوكا+خس", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738171934559242.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 27, "name": "كرانشي تشكن راب", "category": "c1", "popular": false, "badge": "", "price": 110, "desc": "قطعتين من شرائح الدجاج (عادي + حار) مايونيز بالفلفل + خس + طماطم", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738576125235005.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 28, "name": "بيج فاير بازوكا", "category": "c1", "popular": false, "badge": "", "price": 210, "desc": "3قطع استريبس سبايسي .شريحة جبنه.تركي مدخن.فلفل هالبينو.صوص تشيلي .خس .طماطم", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738838922277693.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 29, "name": "بازوكا سوبر كرانشى", "category": "c1", "popular": false, "badge": "", "price": 210, "desc": "3 قطع دجاج ستريبس عادي +شريحه جبنه+تركي مدخن+مايونيز عادي+خس+طماطم+خيار مخلل", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1745150518707064.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 30, "name": "فاير سوبر بازوكا", "category": "c1", "popular": false, "badge": "", "price": 150, "desc": "قطعة دجاج حار + تركي مدخن + شريحة جبن امريكي + صوص تشيلي حار + خس + طماطم", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1745152157559374.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 31, "name": "دبل راب تشيكن", "category": "c1", "popular": false, "badge": "", "price": 195, "desc": "خبز تورتيلا + قطعتين فيليه + لحم رومي مدخن + صوص بيبر مايونيز + خس + طماطم + شريحة جبن", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_174292265288940.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 32, "name": "راب مسحب", "category": "c1", "popular": false, "badge": "", "price": 110, "desc": "3 قطع مسحب(حار او عادي)+شريحه جبنه+خس+(صوص بيبر مايونيز عادي او صوص مايونيز حار)", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1744622197674733.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 33, "name": "كلاسيك سوبر بازوكا", "category": "c1", "popular": false, "badge": "", "price": 150, "desc": "قطعة دجاج عادي + تركي مدخن + شريحة جبن امريكي + صوص مايونيز عادي + خس + طماطم", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_174877572841797.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 34, "name": "فاهيتا راب", "category": "c1", "popular": false, "badge": "", "price": 110, "desc": "قطع دجاج صدور مشوي+بصل+فلفل الوان+صوص سويت شيلي+صوص باربكيو+صوص سان جورج+خبر التورتيلا", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1753016143281148.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 35, "name": "سنايبر برجر", "category": "c2", "popular": false, "badge": "", "price": 170, "desc": "برجر مشوي+صوص باربكيو+شريحه جبنه+خس+خيار+محلل+طماطم+2حلقات بصل مقلي", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738167975859300.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 36, "name": "اباتشى برجر", "category": "c2", "popular": false, "badge": "", "price": 170, "desc": "برجر لحم + اصابع الموتزاريلا + شريحة جبن + صوص مايونيز + خس + مخلل + طماطم + بصل طازج", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1787918423471886.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 37, "name": "بازوكا هالبينو", "category": "c2", "popular": false, "badge": "", "price": 170, "desc": "البرجر المشوي+هالبينو+تشيلي حار+شريحه جبنه+خس+طماطم+بصل فريش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738410793461362.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 38, "name": "بيج بازوكا برجر", "category": "c2", "popular": false, "badge": "", "price": 170, "desc": "برجر لحم + بصل فريش + شريحة جبن + خس + طماطم +خيار مخلل + صوص بازوكا المميز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738576244572386.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 39, "name": "كلاسيك برجر", "category": "c2", "popular": false, "badge": "", "price": 130, "desc": "قطعه برجر +خس+طماطم+خيار+مايونيز+جبنه شرائح+ بصل فريش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1770294851628672.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 40, "name": "بيف برجر", "category": "c2", "popular": false, "badge": "", "price": 85, "desc": "برجر بيف+جبنه +كاتشب +خيار", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738165561310277.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 41, "name": "راب برجر", "category": "c2", "popular": false, "badge": "", "price": 110, "desc": "برجر مشوي+صوص بازوكا المميز+شريحه جبنه+خس+طماطم+بصل فريش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738163281667472.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 42, "name": "دبل راب برجر", "category": "c2", "popular": false, "badge": "", "price": 200, "desc": "2قطعه من البرجر المشوي+صوص بازوكا المميز+خس+طماطم+شريحه جبنه+حلقات بصل مقلي+تورتيلا", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1742921727746479.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 43, "name": "وجبة بازوكا 6قطع", "category": "c3", "popular": false, "badge": "", "price": 505, "desc": "6 قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 2 كولسلو وسط + لتر مشروب + 3 خبز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738090693135007.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 44, "name": "وجبة بازوكا 9قطع", "category": "c3", "popular": false, "badge": "", "price": 719, "desc": "9قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 4 كولسلو وسط + لتر مشروب + 4 خبز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738411469735561.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 45, "name": "وجبة بازوكا 12قطع", "category": "c3", "popular": false, "badge": "", "price": 840, "desc": "12قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 4 كولسلو وسط + لتر مشروب + 6 خبز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738091261878739.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 46, "name": "وجبة بازوكا 15قطع", "category": "c3", "popular": false, "badge": "", "price": 940, "desc": "15قطع فرايد تشيكن بدون اجنحه+ بطاطس عائلية + 4 كولسلو وسط + لتر مشروب + 7 خبز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738091628972653.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 47, "name": "وجبة بازوكا 18قطع", "category": "c3", "popular": false, "badge": "", "price": 519, "desc": "18 قطع فرايد تشيكن بدون اجنحه + بطاطس عائلية + 4 سلطة كول سلو متوسطة + لتر مشروب + 9 خبز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1742985536230854.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 48, "name": "وجبة بازوكا12قطع مكس", "category": "c3", "popular": false, "badge": "", "price": 719, "desc": "6قطع فرايد تشيكن بدون اجنحه + 6قطع استربس+فاميلي فرايز+4كول سلو وسط+مشروب لتر+6خبز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738092890926986.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 49, "name": "وجبة التوفير12قطع", "category": "c3", "popular": false, "badge": "", "price": 690, "desc": "12 قطع فرايد تشيكن بدون اجنحه + 3عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738093326104414.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 50, "name": "وجبة التوفير15قطع", "category": "c3", "popular": false, "badge": "", "price": 790, "desc": "15قطع فرايد تشيكن بدون اجنحه + 3عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738093681857409.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 51, "name": "وجبة التوفير18قطع", "category": "c3", "popular": false, "badge": "", "price": 900, "desc": "18 قطع فرايد تشيكن بدون اجنحه + 3عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738093878897343.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 52, "name": "بازوكا جولدن سنايبر بوكس", "category": "c4", "popular": false, "badge": "", "price": 265, "desc": "3قطع فرايد تشيكن بدون اجنحه . باكيت فرايز . كلوسلو وسط . 1مشروب . خبز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738105691611996.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 53, "name": "بازوكا جولدن فاريتى لارج", "category": "c4", "popular": false, "badge": "", "price": 315, "desc": "3قطع فرايد تشيكن بدون اجنحه . 2 قطعه كرسبي ستربس . فرايز . كلوسلو وسط .مشروب . عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738105605220924.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 54, "name": "بازوكا جولدن لارج", "category": "c4", "popular": false, "badge": "", "price": 265, "desc": "2قطعه فرايد تشيكن بدون اجنحه . 2 قطعه كرسبي ستربس . فرايز . كلوسلو وسط .مشروب. عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738105457796577.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 55, "name": "بازوكا جولدن سناك بوكس", "category": "c4", "popular": false, "badge": "", "price": 185, "desc": "2 قطع فرايد تشيكن بدون اجنحه . باكيت فرايز . كلوسلو وسط . 1 مشروب . عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738105341884774.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 56, "name": "بازوكا جولدن بوكس", "category": "c4", "popular": false, "badge": "", "price": 315, "desc": "4 قطع فرايد تشيكن بدون اجنحه . باكيت فرايز . كلوسلو وسط . 1 مشروب. عيش.", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738105236248020.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 57, "name": "بازوكا كينج بوكس", "category": "c4", "popular": false, "badge": "", "price": 265, "desc": "ساندوتش سنجل,واحد قطعه دجاج يقدم مع بطاطس مقليه وكول سلو ومشروب", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738105165947347.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 58, "name": "بازوكا راب بوكس", "category": "c4", "popular": false, "badge": "", "price": 240, "desc": "ساندوتش راب سبايسي او اوريجنال+قطعه دجاج+كلو سلو وسط+فرايز وسط+1مشروب", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738105074540651.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 59, "name": "بازوكا اكستريم بوكس", "category": "c4", "popular": false, "badge": "", "price": 305, "desc": "3 قطع فرايد تشيكن بدون اجنحه + 1ريزو + سلطة كول سلو مديم + مشروب", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1743928248115632.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 60, "name": "وجبة مسحب 7قطع", "category": "c4", "popular": false, "badge": "", "price": 200, "desc": "7قطع تشيكن مسحب . 2صوص . 1عيش . فرايز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738104882703980.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 61, "name": "وجبة مسحب 10قطع", "category": "c4", "popular": false, "badge": "", "price": 235, "desc": "10قطع تشيكن مسحب . 2صوص . 2عيش . فرايز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738104766115433.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 62, "name": "وجبة مسحب 14قطع", "category": "c4", "popular": false, "badge": "", "price": 309, "desc": "14قطع تشيكن مسحب . 2صوص . 2عيش . فرايز", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738104687623358.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 63, "name": "بازوكا سناك بوكس", "category": "c4", "popular": false, "badge": "", "price": 145, "desc": "2 قطع فرايد تشيكن بدون اجنحه + فرايز + عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738104579502370.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 64, "name": "بازوكا سنايبر", "category": "c4", "popular": false, "badge": "", "price": 230, "desc": "3قطع فرايد تشيكن بدون اجنحه . فرايز . كلو سلو وسط . عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738104474961829.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 65, "name": "بازوكا كرسبي استربس", "category": "c4", "popular": false, "badge": "", "price": 165, "desc": "3قطعه كرسبي ستربس . فرايز . كلو سلو. عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738104302158513.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 66, "name": "بازوكا سوبركرسبي استربس", "category": "c4", "popular": false, "badge": "", "price": 255, "desc": "5قطعه كرسبي ستربس . فرايز . كلو سلو وسط . عيش", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738104072163156.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 67, "name": "وجبة اطفال", "category": "c4", "popular": false, "badge": "", "price": 155, "desc": "قطعة دجاج 2قطع استربس او 4قطع مسحب مع فرايز ومشروب ولعبة", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738103804397708.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 68, "name": "وجبة اطفال بدون لعبة", "category": "c4", "popular": false, "badge": "", "price": 125, "desc": "او ساندوتش تشيكن او قطعه مسحب او قطعه دجاج ساندوتش برجر مع فرايز ومشروب.", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738103653381098.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 69, "name": "ارز صغير", "category": "c5", "popular": false, "badge": "", "price": 55, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738101106541777.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 70, "name": "اضافة خبز", "category": "c5", "popular": false, "badge": "", "price": 8, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_173810096768402.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 71, "name": "اضافة تركى مدخن", "category": "c5", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738100899365799.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 72, "name": "اكسترا هالبينو", "category": "c5", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738100713830041.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 73, "name": "اكسترا شيلى", "category": "c5", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738100466468231.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 74, "name": "اكسترا باربيكيو", "category": "c5", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738100397829382.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 75, "name": "باكت شيدر", "category": "c5", "popular": false, "badge": "", "price": 20, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738578331223193.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 76, "name": "اكسترا رانش", "category": "c5", "popular": false, "badge": "", "price": 35, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738100098311973.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 77, "name": "اكسترا تايجر صوص اسبايسى", "category": "c5", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738100023841606.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 78, "name": "اكسترا سويت شيلى", "category": "c5", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738099718657280.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 79, "name": "صوص مسحب باربيكيو", "category": "c5", "popular": false, "badge": "", "price": 20, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738099589781380.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 80, "name": "صوص كوكتيل مسحب", "category": "c5", "popular": false, "badge": "", "price": 20, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_173809950299220.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 81, "name": "اكسترا كاتشب", "category": "c5", "popular": false, "badge": "", "price": 5, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738099342598218.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 82, "name": "اكسترا مايونيز", "category": "c5", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738099268412323.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 83, "name": "ارز بسمتى وسط", "category": "c5", "popular": false, "badge": "", "price": 50, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1753016286575573.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 84, "name": "ارز بسمتى كبير", "category": "c5", "popular": false, "badge": "", "price": 70, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1753016650573386.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 85, "name": "قنبلة تشيزي فرايز وسط", "category": "c6", "popular": false, "badge": "", "price": 95, "desc": "فرايز + صوص ( 3باكت جبنة او رانش او تشيلي )", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738098774861363.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 86, "name": "قنبلة هوت تشيكن فرايز وسط", "category": "c6", "popular": false, "badge": "", "price": 120, "desc": "150جرام فرايز + 2قطعه ستربس سبايسي + قطع هالبينو + 3باكت جبنه + صوص من اختيارك (باربكيو ,رانش ,تايجر )", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1753018192453981.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 87, "name": "قنبلة تشيزي فرايز هالبينو وسط", "category": "c6", "popular": false, "badge": "", "price": 100, "desc": "بطاطس + صوص(3باكت جبنة، رانش، أو تشيلي ) + قطع فلفل هالبينو", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738098463506157.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 88, "name": "موتزاريلا استيكس", "category": "c6", "popular": false, "badge": "", "price": 55, "desc": "3اصابع جبنه مقليه + صوص من اختيارك (باربيكيو صوص , كوكتيل صوص )", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738098338496995.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 89, "name": "جار جبنة", "category": "c6", "popular": false, "badge": "", "price": 120, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738098253693376.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 90, "name": "جار جبنة وسط", "category": "c6", "popular": false, "badge": "", "price": 70, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738098177275619.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 91, "name": "ريزو", "category": "c6", "popular": false, "badge": "", "price": 110, "desc": "ارز مع قطع استربس +صوص(باربكيواوتايجر)", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738098052328604.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 92, "name": "اضافة قطعة استربس", "category": "c6", "popular": false, "badge": "", "price": 65, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738097725911379.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 93, "name": "اضاقة قطعة دجاج", "category": "c6", "popular": false, "badge": "", "price": 85, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_173809765013100.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 94, "name": "اضافة قطعة فيلية", "category": "c6", "popular": false, "badge": "", "price": 85, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738097500692438.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 95, "name": "حلقات بصل", "category": "c6", "popular": false, "badge": "", "price": 40, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738097346596354.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 96, "name": "كومبو", "category": "c6", "popular": false, "badge": "", "price": 70, "desc": "فرايز + مشروب", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738575300422813.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 97, "name": "فرايز", "category": "c6", "popular": false, "badge": "", "price": 55, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738096813222359.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 98, "name": "فاميلى فرايز", "category": "c6", "popular": false, "badge": "", "price": 90, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738096644484984.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 99, "name": "سلطة كولسلو", "category": "c6", "popular": false, "badge": "", "price": 50, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738096526631782.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 100, "name": "ريزو مسحب", "category": "c6", "popular": false, "badge": "", "price": 110, "desc": "ارز + قطع مسحب +صوص باربيكيو (اورجينال ) او صوص تايجر (سبايسي )", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1753016834655042.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 101, "name": "قنبلة تشيزى فرايز", "category": "c6", "popular": false, "badge": "", "price": 110, "desc": "فرايز+ 4باكت شيدر,او صوص رانش,او مايونيز حار", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1739817669330494.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 102, "name": "قنبلة تشيزى فرايزهالبينو", "category": "c6", "popular": false, "badge": "", "price": 120, "desc": "فرايز+ 4باكت شيدر,او صوصو رانش,او مايونيز حار+هالبينو", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738095861765.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 103, "name": "قنبلة هوت تشيكن فرايز", "category": "c6", "popular": false, "badge": "", "price": 155, "desc": "250جرام فرايز + 2قطعه ستربس سبايسي + قطع هالبينو + 3باكت جبنه + صوص من اختيارك (باربكيو ,رانش ,تايجر )", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1739817781245784.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 104, "name": "كشري", "category": "c6", "popular": false, "badge": "", "price": 165, "desc": "أرز بسمتي+بخز توست+صوص جبنه شيدر+صوص(بازوكا او رانش او باربيكو او تايجر)+2قطعه استربس", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738095498337498.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 105, "name": "فتة", "category": "c6", "popular": false, "badge": "", "price": 180, "desc": "ارز بسمتي+(2قطعه تشيكن او5قطع مسحب او 3ستريبس)+ عيش توست+جبنه+ صوص من اختيارك", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738095298746516.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 106, "name": "كشرى وسط", "category": "c6", "popular": false, "badge": "", "price": 125, "desc": "ارز بسمتي + 2قطع ستربس+عيش توست +صوص شيدر + صوص من اختيارك (باربيكيو ,رانش ,بازوكا ,تايجر )", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1752915176755666.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 107, "name": "اضافة قطعة مسحب", "category": "c6", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1785767376532570.jpeg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 108, "name": "عصير", "category": "c7", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738101973964005.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 109, "name": "بيج كولا", "category": "c7", "popular": false, "badge": "", "price": 30, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738101392188597.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 110, "name": "بيج كولا لتر", "category": "c7", "popular": false, "badge": "", "price": 55, "desc": "", "image": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png", "hasSizes": false, "sizes": [], "addons": []}, {"id": 111, "name": "مياة صغيرة", "category": "c7", "popular": false, "badge": "", "price": 15, "desc": "", "image": "https://direct.bazookaegy.com/public/uploads/meals/s_1738101309792892.jpg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 112, "name": "V Cola", "category": "c7", "popular": false, "badge": "", "price": 35, "desc": "", "image": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png", "hasSizes": false, "sizes": [], "addons": []}];
+
+const COMBO = { key: 'none', id: 0, name: '', price: 0 };
+
+const state = {
+  selectedCategory: 'all', searchQuery: '', orderMode: 'table', tableNumber: 'ترابيزة 3',
+  cart: [], activeModalItem: null, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1
+};
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON_PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+
+
+/* ---------- تعبئة الصفحة من SITE ---------- */
+function renderSite() {
+  document.title = SITE.brand + ' — اطلب من الموبايل';
+  $('brandName').textContent = SITE.brand;
+  $('brandTagline').textContent = SITE.tagline;
+  $('brandHours').textContent = SITE.hours;
+
+  $('tableNumberSelect').innerHTML = (SITE.tables || []).map((t, i) =>
+    `<option${i === 0 ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  state.tableNumber = (SITE.tables && SITE.tables[0]) || '';
+
+  const n = SITE.notice || {};
+  const showNotice = !!(n.title || n.text);
+  $('noticeBox').classList.toggle('hidden', !showNotice);
+  $('noticeLabel').textContent = n.label || '';
+  $('noticeTitle').textContent = n.title || '';
+  $('noticeText').textContent = n.text || '';
+
+  const f = SITE.footer || {};
+  $('footerTitle').textContent = f.title || SITE.brand;
+  $('footerLine').textContent = f.line || '';
+  $('footerCredit').textContent = f.credit || '';
+  $('footerCredit').classList.toggle('hidden', !f.credit);
+
+  if (!SITE.delivery) {
+    $('modeDeliveryBtn').classList.add('hidden');
+    $('modeTableBtn').style.gridColumn = 'span 2';
+  }
 }
-onScroll();window.addEventListener('scroll',onScroll,{passive:true});
 
-// scroll spy
-if('IntersectionObserver' in window){
-  const spy=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(!e.isIntersecting)return;
-      const id=e.target.id;
-      chips.forEach(c=>{
-        const on=c.getAttribute('href')==='#'+id;
-        c.classList.toggle('active',on);
-        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
-          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
-      });
-    });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  secs.forEach(s=>spy.observe(s));
-}
+document.addEventListener('DOMContentLoaded', renderSite);
 
-// search
-const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
-document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
-document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
-function filter(t){
-  t=t.trim();
-  let hits=0;
-  secs.forEach(s=>{
-    let n=0;
-    s.querySelectorAll('.item').forEach(it=>{
-      const hit=!t||it.dataset.k.includes(t);
-      it.style.display=hit?'':'none';
-      if(hit)n++;
-    });
-    s.style.display=n?'':'none';
-    hits+=n;
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategories(); renderMenu(); updateCartUI();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  ['previewModal', 'cartDrawer', 'itemModal'].some(id => {
+    if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); syncLock(); return true; }
   });
-  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
-  empty.classList.toggle('on',t&&hits===0);
+});
+
+function syncLock() {
+  const open = ['itemModal', 'cartDrawer', 'previewModal'].some(id => !$(id).classList.contains('hidden'));
+  document.documentElement.classList.toggle('lock', open);
 }
-q.addEventListener('input',e=>filter(e.target.value));
+
+/* ---------- order mode ---------- */
+function setOrderMode(mode) {
+  state.orderMode = mode;
+  const isTable = mode === 'table';
+  $('modeTableBtn').setAttribute('aria-checked', isTable);
+  $('modeDeliveryBtn').setAttribute('aria-checked', !isTable);
+  $('tableSelectorBox').classList.toggle('hidden', !isTable);
+  $('deliveryHintBox').classList.toggle('hidden', isTable);
+}
+function updateTableNumber(val) { state.tableNumber = val; showToast(`تم اختيار ${val}`); }
+
+/* ---------- categories / search ---------- */
+function renderCategories() {
+  $('categoryTabs').innerHTML = CATEGORIES.map(c =>
+    `<button class="tab" role="tab" aria-selected="${state.selectedCategory === c.id}" onclick="selectCategory('${c.id}')">${c.name}</button>`
+  ).join('');
+}
+function selectCategory(id) { state.selectedCategory = id; renderCategories(); renderMenu(); }
+function handleSearch(val) {
+  state.searchQuery = val.trim();
+  $('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+  renderMenu();
+}
+function clearSearch() { $('searchInput').value = ''; handleSearch(''); }
+function resetFilters() { clearSearch(); selectCategory('all'); }
+
+/* ---------- menu ---------- */
+function renderMenu() {
+  const filtered = MENU_ITEMS.filter(item => {
+    const inCat = state.selectedCategory === 'all' ? true
+      : state.selectedCategory === 'popular' ? item.popular
+      : item.category === state.selectedCategory;
+    const q = state.searchQuery;
+    return inCat && (!q || item.name.includes(q) || item.desc.includes(q));
+  });
+
+  const cat = CATEGORIES.find(c => c.id === state.selectedCategory);
+  $('currentCategoryTitle').textContent = state.searchQuery ? `نتائج البحث عن "${state.searchQuery}"` : (cat ? cat.name : 'كل الأصناف');
+  $('itemsCountLabel').textContent = `${filtered.length} صنف`;
+
+  const empty = filtered.length === 0;
+  $('emptyState').classList.toggle('hidden', !empty);
+  $('menuContainer').innerHTML = empty ? '' : filtered.map(item => {
+    const qty = state.cart.filter(c => c.itemId === item.id).reduce((s, c) => s + c.qty, 0);
+    const control = qty > 0
+      ? `<div class="stepper">
+           <button class="round" onclick="quickDecreaseItem(${item.id})" aria-label="تقليل">${ICON_MINUS}</button>
+           <span class="n">${qty}</span>
+           <button class="round fill" onclick="openItemModal(${item.id})" aria-label="زيادة">${ICON_PLUS}</button>
+         </div>`
+      : `<button class="round fill" onclick="quickAddSimple(${item.id})" aria-label="أضف ${esc(item.name)}">${ICON_PLUS}</button>`;
+    return `
+      <li class="item">
+        <div class="item-body">
+          <button class="item-name" onclick="openItemModal(${item.id})">${esc(item.name)}</button>
+          ${item.badge ? `<span class="item-tag">${esc(item.badge)}</span>` : ''}
+          <p class="item-desc">${esc(item.desc)}</p>
+          <div class="item-foot">
+            <span class="item-price">${fmt(item.price)}<small>ج.م</small></span>
+            ${control}
+          </div>
+        </div>
+        <button class="thumb" onclick="openItemModal(${item.id})" aria-label="تفاصيل ${esc(item.name)}" tabindex="-1">
+          <img src="${item.image}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(item.name).charAt(0)}'))">
+        </button>
+      </li>`;
+  }).join('');
+}
+
+function addToCart(entry) {
+  const i = state.cart.findIndex(c => c.cartKey === entry.cartKey);
+  if (i > -1) state.cart[i].qty += entry.qty; else state.cart.push(entry);
+}
+function refresh() { renderMenu(); updateCartUI(); }
+
+function quickAddCombo() {
+  addToCart({ cartKey: COMBO.key, itemId: COMBO.id, name: COMBO.name, unitPrice: COMBO.price, qty: 1, sizeName: '', addonsNames: [], note: '' });
+  refresh(); showToast('تمت إضافة عرض اليوم');
+}
+function quickAddSimple(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  const size = item.hasSizes && item.sizes.length ? item.sizes[0] : null;
+  const sizeName = size ? size.name : '';
+  addToCart({ cartKey: `${item.id}_${sizeName}__`, itemId: item.id, name: item.name,
+    unitPrice: item.price + (size ? size.extraPrice : 0), qty: 1, sizeName, addonsNames: [], note: '' });
+  refresh(); showToast(`تمت إضافة ${item.name}`);
+}
+function quickDecreaseItem(itemId) {
+  for (let i = state.cart.length - 1; i >= 0; i--) {
+    if (state.cart[i].itemId === itemId) {
+      if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1);
+      break;
+    }
+  }
+  refresh();
+}
+
+/* ---------- item sheet ---------- */
+function openItemModal(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  Object.assign(state, { activeModalItem: item, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1 });
+
+  $('modalCover').innerHTML = `
+    <img src="${item.image}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'${esc(item.name).charAt(0)}'}))">
+    <button class="close" onclick="closeItemModal()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+
+  $('modalItemName').textContent = item.name;
+  $('modalItemDesc').textContent = item.desc;
+  $('modalBasePrice').textContent = fmt(item.price);
+  $('modalItemNote').value = '';
+  $('modalQtyValue').textContent = '1';
+
+  const hasSizes = item.hasSizes && item.sizes.length > 0;
+  $('modalSizesSection').classList.toggle('hidden', !hasSizes);
+  if (hasSizes) renderModalSizes();
+
+  const hasAddons = item.addons && item.addons.length > 0;
+  $('modalAddonsSection').classList.toggle('hidden', !hasAddons);
+  if (hasAddons) renderModalAddons();
+
+  updateModalButtonPrice();
+  $('itemModal').classList.remove('hidden'); syncLock();
+}
+
+function priceLabel(n, zeroText) {
+  if (n === 0) return zeroText;
+  return n > 0 ? `+${fmt(n)} ج.م` : `−${fmt(Math.abs(n))} ج.م`;
+}
+function renderModalSizes() {
+  const item = state.activeModalItem;
+  $('modalSizesContainer').innerHTML = item.sizes.map((s, i) => `
+    <label class="opt radio">
+      <input type="radio" name="size" ${i === state.modalSelectedSizeIndex ? 'checked' : ''} onchange="selectModalSize(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(s.name)}</span>
+      <span class="pr">${priceLabel(s.extraPrice, '')}</span>
+    </label>`).join('');
+}
+function selectModalSize(i) { state.modalSelectedSizeIndex = i; updateModalButtonPrice(); }
+
+function renderModalAddons() {
+  const item = state.activeModalItem;
+  $('modalAddonsContainer').innerHTML = item.addons.map((a, i) => `
+    <label class="opt check">
+      <input type="checkbox" onchange="toggleModalAddon(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(a.name)}</span>
+      <span class="pr">${priceLabel(a.price, 'مجاناً')}</span>
+    </label>`).join('');
+}
+function toggleModalAddon(i) {
+  const p = state.modalSelectedAddons.indexOf(i);
+  if (p > -1) state.modalSelectedAddons.splice(p, 1); else state.modalSelectedAddons.push(i);
+  updateModalButtonPrice();
+}
+function changeModalQty(d) {
+  state.modalQty = Math.max(1, state.modalQty + d);
+  $('modalQtyValue').textContent = state.modalQty;
+  updateModalButtonPrice();
+}
+function calculateModalUnitPrice() {
+  const item = state.activeModalItem; if (!item) return 0;
+  let unit = item.price;
+  if (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) unit += item.sizes[state.modalSelectedSizeIndex].extraPrice;
+  state.modalSelectedAddons.forEach(i => { if (item.addons[i]) unit += item.addons[i].price; });
+  return unit;
+}
+function updateModalButtonPrice() { $('modalTotalBtnPrice').textContent = fmt(calculateModalUnitPrice() * state.modalQty); }
+
+function confirmAddItemToCart() {
+  const item = state.activeModalItem; if (!item) return;
+  const sizeName = (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) ? item.sizes[state.modalSelectedSizeIndex].name : '';
+  const addonsNames = state.modalSelectedAddons.map(i => item.addons[i].name);
+  const note = $('modalItemNote').value.trim();
+  addToCart({ cartKey: `${item.id}_${sizeName}_${addonsNames.join(',')}_${note}`, itemId: item.id, name: item.name,
+    unitPrice: calculateModalUnitPrice(), qty: state.modalQty, sizeName, addonsNames, note });
+  const q = state.modalQty;
+  closeItemModal(); refresh();
+  showToast(`تمت إضافة ${q} × ${item.name}`);
+}
+function closeItemModal() { $('itemModal').classList.add('hidden'); syncLock(); }
+
+/* ---------- cart ---------- */
+function updateCartUI() {
+  const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+  const total = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  $('floatingCartBar').classList.toggle('hidden', qty === 0);
+  $('cartBadgeCount').textContent = qty;
+  $('cartBarTotal').textContent = fmt(total);
+}
+function openCartDrawer() {
+  if (!state.cart.length) return;
+  const isTable = state.orderMode === 'table';
+  $('cartOrderTypeSubtitle').textContent = isTable ? `داخل المطعم، ${state.tableNumber}` : 'توصيل / تيك أواي';
+  $('deliveryAddressBox').classList.toggle('hidden', isTable);
+  renderCartItems();
+  $('cartDrawer').classList.remove('hidden'); syncLock();
+}
+function closeCartDrawer() { $('cartDrawer').classList.add('hidden'); syncLock(); }
+
+function renderCartItems() {
+  let subtotal = 0;
+  $('cartItemsList').innerHTML = state.cart.map((it, idx) => {
+    const t = it.unitPrice * it.qty; subtotal += t;
+    const det = [];
+    if (it.sizeName) det.push(`الحجم: ${esc(it.sizeName)}`);
+    if (it.addonsNames.length) det.push(`إضافات: ${it.addonsNames.map(esc).join('، ')}`);
+    if (it.note) det.push(`ملاحظة: ${esc(it.note)}`);
+    return `
+      <div class="line">
+        <div class="info">
+          <h4>${esc(it.name)}</h4>
+          ${det.length ? `<p class="det">${det.join(' | ')}</p>` : ''}
+          <p class="tot">${fmt(t)} ج.م</p>
+        </div>
+        <div class="stepper">
+          <button class="round" onclick="updateCartItemQty(${idx},-1)" aria-label="تقليل">${ICON_MINUS}</button>
+          <span class="n">${it.qty}</span>
+          <button class="round fill" onclick="updateCartItemQty(${idx},1)" aria-label="زيادة">${ICON_PLUS}</button>
+        </div>
+      </div>`;
+  }).join('');
+  $('summarySubtotal').textContent = fmt(subtotal);
+  $('summaryGrandTotal').textContent = fmt(subtotal);
+}
+function updateCartItemQty(i, d) {
+  state.cart[i].qty += d;
+  if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
+  refresh();
+  if (!state.cart.length) closeCartDrawer(); else renderCartItems();
+}
+function clearCart() { state.cart = []; refresh(); closeCartDrawer(); showToast('تم مسح السلة'); }
+
+/* ---------- WhatsApp ---------- */
+function buildWhatsAppMessage() {
+  const name = $('customerNameInput').value.trim();
+  const address = $('deliveryAddressInput').value.trim();
+  const note = $('generalOrderNote').value.trim();
+  const sep = '----------------';
+  let total = 0;
+  const L = [`*طلب جديد - ${CAFE_NAME}*`, sep];
+
+  if (state.orderMode === 'table') {
+    L.push(`نوع الطلب: داخل المطعم (${state.tableNumber})`);
+  } else {
+    L.push('نوع الطلب: توصيل / تيك أواي');
+    if (address) L.push(`العنوان / الموبايل: ${address}`);
+  }
+  if (name) L.push(`الاسم: ${name}`);
+  L.push(sep, '*الأصناف:*');
+
+  state.cart.forEach((it, i) => {
+    const t = it.unitPrice * it.qty; total += t;
+    let s = `${i + 1}. ${it.name} (×${it.qty}) - ${fmt(t)} ج.م`;
+    if (it.sizeName) s += `\n   الحجم: ${it.sizeName}`;
+    if (it.addonsNames.length) s += `\n   إضافات: ${it.addonsNames.join('، ')}`;
+    if (it.note) s += `\n   ملاحظة: ${it.note}`;
+    L.push(s);
+  });
+
+  L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
+  if (SITE.notice && SITE.notice.title) L.push('', (SITE.notice.label ? SITE.notice.label + ': ' : '') + SITE.notice.title);
+  if (note) L.push(`ملاحظات: ${note}`);
+  return L.join('\n');
+}
+
+let lastGeneratedWhatsAppUrl = '';
+function submitOrderToWhatsApp(previewOnly) {
+  if (!CAFE_WHATSAPP_NUMBER) { showToast('رقم واتساب المطعم مش متظبط في الصفحة'); return; }
+  if (!previewOnly && state.orderMode === 'delivery' && !$('deliveryAddressInput').value.trim()) {
+    showToast('اكتب عنوان التوصيل أو رقم الموبايل');
+    $('deliveryAddressInput').focus();
+    return;
+  }
+  const msg = buildWhatsAppMessage();
+  lastGeneratedWhatsAppUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  if (previewOnly) {
+    $('whatsappMessagePreviewText').textContent = msg;
+    $('previewModal').classList.remove('hidden'); syncLock();
+  } else {
+    window.open(lastGeneratedWhatsAppUrl, '_blank');
+  }
+}
+function openRealWhatsApp() { if (lastGeneratedWhatsAppUrl) window.open(lastGeneratedWhatsAppUrl, '_blank'); }
+function closePreview() { $('previewModal').classList.add('hidden'); syncLock(); }
+function copyPreviewMessage() {
+  const text = $('whatsappMessagePreviewText').textContent;
+  const done = () => showToast('تم نسخ الطلب');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallbackCopy);
+  } else { fallbackCopy(); }
+  function fallbackCopy() {
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+  }
+}
+
+function closeModalOnBackdrop(e, id) {
+  if (e.target.id === id) { $(id).classList.add('hidden'); syncLock(); }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  $('toastText').textContent = msg;
+  $('toastNotification').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toastNotification').classList.add('hidden'), 2200);
+}
 </script>
 </body>
 </html>
