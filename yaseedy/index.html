@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4B2E1E">
-<meta name="description" content="Yaseedy Restaurant: منيو بالأصناف والأسعار، اطلب من الموبايل والأوردر بيوصل على واتساب.">
+<meta name="description" content="Yaseedy Restaurant: منيو بالأصناف والأسعار، اطلب من الموبايل والأوردر بيتبعت على واتساب.">
 <title>Yaseedy Restaurant — اطلب من الموبايل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -333,7 +333,7 @@ ul { list-style: none; }
 <div class="app">
 
   <header class="top">
-    <h1>Yaseedy Restaurant</h1>
+    <h1>مطعم Yaseedy Restaurant</h1>
     <p class="sub">مطعم · منيو Yaseedy Restaurant</p>
     <p class="hours">فاتح طول اليوم · الأوردر بيوصل على واتساب المطعم</p>
 
@@ -378,9 +378,11 @@ ul { list-style: none; }
       <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
     </div>
 
+  <section class="offer" aria-label="ملاحظة"><p class="offer-label">ملاحظة</p><h2>الأسعار منقولة من منيو Yaseedy Restaurant المنشور على yaseedy.foodics.online</h2><p class="price" style="font-size:13px;color:var(--ink-2);line-height:1.6">الصفحة دي مش تابعة للمطعم. الأصناف والأسعار منقولة من المنيو اللي المطعم نشره بنفسه، وقابلة للتغيير من المطعم في أي وقت.</p></section>
+
   </main>
 
-  <footer class="foot"><strong>Yaseedy Restaurant</strong> — <br>الطلب على واتساب 201070551382</footer>
+  <footer class="foot"><strong>Yaseedy Restaurant</strong> — <br>الطلب على واتساب 01070551382</footer>
 
   <div id="floatingCartBar" class="cartbar hidden">
     <button onclick="openCartDrawer()">
@@ -507,7 +509,7 @@ ul { list-style: none; }
 <script>
 /* رقم واتساب المطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
 const CAFE_WHATSAPP_NUMBER = "201070551382";
-const CAFE_NAME = "Yaseedy Restaurant";
+const CAFE_NAME = "مطعم Yaseedy Restaurant";
 
 const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "الافطار"}, {"id": "c2", "name": "فطير"}, {"id": "c3", "name": "مقبلات باردة"}, {"id": "c4", "name": "مقبلات ساخنة"}, {"id": "c5", "name": "السلطات الشرقية"}, {"id": "c6", "name": "الحساء"}, {"id": "c7", "name": "بلاديتزا"}, {"id": "c8", "name": "سندويشات"}, {"id": "c9", "name": "الاطباق الرئيسية"}, {"id": "c10", "name": "مشاوي"}, {"id": "c11", "name": "الارز"}, {"id": "c12", "name": "حلويات شرقية"}, {"id": "c13", "name": "مشروبات شرقية"}, {"id": "c14", "name": "كوكتيل"}, {"id": "c15", "name": "مشروبات ساخنة"}, {"id": "c16", "name": "القهوة المثلجة"}, {"id": "c17", "name": "ابريق سانجريا"}, {"id": "c18", "name": "المشروبات الباردة"}, {"id": "c19", "name": "سلاط غربي"}, {"id": "c20", "name": "مكرونة غربي"}, {"id": "c21", "name": "اطباق رئيسية غربية"}, {"id": "c22", "name": "EX FOOD"}, {"id": "c23", "name": "EX - beverge"}, {"id": "c24", "name": "Yaseedy offers"}];
 
@@ -804,7 +806,7 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار منقولة من منيو Yaseedy Restaurant المنشور على yaseedy.foodics.online، وقابلة للتغيير من المطعم.');
+  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4B2E1E">
-<meta name="description" content="حضرموت عنتر: منيو بالأصناف والأسعار، اطلب من الموبايل والأوردر بيوصل على الخط الساخن.">
+<meta name="description" content="حضرموت عنتر: منيو بالأصناف والأسعار، اطلب من الموبايل والأوردر بيتبعت على خط المطعم.">
 <title>حضرموت عنتر — اطلب من الموبايل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -333,9 +333,9 @@ ul { list-style: none; }
 <div class="app">
 
   <header class="top">
-    <h1>حضرموت عنتر</h1>
-    <p class="sub">المنيو الرسمي · أصالة الطعم الحضرمي</p>
-    <p class="hours">فاتح طول اليوم · الأوردر بيوصل على الخط الساخن المطعم</p>
+    <h1>مطعم حضرموت عنتر</h1>
+    <p class="sub">منيو منقول من منشور المطعم · أصالة الطعم الحضرمي</p>
+    <p class="hours">فاتح طول اليوم · الأوردر بيتبعت على خط المطعم</p>
 
     <div class="mode" role="radiogroup" aria-label="نوع الطلب">
       <button id="modeTableBtn" role="radio" aria-checked="true" onclick="setOrderMode('table')">داخل المطعم</button>
@@ -350,7 +350,7 @@ ul { list-style: none; }
         <option>ترابيزة 7</option><option>ترابيزة 8</option><option>ترابيزة VIP</option>
       </select>
     </div>
-    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيوصل على الخط الساخن المطعم.</p>
+    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيتبعت على خط المطعم.</p>
   </header>
 
   <div class="sticky">
@@ -378,9 +378,11 @@ ul { list-style: none; }
       <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
     </div>
 
+  <section class="offer" aria-label="ملاحظة"><p class="offer-label">ملاحظة</p><h2>الأسعار منقولة من منيو حضرموت عنتر المنشور على https://hadramout-antar.com/menu</h2><p class="price" style="font-size:13px;color:var(--ink-2);line-height:1.6">الصفحة دي مش تابعة للمطعم. الأصناف والأسعار منقولة من المنيو اللي المطعم نشره بنفسه، وقابلة للتغيير من المطعم في أي وقت.</p></section>
+
   </main>
 
-  <footer class="foot"><strong>حضرموت عنتر</strong> — القاهرة<br>الطلب على واتساب </footer>
+  <footer class="foot"><strong>حضرموت عنتر</strong> — القاهرة<br>الطلب على الخط الساخن 15280</footer>
 
   <div id="floatingCartBar" class="cartbar hidden">
     <button onclick="openCartDrawer()">
@@ -496,7 +498,7 @@ ul { list-style: none; }
     <div class="sheet-foot">
       <div class="add-row">
         <button class="btn btn-line" style="flex:none" onclick="copyPreviewMessage()">نسخ</button>
-        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()">فتح الخط الساخن</button>
+        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()">اتصل بالمطعم</button>
       </div>
     </div>
   </div>
@@ -505,9 +507,9 @@ ul { list-style: none; }
 <div id="toastNotification" class="toast hidden" role="status"><span id="toastText"></span></div>
 
 <script>
-/* رقم الخط الساخن المطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
+/* رقم الخط الساخن للمطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
 const CAFE_WHATSAPP_NUMBER = "15280";
-const CAFE_NAME = "حضرموت عنتر";
+const CAFE_NAME = "مطعم حضرموت عنتر";
 
 const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "المشويات ¼ كيلو فليتو مشوي"}, {"id": "c2", "name": "المشويات رغيف حواوشي"}, {"id": "c3", "name": "اللحوم نفر لحم سوبر + الأرز"}, {"id": "c4", "name": "مصنعات جاهزة وبرجر كفتة جاهزة"}, {"id": "c5", "name": "اللحوم نفر لحم إسبيشيال + الأرز"}, {"id": "c6", "name": "الطواجن طاجن ورق عنب بالإستيك"}, {"id": "c7", "name": "قطعيات اللحوم البقري دوش بقري"}, {"id": "c8", "name": "قطعيات اللحوم البقري عرق فلتو بالدسم"}, {"id": "c9", "name": "قطعيات اللحوم البقري موزة كندوز"}, {"id": "c10", "name": "المشويات ½ كيلو استيك مشوي"}];
 
@@ -804,7 +806,7 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار منقولة من منيو حضرموت عنتر المنشور على https://hadramout-antar.com/menu، وقابلة للتغيير من المطعم.');
+  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }

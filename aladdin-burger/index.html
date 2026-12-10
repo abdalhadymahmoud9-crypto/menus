@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4B2E1E">
-<meta name="description" content="Aladdin Burger: منيو بالأصناف والأسعار، اطلب من الموبايل والأوردر بيوصل على واتساب.">
+<meta name="description" content="Aladdin Burger: منيو بالأصناف والأسعار، اطلب من الموبايل والأوردر بيتبعت على واتساب.">
 <title>Aladdin Burger — اطلب من الموبايل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -333,7 +333,7 @@ ul { list-style: none; }
 <div class="app">
 
   <header class="top">
-    <h1>Aladdin Burger</h1>
+    <h1>مطعم Aladdin Burger</h1>
     <p class="sub">مطعم · منيو Aladdin Burger</p>
     <p class="hours">فاتح طول اليوم · الأوردر بيوصل على واتساب المطعم</p>
 
@@ -378,9 +378,11 @@ ul { list-style: none; }
       <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
     </div>
 
+  <section class="offer" aria-label="ملاحظة"><p class="offer-label">ملاحظة</p><h2>الأسعار منقولة من منيو Aladdin Burger المنشور على aladdin-burger.foodics.online</h2><p class="price" style="font-size:13px;color:var(--ink-2);line-height:1.6">الصفحة دي مش تابعة للمطعم. الأصناف والأسعار منقولة من المنيو اللي المطعم نشره بنفسه، وقابلة للتغيير من المطعم في أي وقت.</p></section>
+
   </main>
 
-  <footer class="foot"><strong>Aladdin Burger</strong> — <br>الطلب على واتساب 201284000023</footer>
+  <footer class="foot"><strong>Aladdin Burger</strong> — <br>الطلب على واتساب 01284000023</footer>
 
   <div id="floatingCartBar" class="cartbar hidden">
     <button onclick="openCartDrawer()">
@@ -507,7 +509,7 @@ ul { list-style: none; }
 <script>
 /* رقم واتساب المطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
 const CAFE_WHATSAPP_NUMBER = "201284000023";
-const CAFE_NAME = "Aladdin Burger";
+const CAFE_NAME = "مطعم Aladdin Burger";
 
 const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "برجر"}, {"id": "c2", "name": "وجبات"}, {"id": "c3", "name": "بايتس"}, {"id": "c4", "name": "راب"}, {"id": "c5", "name": "بطاطس وسلطات"}, {"id": "c6", "name": "مشروبات"}, {"id": "c7", "name": "الحلو"}, {"id": "c8", "name": "صوصات"}, {"id": "c9", "name": "الكومبو"}, {"id": "c10", "name": "اضافات"}, {"id": "c11", "name": "سوبر كومبو"}, {"id": "c12", "name": "عروض aladdin"}, {"id": "c13", "name": "منيو التوفير"}, {"id": "c14", "name": "عروض طنطا"}, {"id": "c15", "name": "عروض شهر 4"}, {"id": "c16", "name": "عروض التوفير"}];
 
@@ -804,7 +806,7 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار منقولة من منيو Aladdin Burger المنشور على aladdin-burger.foodics.online، وقابلة للتغيير من المطعم.');
+  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }
