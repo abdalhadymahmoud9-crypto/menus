@@ -333,7 +333,7 @@ ul { list-style: none; }
 <div class="app">
 
   <header class="top">
-    <h1>مطعم Ob - Laa -Di</h1>
+    <h1>Ob - Laa -Di</h1>
     <p class="sub">مطعم · منيو Ob - Laa -Di</p>
     <p class="hours">فاتح طول اليوم · الأوردر بيوصل على واتساب المطعم</p>
 
@@ -509,7 +509,7 @@ ul { list-style: none; }
 <script>
 /* رقم واتساب المطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
 const CAFE_WHATSAPP_NUMBER = "201050046437";
-const CAFE_NAME = "مطعم Ob - Laa -Di";
+const CAFE_NAME = "Ob - Laa -Di";
 
 const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "Breakfast Menu"}, {"id": "c2", "name": "Dishes"}, {"id": "c3", "name": "Croissant Selection"}, {"id": "c4", "name": "Healthy Breakfast"}, {"id": "c5", "name": "BURGER"}, {"id": "c6", "name": "Mini burger"}, {"id": "c7", "name": "Sandwiches"}, {"id": "c8", "name": "French Fries"}, {"id": "c9", "name": "PASTA"}, {"id": "c10", "name": "Salads"}];
 
@@ -806,7 +806,7 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
+  L.push('', 'ملاحظة: الأسعار منقولة من منيو Ob - Laa -Di المنشور على oblaadi.iaszone.com، وقابلة للتغيير من المطعم.');
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }

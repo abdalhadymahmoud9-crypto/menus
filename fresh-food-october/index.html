@@ -333,7 +333,7 @@ ul { list-style: none; }
 <div class="app">
 
   <header class="top">
-    <h1>مطعم Fresh Food</h1>
+    <h1>Fresh Food</h1>
     <p class="sub">لحوم ووجبات · منيو Fresh Food</p>
     <p class="hours">فاتح طول اليوم · الأوردر بيوصل على واتساب المطعم</p>
 
@@ -509,7 +509,7 @@ ul { list-style: none; }
 <script>
 /* رقم واتساب المطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
 const CAFE_WHATSAPP_NUMBER = "201208265074";
-const CAFE_NAME = "مطعم Fresh Food";
+const CAFE_NAME = "Fresh Food";
 
 const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "لحوم مجمدة"}, {"id": "c2", "name": "كبدة وسجق"}, {"id": "c3", "name": "منتجات بلدي"}, {"id": "c4", "name": "وجبات المشويات"}, {"id": "c5", "name": "فراخ متبلة"}, {"id": "c6", "name": "تجهيزات جاهزة"}, {"id": "c7", "name": "سمبوسك"}, {"id": "c8", "name": "وجبات الأسماك"}, {"id": "c9", "name": "سندوتشات الأسماك"}, {"id": "c10", "name": "طواجن المأكولات البحرية"}, {"id": "c11", "name": "محاشي"}, {"id": "c12", "name": "أطباق المأكولات البحرية"}, {"id": "c13", "name": "أطباق جانبية"}, {"id": "c14", "name": "سلطات"}, {"id": "c15", "name": "سندوتشات المشويات"}, {"id": "c16", "name": "عروض المشاوي"}, {"id": "c17", "name": "مشويات بالكيلو"}, {"id": "c18", "name": "مشويات"}];
 
@@ -806,7 +806,7 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
+  L.push('', 'ملاحظة: الأسعار منقولة من منيو Fresh Food المنشور على freshfood.iaszone.com، وقابلة للتغيير من المطعم.');
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }

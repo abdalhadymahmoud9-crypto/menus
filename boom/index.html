@@ -333,7 +333,7 @@ ul { list-style: none; }
 <div class="app">
 
   <header class="top">
-    <h1>مطعم BOOM</h1>
+    <h1>BOOM</h1>
     <p class="sub">مطعم · منيو BOOM</p>
     <p class="hours">فاتح طول اليوم · الأوردر بيوصل على واتساب المطعم</p>
 
@@ -509,7 +509,7 @@ ul { list-style: none; }
 <script>
 /* رقم واتساب المطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
 const CAFE_WHATSAPP_NUMBER = "201019293477";
-const CAFE_NAME = "مطعم BOOM";
+const CAFE_NAME = "BOOM";
 
 const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "الوافل"}, {"id": "c2", "name": "فريسكا"}, {"id": "c3", "name": "مولتين كيك"}, {"id": "c4", "name": "طواجن الوافل"}, {"id": "c5", "name": "بان كيك"}, {"id": "c6", "name": "دوناتس"}, {"id": "c7", "name": "زلابيه"}, {"id": "c8", "name": "صاروخ"}, {"id": "c9", "name": "بووم برجر لحمة"}, {"id": "c10", "name": "كريب"}, {"id": "c11", "name": "بيتزا"}, {"id": "c12", "name": "برجر جبنة"}, {"id": "c13", "name": "باكت بطاطس"}, {"id": "c14", "name": "رز بلبن"}, {"id": "c15", "name": "مشروبات"}];
 
@@ -806,7 +806,7 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
+  L.push('', 'ملاحظة: الأسعار منقولة من منيو BOOM المنشور على boom.iaszone.com، وقابلة للتغيير من المطعم.');
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }

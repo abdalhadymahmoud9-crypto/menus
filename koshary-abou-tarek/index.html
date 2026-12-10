@@ -333,7 +333,7 @@ ul { list-style: none; }
 <div class="app">
 
   <header class="top">
-    <h1>مطعم كشري أبو طارق</h1>
+    <h1>كشري أبو طارق</h1>
     <p class="sub">منيو منقول من منشور المطعم · مدرسة الكشري</p>
     <p class="hours">فاتح طول اليوم · الأوردر بيتبعت على خط المطعم</p>
 
@@ -509,7 +509,7 @@ ul { list-style: none; }
 <script>
 /* رقم الخط الساخن للمطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
 const CAFE_WHATSAPP_NUMBER = "16310";
-const CAFE_NAME = "مطعم كشري أبو طارق";
+const CAFE_NAME = "كشري أبو طارق";
 
 const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "الكشري"}, {"id": "c2", "name": "إضافات"}];
 
@@ -806,7 +806,7 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
+  L.push('', 'ملاحظة: الأسعار منقولة من منيو كشري أبو طارق المنشور على https://abu-tarek.com، وقابلة للتغيير من المطعم.');
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }

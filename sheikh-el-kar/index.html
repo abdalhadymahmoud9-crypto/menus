@@ -333,7 +333,7 @@ ul { list-style: none; }
 <div class="app">
 
   <header class="top">
-    <h1>مطعم شيخ الكار</h1>
+    <h1>شيخ الكار</h1>
     <p class="sub">منيو منقول من منشور المطعم · الشاورما السوري على أصولها</p>
     <p class="hours">فاتح طول اليوم · الأوردر بيوصل على واتساب المطعم</p>
 
@@ -509,7 +509,7 @@ ul { list-style: none; }
 <script>
 /* رقم واتساب المطعم بالصيغة الدولية بدون + (مثال: 201012345678) */
 const CAFE_WHATSAPP_NUMBER = "201579682458";
-const CAFE_NAME = "مطعم شيخ الكار";
+const CAFE_NAME = "شيخ الكار";
 
 const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "الصواني"}, {"id": "c2", "name": "الشاورما العائلية"}, {"id": "c3", "name": "الوجبات"}];
 
@@ -806,7 +806,7 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
+  L.push('', 'ملاحظة: الأسعار منقولة من منيو شيخ الكار المنشور على https://sheikhelkar.com، وقابلة للتغيير من المطعم.');
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }
