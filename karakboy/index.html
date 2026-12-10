@@ -246,6 +246,8 @@ ul { list-style: none; }
 .sheet-head p { font-size: 13px; color: var(--ink-2); }
 
 .cover { position: relative; height: 190px; background: var(--fill); }
+.cover.no-photo { height: auto; background: transparent; padding: 6px; display: flex; }
+.cover.no-photo .close { position: static; box-shadow: none; border: 1px solid var(--line); }
 .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cover .noimg { height: 100%; display: grid; place-items: center; font-size: 44px; font-weight: 600; color: var(--ink-2); }
 .cover .close {
@@ -693,9 +695,9 @@ function renderMenu() {
             ${control}
           </div>
         </div>
-        <button class="thumb" onclick="openItemModal(${item.id})" aria-label="تفاصيل ${esc(item.name)}" tabindex="-1">
-          <img src="${item.image}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(item.name).charAt(0)}'))">
-        </button>
+        ${item.image ? `<button class="thumb" onclick="openItemModal(${item.id})" aria-label="تفاصيل ${esc(item.name)}" tabindex="-1">
+          <img src="${item.image}" alt="" loading="lazy">
+        </button>` : ''}
       </li>`;
   }).join('');
 }
@@ -733,9 +735,9 @@ function openItemModal(itemId) {
   const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
   Object.assign(state, { activeModalItem: item, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1 });
 
-  $('modalCover').innerHTML = `
-    <img src="${item.image}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'${esc(item.name).charAt(0)}'}))">
-    <button class="close" onclick="closeItemModal()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  $('modalCover').classList.toggle('no-photo', !item.image);
+  const CLOSE_BTN = `<button class="close" onclick="closeItemModal()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  $('modalCover').innerHTML = (item.image ? `<img src="${item.image}" alt="">` : '') + CLOSE_BTN;
 
   $('modalItemName').textContent = item.name;
   $('modalItemDesc').textContent = item.desc;
