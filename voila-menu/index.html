@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  قالب منيو أوردر (نفس تصميم صفحة كافيه حمزاوي)
+  منيو أوردر — أسعار وأصناف من منيو المحل زي ما هو منشور
   - سلة + أحجام + إضافات + ملاحظات صنف
   - داخل المكان (اختيار ترابيزة) أو توصيل/تيك أواي
   - معاينة الرسالة ونسخها، والإرسال على واتساب المطعم
@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4B2E1E">
 <meta name="description" content="">
-<title id="pageTitle"></title>
+<title>ڤوالا — منيو الأصناف والأسعار</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -352,11 +352,13 @@ ul { list-style: none; }
     </div>
 
     <div id="tableSelectorBox" class="mode-extra">
-      <label for="tableNumberSelect">استلام</label>
+      <label for="tableNumberSelect">طريقة الاستلام</label>
       <select id="tableNumberSelect" class="select" onchange="updateTableNumber(this.value)"></select>
     </div>
-    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيوصل على واتساب الكافيه.</p>
+    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، وبعدها ابعت الطلب للمحل.</p>
   </header>
+  <div id="sourceNote" style="margin:10px 16px 0;padding:9px 12px;border-radius:14px;background:#F6F1E7;color:#6b6257;font-size:12px;line-height:1.65"><span>الأسعار والأصناف من منيو ڤوالا زي ما هي منشورة على موقعه.</span><span dir="ltr" style="display:block;margin:3px 0;font-weight:600;letter-spacing:.2px">voiladesserts.net</span><span>الصفحة دي معمولة بمعرفة عميل، ومش تابعة للمحل، والأسعار قابلة للتغيير منه.</span></div>
+
 
   <div class="sticky">
     <div class="search">
@@ -530,7 +532,7 @@ ul { list-style: none; }
    رقم واتساب فاضي = زرار الإرسال بيقف ويقول إن الرقم مش متظبط (مافيش أوردر بيروح لمكان غلط).
    ========================================================================= */
 
-const SITE = {"brand": "ڤوالا", "tagline": "حلويات وجاتو وشوكولاتة", "hours": "الطلب على واتساب", "whatsapp": "", "currency": "ج.م", "tables": ["استلام من الفرع", "دليفري"], "delivery": true, "notice": {"label": "", "title": "", "text": ""}, "footer": {"title": "ڤوالا — الطلب من موقع ڤوالا الرسمي.", "line": "الأسعار وأسماء الأصناف منقولة كما هي من منيو ڤوالا الرسمي على الإنترنت (ديسمبر ٢٠٢٦). الصور من صور ڤوالا نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المحل.", "credit": ""}};
+const SITE = {"brand": "ڤوالا", "tagline": "حلويات وجاتو وشوكولاتة", "hours": "الطلب على واتساب", "whatsapp": "", "currency": "ج.م", "tables": ["استلام من الفرع", "دليفري"], "delivery": true, "notice": {"label": "", "title": "", "text": ""}, "footer": {"title": "ڤوالا — الطلب من موقع ڤوالا.", "line": "الأسعار وأسماء الأصناف منقولة كما هي من منيو ڤوالا المنشور على voiladesserts.net (ديسمبر ٢٠٢٦). الصور من صور ڤوالا نفسه. الأسعار بالجنيه المصري وقابلة للتغيير من المحل. الصفحة دي معمولة بمعرفة عميل، ومش تابعة للمحل صاحب المنيو.", "credit": ""}};
 
 const CAFE_WHATSAPP_NUMBER = SITE.whatsapp;   // محتاجه buildWhatsAppMessage
 const CAFE_NAME = SITE.brand;
@@ -846,7 +848,7 @@ function buildWhatsAppMessage() {
   const L = [`*طلب جديد - ${CAFE_NAME}*`, sep];
 
   if (state.orderMode === 'table') {
-    L.push(`نوع الطلب: استلام من الفرع (${state.tableNumber})`);
+    L.push(`نوع الطلب: ${state.tableNumber || 'استلام من الفرع'}`);
   } else {
     L.push('نوع الطلب: توصيل / تيك أواي');
     if (address) L.push(`العنوان / الموبايل: ${address}`);
@@ -864,7 +866,7 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
+  if (SITE.notice && SITE.notice.text) L.push('', 'ملاحظة: ' + SITE.notice.text);
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }
