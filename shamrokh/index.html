@@ -931,7 +931,8 @@ function buildWhatsAppMessage() {
   });
 
   L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
-  L.push('', 'ملاحظة: الأسعار دي تقديرية من صفحة العرض لحد ما منيو المطعم الرسمي يوصلنا.');
+  const nt = SITE.notice || {};
+  if (nt.title || nt.text) L.push('', `ملاحظة: ${nt.title || nt.text}`);
   if (note) L.push(`ملاحظات: ${note}`);
   return L.join('\n');
 }
