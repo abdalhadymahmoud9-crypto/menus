@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<!--
+  قالب منيو أوردر
+  - سلة + أحجام + إضافات + ملاحظات صنف
+  - داخل المكان (اختيار ترابيزة) أو توصيل/تيك أواي
+  - معاينة الرسالة ونسخها، والإرسال على واتساب المطعم
+  طريقة الاستخدام: افتح الملف، عدّل SITE وCATEGORIES وMENU_ITEMS في الـscript،
+  وبعدين ارفعه كـ index.html في ريبو المطعم (GitHub Pages).
+-->
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4B2E1E">
+<meta name="description" content="TBS: منيو بالأصناف والأسعار، اطلب من الموبايل والأوردر بيوصل على واتساب TBS.">
+<title id="pageTitle"></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FBFAF7;
+  --ink: #26201B;
+  --ink-2: #6B635B;
+  --line: #E7E2DA;
+  --fill: #F2EEE8;
+  --brand: #4B2E1E;
+  --wa: #1F8F4C;
+  --danger: #B3261E;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: 130px; }
+html.lock { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: #E9E5DE;
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+.hidden { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--paper);
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Header ---------- */
+.top { padding: 28px 20px 20px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; }
+.top .sub { margin-top: 4px; color: var(--ink-2); }
+.top .hours { margin-top: 2px; color: var(--ink-2); font-size: 13px; }
+
+.mode {
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 20px; padding: 3px;
+  background: var(--fill); border-radius: var(--r-md);
+}
+.mode button {
+  padding: 9px 8px; border-radius: 9px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  transition: background .15s, color .15s;
+}
+.mode button[aria-checked="true"] {
+  background: #fff; color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(38,32,27,.12);
+}
+
+.mode-extra {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; font-size: 14px; color: var(--ink-2);
+}
+.select {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: var(--r-sm); padding: 7px 10px; font-size: 14px; font-weight: 500;
+}
+
+/* ---------- Sticky search + tabs ---------- */
+.sticky {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(251,250,247,.96);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.search { position: relative; padding: 12px 20px 4px; }
+.search input {
+  width: 100%; height: 42px;
+  border: 1px solid var(--line); background: #fff; border-radius: var(--r-md);
+  padding-inline: 40px 38px; font-size: 14px;
+}
+.search input::placeholder { color: #9A9188; }
+.search input:focus { outline: none; border-color: var(--brand); }
+.search .ico-search { position: absolute; inset-inline-start: 32px; top: 33px; transform: translateY(-50%); color: var(--ink-2); }
+.search .clear {
+  position: absolute; inset-inline-end: 24px; top: 33px; transform: translateY(-50%);
+  width: 28px; height: 28px; display: grid; place-items: center; color: var(--ink-2);
+}
+
+.tabs { display: flex; gap: 22px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; padding: 10px 0 11px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+}
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--brand); }
+
+/* ---------- Offer ---------- */
+.offer {
+  margin: 20px 20px 0; padding: 16px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.offer-label { font-size: 12px; color: var(--ink-2); }
+.offer h2 { font-size: 15px; font-weight: 600; line-height: 1.5; margin-top: 2px; }
+.offer .price { margin-top: 4px; font-size: 14px; }
+.offer .price strong { font-weight: 700; font-size: 17px; }
+.offer .price s { color: var(--ink-2); margin-inline-start: 8px; font-size: 13px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: var(--r-md);
+  font-size: 15px; font-weight: 600; transition: opacity .15s, background .15s;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { opacity: .92; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { opacity: .92; }
+.btn-line { border: 1px solid var(--line); background: #fff; }
+.btn-line:hover { background: var(--fill); }
+.btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; flex: none; }
+.btn-block { width: 100%; }
+
+/* ---------- List ---------- */
+.list-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 26px 20px 6px;
+}
+.list-head h2 { font-size: 18px; font-weight: 600; }
+.list-head span { font-size: 13px; color: var(--ink-2); }
+
+.items { padding: 0 20px; }
+.item {
+  display: flex; gap: 14px; padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-name { text-align: start; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.item-tag { font-size: 12px; color: var(--brand); font-weight: 500; margin-top: 1px; }
+.item-desc {
+  margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.item-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.item-price { font-size: 15px; font-weight: 600; }
+.item-price small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-inline-start: 3px; }
+
+.thumb {
+  flex: none; width: 96px; height: 96px; border-radius: var(--r-md);
+  background: var(--fill); overflow: hidden; display: grid; place-items: center;
+  font-size: 26px; font-weight: 600; color: var(--ink-2);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.round {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+}
+.round:hover { background: var(--fill); }
+.round.fill { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper .n { min-width: 20px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.empty { text-align: center; padding: 56px 20px; color: var(--ink-2); }
+.empty h3 { color: var(--ink); font-size: 16px; font-weight: 600; }
+.empty p { margin: 4px 0 18px; font-size: 14px; }
+
+.foot { margin-top: 24px; padding: 20px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-2); }
+.foot strong { display: block; color: var(--ink); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.foot .credit { margin-top: 10px; font-size: 12px; }
+
+/* ---------- Cart bar ---------- */
+.cartbar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  max-width: 480px; margin-inline: auto;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper) 70%, rgba(251,250,247,0));
+}
+.cartbar button {
+  width: 100%; min-height: 54px; padding: 0 18px;
+  background: var(--brand); color: #fff; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; box-shadow: 0 4px 14px rgba(38,32,27,.22);
+}
+.cartbar .count {
+  min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px;
+  background: rgba(255,255,255,.18); display: inline-grid; place-items: center;
+  font-size: 13px; margin-inline-end: 10px; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sheets ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(38,32,27,.5);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fade .2s ease-out;
+}
+.sheet {
+  width: 100%; max-width: 480px; max-height: 92vh;
+  background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: rise .28s cubic-bezier(.2,.8,.2,1);
+}
+.sheet-scroll { overflow-y: auto; flex: 1; }
+.sheet-foot {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line); background: var(--paper);
+}
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line);
+}
+.sheet-head h3 { font-size: 18px; font-weight: 600; }
+.sheet-head p { font-size: 13px; color: var(--ink-2); }
+
+.cover { position: relative; height: 190px; background: var(--fill); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .noimg { height: 100%; display: grid; place-items: center; font-size: 44px; font-weight: 600; color: var(--ink-2); }
+.cover .close {
+  position: absolute; top: 12px; inset-inline-start: 12px;
+  width: 36px; height: 36px; border-radius: 50%; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
+.pad { padding: 20px; }
+.m-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.m-title h3 { font-size: 21px; font-weight: 700; line-height: 1.4; }
+.m-title .p { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.m-title .p small { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.m-desc { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+
+.group { margin-top: 24px; }
+.group h4 { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+.group h4 span { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.opts { margin-top: 6px; }
+
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 14px;
+}
+.opts .opt:last-child { border-bottom: 0; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.mark {
+  flex: none; width: 20px; height: 20px; border: 1.5px solid #B9B1A6; background: #fff;
+  display: grid; place-items: center;
+}
+.opt.radio .mark { border-radius: 50%; }
+.opt.check .mark { border-radius: 5px; }
+.opt input:checked + .mark { border-color: var(--brand); background: var(--brand); }
+.opt input:checked + .mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.opt.check input:checked + .mark::after { width: 5px; height: 9px; border-radius: 0; background: none; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.opt input:focus-visible + .mark { outline: 2px solid var(--brand); outline-offset: 2px; }
+.opt .nm { flex: 1; }
+.opt .pr { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.field label { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.field input {
+  width: 100%; height: 44px; border: 1px solid var(--line); background: #fff;
+  border-radius: var(--r-md); padding: 0 14px; font-size: 14px;
+}
+.field input:focus { outline: none; border-color: var(--brand); }
+.field + .field { margin-top: 14px; }
+
+.add-row { display: flex; align-items: center; gap: 14px; }
+.add-row .btn { flex: 1; justify-content: space-between; }
+
+/* ---------- Cart ---------- */
+.line { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.line:last-child { border-bottom: 0; }
+.line .info { flex: 1; min-width: 0; }
+.line h4 { font-size: 15px; font-weight: 600; }
+.line .det { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.line .tot { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.line .stepper { align-self: center; }
+
+.panel { margin-top: 20px; }
+.panel h4 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.sum { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.sum div { display: flex; justify-content: space-between; padding: 3px 0; color: var(--ink-2); }
+.sum .grand { color: var(--ink); font-size: 17px; font-weight: 700; padding-top: 10px; }
+.link-danger { color: var(--danger); font-size: 14px; font-weight: 500; }
+.stack { display: grid; gap: 8px; }
+
+.preview {
+  background: var(--fill); border-radius: var(--r-md); padding: 16px;
+  font-size: 14px; line-height: 1.8; white-space: pre-line;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  z-index: 70; max-width: calc(100% - 32px);
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px;
+  font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (min-width: 560px) {
+  .overlay { align-items: center; }
+  .sheet { border-radius: var(--r-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="top">
+    <h1 id="brandName"></h1>
+    <p class="sub" id="brandTagline"></p>
+    <p class="hours" id="brandHours"></p>
+
+    <div class="mode" role="radiogroup" aria-label="نوع الطلب">
+      <button id="modeTableBtn" role="radio" aria-checked="true" onclick="setOrderMode('table')">داخل الكافيه</button>
+      <button id="modeDeliveryBtn" role="radio" aria-checked="false" onclick="setOrderMode('delivery')">توصيل / تيك أواي</button>
+    </div>
+
+    <div id="tableSelectorBox" class="mode-extra">
+      <label for="tableNumberSelect">رقم الترابيزة</label>
+      <select id="tableNumberSelect" class="select" onchange="updateTableNumber(this.value)"></select>
+    </div>
+    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيوصل على الخط الساخن 16679.</p>
+  </header>
+
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="ابحث في المنيو" oninput="handleSearch(this.value)" aria-label="بحث في المنيو">
+      <button id="clearSearchBtn" class="clear hidden" onclick="clearSearch()" aria-label="مسح البحث">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="categoryTabs" class="tabs" role="tablist" aria-label="الأقسام"></div>
+  </div>
+
+
+  <main>
+    <div class="list-head">
+      <h2 id="currentCategoryTitle">كل الأصناف</h2>
+      <span id="itemsCountLabel"></span>
+    </div>
+    <ul id="menuContainer" class="items"></ul>
+
+    <div id="emptyState" class="empty hidden">
+      <h3>مفيش نتائج</h3>
+      <p>جرّب كلمة تانية أو اختار قسم مختلف.</p>
+      <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
+    </div>
+
+  <section id="noticeBox" class="offer" aria-label="ملاحظة" style="display:block">
+    <p class="offer-label" id="noticeLabel"></p>
+    <h2 id="noticeTitle"></h2>
+    <p class="price" id="noticeText" style="font-size:13px;color:var(--ink-2);line-height:1.6"></p>
+  </section>
+
+
+  </main>
+
+  <footer class="foot">
+    <strong id="footerTitle"></strong>
+    <span id="footerLine"></span>
+    <p class="credit" id="footerCredit"></p>
+  </footer>
+
+  <div id="floatingCartBar" class="cartbar hidden">
+    <button onclick="openCartDrawer()">
+      <span><span class="count" id="cartBadgeCount">0</span>مراجعة الطلب</span>
+      <span><span id="cartBarTotal">0</span> ج.م</span>
+    </button>
+  </div>
+</div>
+
+<!-- Item sheet -->
+<div id="itemModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'itemModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalItemName">
+    <div class="sheet-scroll">
+      <div class="cover" id="modalCover"></div>
+      <div class="pad">
+        <div class="m-title">
+          <h3 id="modalItemName"></h3>
+          <div class="p"><span id="modalBasePrice"></span> <small>ج.م</small></div>
+        </div>
+        <p id="modalItemDesc" class="m-desc"></p>
+
+        <div id="modalSizesSection" class="group">
+          <h4>الحجم <span>اختيار واحد</span></h4>
+          <div class="opts" id="modalSizesContainer"></div>
+        </div>
+
+        <div id="modalAddonsSection" class="group">
+          <h4>إضافات <span>اختياري</span></h4>
+          <div class="opts" id="modalAddonsContainer"></div>
+        </div>
+
+        <div class="group field">
+          <label for="modalItemNote">ملاحظات على الصنف</label>
+          <input id="modalItemNote" type="text" placeholder="مثال: سكر زيادة، بدون ثلج">
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <div class="stepper">
+          <button class="round" onclick="changeModalQty(-1)" aria-label="تقليل الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <span class="n" id="modalQtyValue">1</span>
+          <button class="round fill" onclick="changeModalQty(1)" aria-label="زيادة الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <button class="btn btn-primary" onclick="confirmAddItemToCart()">
+          <span>أضف للسلة</span><span><span id="modalTotalBtnPrice">0</span> ج.م</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart sheet -->
+<div id="cartDrawer" class="overlay hidden" onclick="closeModalOnBackdrop(event,'cartDrawer')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="sheet-head">
+      <div>
+        <h3 id="cartTitle">مراجعة الطلب</h3>
+        <p id="cartOrderTypeSubtitle"></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="link-danger" onclick="clearCart()">مسح الكل</button>
+        <button class="round" onclick="closeCartDrawer()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+
+    <div class="sheet-scroll pad">
+      <div id="cartItemsList"></div>
+
+      <div class="panel">
+        <h4>بيانات الطلب</h4>
+        <div class="field">
+          <label for="customerNameInput">الاسم (اختياري)</label>
+          <input id="customerNameInput" type="text" placeholder="اكتب اسمك">
+        </div>
+        <div id="deliveryAddressBox" class="field hidden">
+          <label for="deliveryAddressInput">العنوان ورقم الموبايل</label>
+          <input id="deliveryAddressInput" type="text" placeholder="العنوان بالتفصيل ورقم للتواصل">
+        </div>
+        <div class="field">
+          <label for="generalOrderNote">ملاحظات على الطلب (اختياري)</label>
+          <input id="generalOrderNote" type="text" placeholder="مثال: استعجال الطلب">
+        </div>
+      </div>
+
+      <div class="sum">
+        <div><span>المجموع</span><span><span id="summarySubtotal">0</span> ج.م</span></div>
+        <div><span>الخدمة والضريبة</span><span>مشمولة</span></div>
+        <div class="grand"><span>الإجمالي</span><span><span id="summaryGrandTotal">0</span> ج.م</span></div>
+      </div>
+    </div>
+
+    <div class="sheet-foot stack">
+      <button class="btn btn-wa btn-block" onclick="submitOrderToWhatsApp(false)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>اتصل بالمطعم بالطلب</span>
+      </button>
+      <button class="btn btn-line btn-block" onclick="submitOrderToWhatsApp(true)">معاينة الرسالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message preview -->
+<div id="previewModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'previewModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="sheet-head">
+      <h3 id="previewTitle">معاينة الرسالة</h3>
+      <button class="round" onclick="closePreview()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-scroll pad">
+      <div class="preview" id="whatsappMessagePreviewText"></div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <button class="btn btn-line" style="flex:none" onclick="copyPreviewMessage()">نسخ</button>
+        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()">اتصل بالمطعم</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastNotification" class="toast hidden" role="status"><span id="toastText"></span></div>
+
+<script>
+/* =========================================================================
+   قالب منيو أوردر — عدّل SITE والمنيو بس، والباقي بيشتغل لوحده.
+   السطور اللي لازم تتغير لكل مطعم:
+     1) SITE: الاسم، الوصف، المواعيد، رقم الواتساب (دولي بدون +)، ملاحظة الأسعار، الفوتر.
+     2) MENU_ITEMS: الأصناف (name / category / price / desc / image / sizes / addons).
+     3) CATEGORIES: الأقسام.
+   رقم واتساب فاضي = زرار الإرسال بيقف ويقول إن الرقم مش متظبط (مافيش أوردر بيروح لمكان غلط).
+   ========================================================================= */
+
+const SITE = {"brand": "TBS", "tagline": "مخبوزات وقهوة وساندوتشات — أركان بلازا مول، شارع البستان، الشيخ زايد، الجيزة", "hours": "الطلب على الخط الساخن 16679", "whatsapp": "", "currency": "ج.م", "tables": ["ترابيزة 1", "ترابيزة 2", "ترابيزة 3", "ترابيزة 4", "ترابيزة 5", "ترابيزة 6", "ترابيزة 7", "ترابيزة 8", "ترابيزة VIP"], "delivery": true, "notice": {"label": "ملاحظة", "title": "الأسعار من منيو المطعم نفسه", "text": "الأسعار والأصناف منقولة من منيو المطعم المنشور على قناته الرسمية. الصورة اللي مكتوب عليها «صورة توضيحية» مش صورة الصنف بالظبط. الأسعار قابلة للتغيير من المطعم."}, "footer": {"title": "TBS — أركان بلازا مول، شارع البستان، الشيخ زايد، الجيزة", "line": "الطلب على الخط الساخن 16679.", "credit": "الأسعار من منيو TBS الرسمي وقابلة للتغيير."}, "phone": "16679"};
+
+const CAFE_WHATSAPP_NUMBER = SITE.whatsapp;   // محتاجه buildWhatsAppMessage
+const CAFE_NAME = SITE.brand;
+
+const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "مشروبات الشتاء"}, {"id": "c2", "name": "Biscuits & Breadsticks"}, {"id": "c3", "name": "Iced Beverages"}, {"id": "c4", "name": "Hot Beverages"}, {"id": "c5", "name": "Sandwiches"}, {"id": "c6", "name": "Salad"}, {"id": "c7", "name": "Desserts"}, {"id": "c8", "name": "Bread"}, {"id": "c9", "name": "Croissant"}, {"id": "c10", "name": "Warm Bowls"}, {"id": "c11", "name": "واي بروتين"}];
+
+const img = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop`;
+
+/* مثال بسيط: صنفين. انسخ الشكل ده لكل صنف في منيو المطعم. */
+const MENU_ITEMS = [{"id": 1, "name": "ماتشا بخبز الموز المثلج", "category": "c1", "popular": false, "badge": "", "price": 185, "desc": "ماتشا مثلجة مع الحليب والكريمة المخفوقة وشراب الموز وشراب القرفة.", "image": "https://static.zyda.com/1r29pg0m4oqv89wm95jk47ndei7n", "hasSizes": false, "sizes": [], "addons": []}, {"id": 2, "name": "لاتيه بالموز المثلج", "category": "c1", "popular": false, "badge": "", "price": 145, "desc": "قهوة محمصة داكنة مع الحليب والكريمة المخفوقة وشراب الموز.", "image": "https://static.zyda.com/3prdcsq8ic1350e3hvj4adqbbez1", "hasSizes": false, "sizes": [], "addons": []}, {"id": 3, "name": "ماتشا بخبز الموز", "category": "c1", "popular": false, "badge": "", "price": 185, "desc": "ماتشا مع الحليب والكريمة المخفوقة وشراب الموز وشراب القرفة.", "image": "https://static.zyda.com/images/714385/image_urls/default/dd93e82c0b28fea750e26b50ab3b8d534f6ed71d.png?1794245104", "hasSizes": false, "sizes": [], "addons": []}, {"id": 4, "name": "لاتيه بالموز", "category": "c1", "popular": false, "badge": "", "price": 145, "desc": "قهوة محمصة داكنة مع الحليب والكريمة المخفوقة وشراب الموز.", "image": "https://static.zyda.com/wcusbi9btv5kywpo0nlkmu1yfr6n", "hasSizes": false, "sizes": [], "addons": []}, {"id": 5, "name": "Almond Biscotti", "category": "c2", "popular": false, "badge": "", "price": 150, "desc": "Crunchy biscotti with almonds", "image": "https://static.zyda.com/89pakttrppq499k0v6q38cjhtjx2", "hasSizes": false, "sizes": [], "addons": []}, {"id": 6, "name": "Cheese Baton Salé", "category": "c2", "popular": false, "badge": "", "price": 125, "desc": "Crunchy savory sticks with cheese", "image": "https://static.zyda.com/eu1sws02a3l95sw6tk5c2dfc244m", "hasSizes": false, "sizes": [], "addons": []}, {"id": 7, "name": "Cumin Baton Salé", "category": "c2", "popular": false, "badge": "", "price": 125, "desc": "Crunchy savory sticks with cumin", "image": "https://static.zyda.com/g3yme2onv3etd9cuz9tuu2ek8ph2", "hasSizes": false, "sizes": [], "addons": []}, {"id": 8, "name": "Wheat Bread Sticks", "category": "c2", "popular": false, "badge": "", "price": 75, "desc": "Light and crunchy wheat bread sticks", "image": "https://static.zyda.com/d7trqqzr3g8lr7oo8530xglutw9y", "hasSizes": false, "sizes": [], "addons": []}, {"id": 9, "name": "Olive Bread Sticks", "category": "c2", "popular": false, "badge": "", "price": 75, "desc": "Crunchy bread sticks with olives", "image": "https://static.zyda.com/bhgt9o7ve7pwtz2f9c6744ctji64", "hasSizes": false, "sizes": [], "addons": []}, {"id": 10, "name": "Sesame Bread Sticks", "category": "c2", "popular": false, "badge": "", "price": 75, "desc": "Crunchy bread sticks topped with sesame seeds", "image": "https://static.zyda.com/lrb7ory503cusvsakubd0tdwnghf", "hasSizes": false, "sizes": [], "addons": []}, {"id": 11, "name": "Grain Bread Sticks", "category": "c2", "popular": false, "badge": "", "price": 75, "desc": "Crunchy bread sticks with multigrain seeds", "image": "https://static.zyda.com/93uni1fayt35o95cb51ym40qjkdy", "hasSizes": false, "sizes": [], "addons": []}, {"id": 12, "name": "Sparkling Water", "category": "c3", "popular": false, "badge": "", "price": 35, "desc": "", "image": "https://static.zyda.com/variants/xcoswtg0mn6w9wm7hjdq9ssjzpyn/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 13, "name": "Red Bull Coconut", "category": "c3", "popular": false, "badge": "", "price": 80, "desc": "Energy drink", "image": "https://static.zyda.com/l2n4428m863xf21dw10w0j17kzkb", "hasSizes": false, "sizes": [], "addons": []}, {"id": 14, "name": "7 Up Diet", "category": "c3", "popular": false, "badge": "", "price": 35, "desc": "1 Can", "image": "https://static.zyda.com/qyqmercte8xfhnwee2q3ve2rlzyt", "hasSizes": false, "sizes": [], "addons": []}, {"id": 15, "name": "Ice Cup", "category": "c3", "popular": false, "badge": "", "price": 15, "desc": "Cup of Iced Cupes", "image": "https://static.zyda.com/ydqv67ryvfgp9b0xu4thrx5ksuzf", "hasSizes": false, "sizes": [], "addons": []}, {"id": 16, "name": "Pepsi", "category": "c3", "popular": false, "badge": "", "price": 35, "desc": "1 Can", "image": "https://static.zyda.com/mlt7obhdaoox6nyn91iig2sl970q", "hasSizes": false, "sizes": [], "addons": []}, {"id": 17, "name": "7 Up", "category": "c3", "popular": false, "badge": "", "price": 35, "desc": "1 Can", "image": "https://static.zyda.com/ugpdfx890cbqis91847z73m15kxv", "hasSizes": false, "sizes": [], "addons": []}, {"id": 18, "name": "Diet Pepsi", "category": "c3", "popular": false, "badge": "", "price": 35, "desc": "1 Can", "image": "https://static.zyda.com/variants/ys6grtegyyzs7g35z2t7ywbs5m83/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 19, "name": "Red Bull", "category": "c3", "popular": false, "badge": "", "price": 80, "desc": "Energy drink", "image": "https://static.zyda.com/xki0b56ucq3r5z0o7n0tr8e6bztk", "hasSizes": false, "sizes": [], "addons": []}, {"id": 20, "name": "Red Bull Sugar Free", "category": "c3", "popular": false, "badge": "", "price": 80, "desc": "Energy drink", "image": "https://static.zyda.com/ilouu4lg1umjilpuhw21goqpktbj", "hasSizes": false, "sizes": [], "addons": []}, {"id": 21, "name": "Small Water", "category": "c3", "popular": false, "badge": "", "price": 20, "desc": "Small Water", "image": "https://static.zyda.com/cyj26vap8ckthn8ykq1s37l9uh0n", "hasSizes": false, "sizes": [], "addons": []}, {"id": 22, "name": "Lemon Mint Juice", "category": "c3", "popular": false, "badge": "", "price": 80, "desc": "Made with real lemons and a hint of sweetness. Perfectly balanced, it's a great way to quench your thirst and enjoy the taste of fresh lemons any time", "image": "https://static.zyda.com/variants/7i84th78jdlnni54o43e34zyps64/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 23, "name": "Guava Juice", "category": "c3", "popular": false, "badge": "", "price": 80, "desc": "Made from freshly squeezed guavas, it's a perfect balance of sweet and tangy and packed with Vitamin C, making it a delicious and healthy drink option", "image": "https://static.zyda.com/variants/d16g0abxbqg80gj0czcloxl90our/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 24, "name": "Orange Carrot Juice", "category": "c3", "popular": false, "badge": "", "price": 80, "desc": "A perfect blend of citurus and carrot infused together to create a healthy juice", "image": "https://static.zyda.com/variants/b5xwqz0sxzeqq8090kgrwbxohqqy/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 25, "name": "Orange Juice", "category": "c3", "popular": false, "badge": "", "price": 80, "desc": "Made capturing all the natural sweetness and tangy citrus flavor. Packed with Vitamin C, it's the perfect thirst quencher and a healthy addition to yo", "image": "https://static.zyda.com/variants/7qwfokf08r58e1jffr43fjpcr0ng/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 26, "name": "Strawberry Juice", "category": "c3", "popular": false, "badge": "", "price": 80, "desc": "Refreshing and delicious, rich in natural vitamins and minerals. Healthy alternative to sugary drinks.", "image": "https://static.zyda.com/variants/a57ut6sxq7vyhpbhnrwz8ft0djbj/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 27, "name": "Mango Juice", "category": "c3", "popular": false, "badge": "", "price": 85, "desc": "Made from the freshest, ripest mangos, carefully selected for the perfect balance of sweetness and tanginess.", "image": "https://static.zyda.com/2ieuhaalho2u9sxa1i6pkn4baub3", "hasSizes": false, "sizes": [], "addons": []}, {"id": 28, "name": "هوت سبانش ماتشا", "category": "c4", "popular": false, "badge": "", "price": 150, "desc": "ماتشا مع الحليب ولمسة من الحليب المكثف.", "image": "https://static.zyda.com/913u8fcgr2jauj2vvsbbq5f8i7k9", "hasSizes": false, "sizes": [], "addons": []}, {"id": 29, "name": "هوت ماتشا لاتيه", "category": "c4", "popular": false, "badge": "", "price": 145, "desc": "حليب، بودرة ماتشا وسيرب فانيليا.", "image": "https://static.zyda.com/4hwryaeumoz3rrh6ofr7ej51t45z", "hasSizes": false, "sizes": [], "addons": []}, {"id": 30, "name": "هوت ماتشا جوز هند", "category": "c4", "popular": false, "badge": "", "price": 145, "desc": "حليب، بودرة ماتشا وسيرب جوز الهند.", "image": "https://static.zyda.com/i54a74cc95e789i8qpgkqk14g0uk", "hasSizes": false, "sizes": [], "addons": []}, {"id": 31, "name": "فلات وايت", "category": "c4", "popular": false, "badge": "", "price": 105, "desc": "دابل شوت إسبريسو مع حليب مبخر، بتوازن مثالي بين القوة والقوام الكريمي يخليك مكمل يومك.", "image": "https://static.zyda.com/w4xexzn5ziksc5lqwe0zm236g86t", "hasSizes": false, "sizes": [], "addons": []}, {"id": 32, "name": "لاتيه", "category": "c4", "popular": false, "badge": "", "price": 120, "desc": "إسبريسو مع حليب مبخر، اختيار مثالي لبداية يومك أو وقت الراحة.", "image": "https://static.zyda.com/l0vswb35mjbxnqlxze80h5i81o21", "hasSizes": false, "sizes": [], "addons": []}, {"id": 33, "name": "هوت سبانش لاتيه", "category": "c4", "popular": false, "badge": "", "price": 125, "desc": "هوت سبانش لاتيه غني وكريمي، بمزيج من الإسبريسو القوي والحليب المبخر الناعم ولمسة حلاوة لطعم مريح ومتوازن.", "image": "https://static.zyda.com/3wntm3qowt5soay5pebqj70mciw3", "hasSizes": false, "sizes": [], "addons": []}, {"id": 34, "name": "كرواسون بشرائح الديك الرومي المدخن", "category": "c5", "popular": false, "badge": "", "price": 140, "desc": "كرواسون بالزبدة محشو بشرائح الديك الرومي المدخن، وجبنة الإيمينتال، والخس الطازج، والمخلل.", "image": "https://static.zyda.com/1j2hex49e1velwl696djfjfqkshr", "hasSizes": false, "sizes": [], "addons": []}, {"id": 35, "name": "كرواسون بشرائح الروست بيف", "category": "c5", "popular": false, "badge": "", "price": 220, "desc": "كرواسون بالزبدة محشو بشرائح الروست بيف، والبصل المكرمل، وجبنة الشيدر، والمخلل.", "image": "https://static.zyda.com/09q0roggonie8l8yfqv6f0phtfoq", "hasSizes": false, "sizes": [], "addons": []}, {"id": 36, "name": "كرواسون بالدجاج المشوي على الطريقة اليونانية", "category": "c5", "popular": false, "badge": "", "price": 160, "desc": "كرواسون بالزبدة محشو بالدجاج المشوي على الطريقة اليونانية، وجبنة الشيدر، والخس، والمخلل.", "image": "https://static.zyda.com/9uwaz7nr48q1e86qv02b76qm7nf6", "hasSizes": false, "sizes": [], "addons": []}, {"id": 37, "name": "كرواسون بالسلمون المدخن", "category": "c5", "popular": false, "badge": "", "price": 220, "desc": "كرواسون بالزبدة محشو بالسلمون المدخن، والجبنة الكريمية، والجرجير، والبصل المخلل.", "image": "https://static.zyda.com/xj7tklr43mrsqawllhcrihkjtd9l", "hasSizes": false, "sizes": [], "addons": []}, {"id": 38, "name": "ساندوتش فوكاتشا تشيكن سيزر", "category": "c5", "popular": false, "badge": "", "price": 270, "desc": "ساندوتش سيزر كلاسيك بفراخ مشوية، خس، جبنة بارميزان، وفتات خبز مقرمش، في خبز فوكاتشا طازج.", "image": "https://static.zyda.com/v8xvt5dkq7jte9q7el3oi6928caq", "hasSizes": false, "sizes": [], "addons": []}, {"id": 39, "name": "فوكاتشا سالمون مدخن وكريمة جبنة", "category": "c5", "popular": false, "badge": "", "price": 330, "desc": "خبز فوكاتشا محشو سالمون مدخن مع جبنة كريمية، جرجير، وبصل مخلل.", "image": "https://static.zyda.com/opq9s4448trrrmmsazbbf7vigtz9", "hasSizes": false, "sizes": [], "addons": []}, {"id": 40, "name": "ساندوتش فوكاتشا روست بيف", "category": "c5", "popular": false, "badge": "", "price": 290, "desc": "خبز فوكاتشا محشو روست بيف مع بصل مكرمل، جبنة شيدر سايحة، ومخلل.", "image": "https://static.zyda.com/9pp6enkub25jtmajlsmbo7k15u10", "hasSizes": false, "sizes": [], "addons": []}, {"id": 41, "name": "ساندوتش فوكاتشا تركي مدخن وجبنة", "category": "c5", "popular": false, "badge": "", "price": 220, "desc": "خبز فوكاتشا محشو تركي مدخن، جبنة إمنتال، خس مقرمش، ومخلل.", "image": "https://static.zyda.com/12hh1fllxpsffgr6109tipe8sksv", "hasSizes": false, "sizes": [], "addons": []}, {"id": 42, "name": "Mozzarella Buffalo Focaccia Sandwich", "category": "c5", "popular": false, "badge": "", "price": 250, "desc": "جبنة موزاريلا بافلو كريمية مع طماطم مشوية، ريحان، وبيستو، مع لمسة من صوص البلسميك الحلو.", "image": "https://static.zyda.com/876tc4f7ovx31sue3f95jwtcbk6a", "hasSizes": false, "sizes": [], "addons": []}, {"id": 43, "name": "ساندوتش فوكاتشا تشيكن يوناني وشيدر", "category": "c5", "popular": false, "badge": "", "price": 250, "desc": "خبز فوكاتشا محشو فراخ متبلة على الطريقة اليونانية، مع جبنة شيدر، خس مقرمش، ومخلل.", "image": "https://static.zyda.com/nv4hsn83g99vu1vmjfs8b2fmw60e", "hasSizes": false, "sizes": [], "addons": []}, {"id": 44, "name": "سموكد بريسكيت", "category": "c5", "popular": false, "badge": "", "price": 260, "desc": "ساندوتش سموكد بريسكيت بخبز ساوردو بني، مع مستردة ديجون، مايونيز، خس باتافيا، خيار مخلل حلو، وبصل مخلل.", "image": "https://static.zyda.com/i608bbagf5ubbsps7yfhj6ibv4az", "hasSizes": false, "sizes": [], "addons": []}, {"id": 45, "name": "The Winter Melt", "category": "c5", "popular": false, "badge": "", "price": 270, "desc": "شرائح ديك رومي مع جبنة شيدر سايحة، في طبقات مع مربى التوت الأزرق الحلوة ولمسة من مايونيز الزنجبيل، تُقدم على خبز ساوردو أبيض محمص.", "image": "https://static.zyda.com/g3504jpx11bx2t8m45yj5m47yizw", "hasSizes": false, "sizes": [], "addons": []}, {"id": 46, "name": "Chicken Mexican Wrap", "category": "c5", "popular": false, "badge": "", "price": 255, "desc": "\"Tortilla bread\nKabocha lettuce\nred pepper \nSweet button\nRed beans\nPickled onions\nSpicy chicken\nMexican sauce \nDoritos\n\"", "image": "https://static.zyda.com/0jj24a8lzzbyrvurc6fszhbvephy", "hasSizes": false, "sizes": [], "addons": []}, {"id": 47, "name": "Chicken Teriyaki Wrap", "category": "c5", "popular": false, "badge": "", "price": 210, "desc": "", "image": "https://static.zyda.com/q07od9p6x5mbyuot631q1pme120y", "hasSizes": false, "sizes": [], "addons": []}, {"id": 48, "name": "The Turkey Stack", "category": "c5", "popular": false, "badge": "", "price": 250, "desc": "Sourdough bread layered with roasted turkey, red cheddar cheese, rocca, sun-dried tomatoes, and a blend of pesto and ginger mayo sauces", "image": "https://static.zyda.com/8co9btvf7k8ley4az4mu084ykc1a", "hasSizes": false, "sizes": [], "addons": []}, {"id": 49, "name": "Grilled Chicken Sandwich", "category": "c5", "popular": false, "badge": "", "price": 230, "desc": "Panini Brown , Grilled Chicken , Mayo , Lettuce , Pickles", "image": "https://static.zyda.com/2e13g30s3wy8cpzg60c0raaek2bm", "hasSizes": false, "sizes": [], "addons": []}, {"id": 50, "name": "Turkey Sandwich", "category": "c5", "popular": false, "badge": "", "price": 205, "desc": "Panini Brown , Turkey , Mayo , Lettuce , Pickles", "image": "https://static.zyda.com/3uwy3p7ri5e398wyoowp9bx1ld7y", "hasSizes": false, "sizes": [], "addons": []}, {"id": 51, "name": "Roast Beef Sandwich", "category": "c5", "popular": false, "badge": "", "price": 240, "desc": "", "image": "https://static.zyda.com/itsdcqtkg16bhrab4n005fa3tmc3", "hasSizes": false, "sizes": [], "addons": []}, {"id": 52, "name": "Tuna Sandwich", "category": "c5", "popular": false, "badge": "", "price": 215, "desc": "Panini Brown , Tuna , TBS Special sauce  , Pickles , Rocket", "image": "https://static.zyda.com/oy6rn6oh891pryvkx05obubzhb7t", "hasSizes": false, "sizes": [], "addons": []}, {"id": 53, "name": "Salmon Sandwich", "category": "c5", "popular": false, "badge": "", "price": 305, "desc": "", "image": "https://static.zyda.com/jhle50wbx5isq8zvmcz1qxzun97n", "hasSizes": false, "sizes": [], "addons": []}, {"id": 54, "name": "Spicy Chicken Sandwich", "category": "c5", "popular": false, "badge": "", "price": 225, "desc": "", "image": "https://static.zyda.com/y4a6wcqxbwaybrn58xbok0rfrash", "hasSizes": false, "sizes": [], "addons": []}, {"id": 55, "name": "Hello Halloumi Sandwich", "category": "c5", "popular": false, "badge": "", "price": 180, "desc": "Grilled halloumi with fresh vegetables and sauce in warm bread.", "image": "https://static.zyda.com/0zqs8pgdndz2dtemuccasbu9oe6w", "hasSizes": false, "sizes": [], "addons": []}, {"id": 56, "name": "Make Your Own Salad without Protein", "category": "c6", "popular": false, "badge": "", "price": 220, "desc": "", "image": "https://static.zyda.com/wldwxyjsqrwv8cg6ljm6pxihkrfj", "hasSizes": false, "sizes": [], "addons": []}, {"id": 57, "name": "Make Your Own Salad With Protein", "category": "c6", "popular": false, "badge": "", "price": 290, "desc": "Make your own salad now at TBS!", "image": "https://static.zyda.com/jt3wegk7tvn4n84wmodj356iziz1", "hasSizes": false, "sizes": [], "addons": []}, {"id": 58, "name": "سلطة روست بيف كلاسيك", "category": "c6", "popular": false, "badge": "", "price": 295, "desc": "روست بيف مع خس باتافيا وجرجير، طماطم شيري، جبنة بارميزان، وعين جمل مكرمل، مع صوص ديجون مايو.", "image": "https://static.zyda.com/arjukspqawwb7ses56ylvizzpsyw", "hasSizes": false, "sizes": [], "addons": []}, {"id": 59, "name": "Shrimp Caesar Salad", "category": "c6", "popular": false, "badge": "", "price": 405, "desc": "Shrimp, parmesan cheese, croutons, iceberg lettuce and ceaser dressing.", "image": "https://static.zyda.com/a6u5888kgk9anj72gymchccfhr31", "hasSizes": false, "sizes": [], "addons": []}, {"id": 60, "name": "TBS Special Chicken Salad", "category": "c6", "popular": false, "badge": "", "price": 270, "desc": "\"Lettuce 30\nLentils 40\nSweet corn 40\nRed kidny beans 25\nPica de galio 35\nAsian mix 30\nGrilled chicken 55 \nHoney mustard 45\"", "image": "https://static.zyda.com/71ngvkiqkk13dtr5v5ynlwh53uqh", "hasSizes": false, "sizes": [], "addons": []}, {"id": 61, "name": "Chicken Italian Salad", "category": "c6", "popular": false, "badge": "", "price": 270, "desc": "\"Mix green 120\nSweet corn 40\nRed beans 25\nParmesan 5\nSpicy chicken 55\nItalian dressing 45\nCarrot 30\"", "image": "https://static.zyda.com/yncnkj6k3uth35tvhwlr6trusssf", "hasSizes": false, "sizes": [], "addons": []}, {"id": 62, "name": "Mexican Salad", "category": "c6", "popular": false, "badge": "", "price": 270, "desc": "Spicy Chicken, Sweet Corn, Red Beans, Red Onions, Red Pepper, Lettuce, Nachos and Mexican Dressing", "image": "https://static.zyda.com/dvxg8uft503317tmpviycqgjf39i", "hasSizes": false, "sizes": [], "addons": []}, {"id": 63, "name": "Chicken Caesar Salad", "category": "c6", "popular": false, "badge": "", "price": 290, "desc": "Batavia lettuce topped with grilled chicken, croutons, parmesan cheese, and finished with Caesar dressing.", "image": "https://static.zyda.com/46rtwk2ibyug286z73l1fsv1yxzr", "hasSizes": false, "sizes": [], "addons": []}, {"id": 64, "name": "جنجير بريد كوكيز", "category": "c7", "popular": false, "badge": "", "price": 45, "desc": "كوكيز الزنجبيل هي قطع بسكويت مخبوزة تُحضّر من الدقيق والبيض والسكر والزبدة، وتُنكّه بالزنجبيل والقرنفل لإضفاء مذاق دافئ وعطري ومائل للتوابل، يميزها بط", "image": "https://static.zyda.com/re4lonukkwj7r55clnye44slwix9", "hasSizes": false, "sizes": [], "addons": []}, {"id": 65, "name": "براوني بايتس شتوية", "category": "c7", "popular": false, "badge": "", "price": 210, "desc": "قطع براونيز الشوكولاتة مغطاة بصوص الشوكولاتة وبيوريه الكرز ورقائق الفوييتين المقرمشة.", "image": "https://static.zyda.com/8uowahjzezs7sixjqidaigdtq7vv", "hasSizes": false, "sizes": [], "addons": []}, {"id": 66, "name": "تارت شوكولاتة بالنوتيلا", "category": "c7", "popular": false, "badge": "", "price": 90, "desc": "تارت هش بالزبدة محشو بكريمة نوتيلا ناعمة.", "image": "https://static.zyda.com/2l99w8x18m162j81n0zl6bcsi2pb", "hasSizes": false, "sizes": [], "addons": []}, {"id": 67, "name": "لوتس كيك", "category": "c7", "popular": false, "badge": "", "price": 110, "desc": "كيك لوتس غني بطبقات من الكريمة الناعمة، مغطى بفتات بسكويت اللوتس، بطعم كراميل مميز وغني في كل لقمة.", "image": "https://static.zyda.com/kbyoei9z6mp7lnwp9bm686whdehw", "hasSizes": false, "sizes": [], "addons": []}, {"id": 68, "name": "Tres Leches Cake", "category": "c7", "popular": false, "badge": "", "price": 1415, "desc": "Light milk sponge cake topped with a smooth cream topping", "image": "https://static.zyda.com/u9f5hk3wkaj0cri6b4ledgs0luyr", "hasSizes": false, "sizes": [], "addons": []}, {"id": 69, "name": "Tiramisu Cake", "category": "c7", "popular": false, "badge": "", "price": 1355, "desc": "Classic tiramisu made with coffee-soaked layers and mascarpone cream finished with a dusting of cocoa powder", "image": "https://static.zyda.com/0wh1zm6mxo3drrbckp0iunxr6f4b", "hasSizes": false, "sizes": [], "addons": []}, {"id": 70, "name": "Chocolate Cake", "category": "c7", "popular": false, "badge": "", "price": 1275, "desc": "Rich chocolate cake layered with chocolate cream", "image": "https://static.zyda.com/inozvvfc772q10dai1sa2s5ph7eu", "hasSizes": false, "sizes": [], "addons": []}, {"id": 71, "name": "Chocolate Cake Slice", "category": "c7", "popular": false, "badge": "", "price": 165, "desc": "Rich chocolate cake slice layered with chocolate cream", "image": "https://static.zyda.com/a0hnb1phiyhpujax6n1lvu4xl05p", "hasSizes": false, "sizes": [], "addons": []}, {"id": 72, "name": "Tres Leches Cake Slice", "category": "c7", "popular": false, "badge": "", "price": 175, "desc": "Light milk sponge cake slice topped with a smooth cream topping", "image": "https://static.zyda.com/bbf5h0q2hgq0uojbtpfxxuewcuk4", "hasSizes": false, "sizes": [], "addons": []}, {"id": 73, "name": "Tiramisu Slice", "category": "c7", "popular": false, "badge": "", "price": 175, "desc": "Classic tiramisu slice made with coffee-soaked layers and mascarpone cream finished with a dusting of cocoa powder", "image": "https://static.zyda.com/qsifbo8wwtsvidnrq19gvx4oak6q", "hasSizes": false, "sizes": [], "addons": []}, {"id": 74, "name": "Pie Tart Slice", "category": "c7", "popular": false, "badge": "", "price": 140, "desc": "A golden buttery tart filled with rich apricot filling and topped with a delicate lattice crust.", "image": "https://static.zyda.com/ztb57s5stjxo5vuhfh0s7sbs75xk", "hasSizes": false, "sizes": [], "addons": []}, {"id": 75, "name": "Pie Tart", "category": "c7", "popular": false, "badge": "", "price": 1350, "desc": "A golden buttery tart filled with rich apricot filling and topped with a delicate lattice crust.", "image": "https://static.zyda.com/gue9uxz6zm2x3ozr6sj6l9948si5", "hasSizes": false, "sizes": [], "addons": []}, {"id": 76, "name": "Salted Caramel Brownies Cup", "category": "c7", "popular": false, "badge": "", "price": 80, "desc": "Rich and fudgy chocolate brownie bites served in a cup", "image": "https://static.zyda.com/2v01s645dcz7nc69tzbb73xknple", "hasSizes": false, "sizes": [], "addons": []}, {"id": 77, "name": "Brookie Bites Cup", "category": "c7", "popular": false, "badge": "", "price": 80, "desc": "A delightful fusion of rich brownie and chewy cookie bites, served in a convenient cup.", "image": "https://static.zyda.com/e6wv1e9qqbt4bnq1zlpr271qd5q5", "hasSizes": false, "sizes": [], "addons": []}, {"id": 78, "name": "تشيز كيك بالتوت المشكل", "category": "c7", "popular": false, "badge": "", "price": 170, "desc": "تشيز كيك كريمي مغطى بطبقة من صوص التوت المشكل", "image": "https://static.zyda.com/clzuevsc6o7wxmolf05wl267r2mh", "hasSizes": false, "sizes": [], "addons": []}, {"id": 79, "name": "Muffin Mixed Berries", "category": "c7", "popular": false, "badge": "", "price": 75, "desc": "Vanilla muffin with fresh mixed berries", "image": "https://static.zyda.com/6pssb0h1265uutoi9mxjor0ob77z", "hasSizes": false, "sizes": [], "addons": []}, {"id": 80, "name": "Honeycomb", "category": "c7", "popular": false, "badge": "", "price": 70, "desc": "", "image": "https://static.zyda.com/dte91nrl5tujya0w2lv06kjsr7ry", "hasSizes": false, "sizes": [], "addons": []}, {"id": 81, "name": "Pain Au Chocolat", "category": "c7", "popular": false, "badge": "", "price": 95, "desc": "", "image": "https://static.zyda.com/ephqxk9aifa3c5lq0275v1njeps9", "hasSizes": false, "sizes": [], "addons": []}, {"id": 82, "name": "Chocolate Fudge Cake", "category": "c7", "popular": false, "badge": "", "price": 1075, "desc": "خليط فادج بودرة، بيض وشوكولاتة.", "image": "https://static.zyda.com/cs9vitf0gvnnmap93d8nbtm4y9ag", "hasSizes": false, "sizes": [], "addons": []}, {"id": 83, "name": "Double Fudge Cookies", "category": "c7", "popular": false, "badge": "", "price": 110, "desc": "", "image": "https://static.zyda.com/mmx8oq9wxdx90ox0k7j3o0pm6he8", "hasSizes": false, "sizes": [], "addons": []}, {"id": 84, "name": "Kinder Cookie", "category": "c7", "popular": false, "badge": "", "price": 130, "desc": "", "image": "https://static.zyda.com/xbpv5qtp2z2057bne8zw6axkq64d", "hasSizes": false, "sizes": [], "addons": []}, {"id": 85, "name": "Honey cake TBS", "category": "c7", "popular": false, "badge": "", "price": 1150, "desc": "كيك بالعسل، كريمة عسل وعسل كالكو", "image": "https://static.zyda.com/h3avgno5cqlgpl1tqei6s6man0fd", "hasSizes": false, "sizes": [], "addons": []}, {"id": 86, "name": "تشاباتا سادة", "category": "c8", "popular": false, "badge": "", "price": 55, "desc": "عيش تشاباتا كلاسيك بطعم خفيف وقوام مميز.", "image": "https://static.zyda.com/x50h4gpgcrc8rpb9sd6tdph1hu79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 87, "name": "Focaccia Bread", "category": "c8", "popular": false, "badge": "", "price": 70, "desc": "A soft tender and airy focaccia bread topped with roasted cherry tomatoes black olives and fragrant rosemary", "image": "https://static.zyda.com/on69ihr5omwgl9gm51yicdtk6ifp", "hasSizes": false, "sizes": [], "addons": []}, {"id": 88, "name": "رغيف ساوردو بني", "category": "c8", "popular": false, "badge": "", "price": 250, "desc": "خبز ساوردو بني كلاسيك", "image": "https://static.zyda.com/zhuoif8jfeutu4uo4cmp5lpqpg0r", "hasSizes": false, "sizes": [], "addons": []}, {"id": 89, "name": "رغيف ساوردو أبيض", "category": "c8", "popular": false, "badge": "", "price": 210, "desc": "خبز ساوردو أبيض كلاسيك", "image": "https://static.zyda.com/variants/qzxit7pvvuli9n8nf9j05hbtfobv/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 90, "name": "نصف رغيف ساوردو بني", "category": "c8", "popular": false, "badge": "", "price": 140, "desc": "نصف خبز ساوردو بني كلاسيك", "image": "https://static.zyda.com/variants/98aeibz3r3cvqizmomh5wvb4xoj1/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 91, "name": "نصف رغيف ساوردو أبيض.", "category": "c8", "popular": false, "badge": "", "price": 120, "desc": "نصف خبز ساوردو أبيض كلاسيك", "image": "https://static.zyda.com/yu733psl7m07hvgtosxfplye3dv5", "hasSizes": false, "sizes": [], "addons": []}, {"id": 92, "name": "SourDough Brown Bread", "category": "c8", "popular": false, "badge": "", "price": 55, "desc": "Classic brown sourdough bread", "image": "https://static.zyda.com/6mi0ksp0m17hz50am61ttos0fox1", "hasSizes": false, "sizes": [], "addons": []}, {"id": 93, "name": "SourDough White Bread", "category": "c8", "popular": false, "badge": "", "price": 50, "desc": "Classic white sourdough bread", "image": "https://static.zyda.com/ugkddwv8wmp7rw0903mkee642uhp", "hasSizes": false, "sizes": [], "addons": []}, {"id": 94, "name": "Brown Bagel", "category": "c8", "popular": false, "badge": "", "price": 45, "desc": "", "image": "https://static.zyda.com/5ovxbwsfx7lp1pjo3v35gtph53wq", "hasSizes": false, "sizes": [], "addons": []}, {"id": 95, "name": "White Bagel", "category": "c8", "popular": false, "badge": "", "price": 35, "desc": "", "image": "https://static.zyda.com/0j78u7w937hslbnbt532nmbffsst", "hasSizes": false, "sizes": [], "addons": []}, {"id": 96, "name": "O-Tentic Half Baguette", "category": "c8", "popular": false, "badge": "", "price": 40, "desc": "", "image": "https://static.zyda.com/wcpbt8n9wg6b6kbblbfjllljbj28", "hasSizes": false, "sizes": [], "addons": []}, {"id": 97, "name": "Half Baguette Brown", "category": "c8", "popular": false, "badge": "", "price": 50, "desc": "", "image": "https://static.zyda.com/svfhr1cqa4lp7zmykya2jjfs61ho", "hasSizes": false, "sizes": [], "addons": []}, {"id": 98, "name": "Soft Bread", "category": "c8", "popular": false, "badge": "", "price": 50, "desc": "", "image": "https://static.zyda.com/p0eszfwm3ge2zrpcljs66yfb3zcc", "hasSizes": false, "sizes": [], "addons": []}, {"id": 99, "name": "White Panini", "category": "c8", "popular": false, "badge": "", "price": 45, "desc": "", "image": "https://static.zyda.com/486k88kxemblfk0hf21np0kvw7i4", "hasSizes": false, "sizes": [], "addons": []}, {"id": 100, "name": "Brown Panini", "category": "c8", "popular": false, "badge": "", "price": 50, "desc": "", "image": "https://static.zyda.com/gu5dv1rldf8m986ktiacwmsmwt7e", "hasSizes": false, "sizes": [], "addons": []}, {"id": 101, "name": "White Baguette", "category": "c8", "popular": false, "badge": "", "price": 55, "desc": "", "image": "https://static.zyda.com/9fg5hl1jjr9bf1fwhu872hu0q3u5", "hasSizes": false, "sizes": [], "addons": []}, {"id": 102, "name": "Brown Baguette", "category": "c8", "popular": false, "badge": "", "price": 50, "desc": "", "image": "https://static.zyda.com/92me9sptyaa7b3re4wfvnzenwqcg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 103, "name": "Brown Ciabatta", "category": "c8", "popular": false, "badge": "", "price": 50, "desc": "", "image": "https://static.zyda.com/kreivracrm4dunbvsi5yz5x9xk3x", "hasSizes": false, "sizes": [], "addons": []}, {"id": 104, "name": "Olives Ciabatta", "category": "c8", "popular": false, "badge": "", "price": 35, "desc": "", "image": "https://static.zyda.com/5bbnvf3u6w2tizhq4gh4m3vppiim", "hasSizes": false, "sizes": [], "addons": []}, {"id": 105, "name": "Mixed Berries Danish", "category": "c9", "popular": false, "badge": "", "price": 100, "desc": "Danish pastry filled with fresh mixed berries", "image": "https://static.zyda.com/h03v4morfbe7f6at6he3gz6xpo6r", "hasSizes": false, "sizes": [], "addons": []}, {"id": 106, "name": "Kiwi Danish", "category": "c9", "popular": false, "badge": "", "price": 100, "desc": "", "image": "https://static.zyda.com/sohkxls794ws32d51e8jf086rb25", "hasSizes": false, "sizes": [], "addons": []}, {"id": 107, "name": "Pineapple Danish", "category": "c9", "popular": false, "badge": "", "price": 100, "desc": "", "image": "https://static.zyda.com/kza313knon97oankxpgfdgt0ejvw", "hasSizes": false, "sizes": [], "addons": []}, {"id": 108, "name": "Strawberry Danish", "category": "c9", "popular": false, "badge": "", "price": 100, "desc": "", "image": "https://static.zyda.com/lb5f9vjqtix1s1elbj5j00swxsys", "hasSizes": false, "sizes": [], "addons": []}, {"id": 109, "name": "بان أو شوكولا", "category": "c9", "popular": false, "badge": "", "price": 105, "desc": "معجنات هشة محشوة بالشوكولاتة.", "image": "https://static.zyda.com/sidl0hacebeimpbngfzc12hrwai2", "hasSizes": false, "sizes": [], "addons": []}, {"id": 110, "name": "Pain Suisse Choco Chip", "category": "c9", "popular": false, "badge": "", "price": 105, "desc": "", "image": "https://static.zyda.com/9jiz21u501lns7nxde4n2i33hqei", "hasSizes": false, "sizes": [], "addons": []}, {"id": 111, "name": "Pain Suisse Apple Cinnamon", "category": "c9", "popular": false, "badge": "", "price": 105, "desc": "", "image": "https://static.zyda.com/variants/a4qh59frs4hnjcv9129a6j4ujhho/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 112, "name": "بان سويس بالجبنة القريش والنعناع", "category": "c9", "popular": false, "badge": "", "price": 95, "desc": "جبنة قريش بالنعناع والزعتر.", "image": "https://static.zyda.com/h3dryk6w98798wnbywuzi3mpyjeo", "hasSizes": false, "sizes": [], "addons": []}, {"id": 113, "name": "Rix Milano Beef", "category": "c9", "popular": false, "badge": "", "price": 95, "desc": "", "image": "https://static.zyda.com/6imy8uwml4wvuw9ziiga4kv97uhj", "hasSizes": false, "sizes": [], "addons": []}, {"id": 114, "name": "Tortilla Puff Chicken", "category": "c9", "popular": false, "badge": "", "price": 140, "desc": "\"Tortilla bread\nbutter\nChicken bar balance\nMozzarella cheese\"", "image": "https://static.zyda.com/od0rmktwhxb1guyqmg9nh3szm7ta", "hasSizes": false, "sizes": [], "addons": []}, {"id": 115, "name": "Margherita Ciabatta Pizza", "category": "c9", "popular": false, "badge": "", "price": 125, "desc": "Ciabatta bread, topped with kiri cheese, kalamata olives, mozzarella cheese and pizza sauce.", "image": "https://static.zyda.com/variants/zt5539crdp403forzjsalzwccc0b/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 116, "name": "Pepperoni Ciabatta Pizza", "category": "c9", "popular": false, "badge": "", "price": 125, "desc": "Ciabatta bread, topped with pepperoni, kalamata olives, mozzarella cheese and pizza sauce.", "image": "https://static.zyda.com/puwfij42rkpaecros10pr66lpgkn", "hasSizes": false, "sizes": [], "addons": []}, {"id": 117, "name": "Chicken Ciabatta Pizza", "category": "c9", "popular": false, "badge": "", "price": 140, "desc": "Ciabatta bread, topped with chicken parmesan pieces, kalamata olives, mozzarella cheese and pizza sauce.", "image": "https://static.zyda.com/apd5pmifu3p40v7hfznz6v5mky9o", "hasSizes": false, "sizes": [], "addons": []}, {"id": 118, "name": "كرواسون كنافة بالفستق", "category": "c9", "popular": false, "badge": "", "price": 145, "desc": "كرواسون محشو بالكنافة والفستق والزبدة والسكر.", "image": "https://static.zyda.com/h9txez8oczisb4c2r2921b43fz1e", "hasSizes": false, "sizes": [], "addons": []}, {"id": 119, "name": "Plain Croissant", "category": "c9", "popular": false, "badge": "", "price": 90, "desc": "", "image": "https://static.zyda.com/h498x9tt27n86xvyv85n3px2knre", "hasSizes": false, "sizes": [], "addons": []}, {"id": 120, "name": "Cream Cheese Croissant", "category": "c9", "popular": false, "badge": "", "price": 95, "desc": "", "image": "https://static.zyda.com/znzz6g4hky3x417ac2hrxt9kxo9s", "hasSizes": false, "sizes": [], "addons": []}, {"id": 121, "name": "Cheddar Croissant", "category": "c9", "popular": false, "badge": "", "price": 95, "desc": "", "image": "https://static.zyda.com/mtd9wf64srs8xwyikxw3q315i5av", "hasSizes": false, "sizes": [], "addons": []}, {"id": 122, "name": "Zaatar Croissant", "category": "c9", "popular": false, "badge": "", "price": 95, "desc": "", "image": "https://static.zyda.com/t6bpvsyawjwzim0fk227swxkgewq", "hasSizes": false, "sizes": [], "addons": []}, {"id": 123, "name": "Pastrami Croissant", "category": "c9", "popular": false, "badge": "", "price": 115, "desc": "", "image": "https://static.zyda.com/xrwei9djw2begrityya2u5g0mhs2", "hasSizes": false, "sizes": [], "addons": []}, {"id": 124, "name": "Multicereal Croissant", "category": "c9", "popular": false, "badge": "", "price": 100, "desc": "", "image": "https://static.zyda.com/2z7wd71dpbmolnik3yuzvcukoeyg", "hasSizes": false, "sizes": [], "addons": []}, {"id": 125, "name": "Nutella Croissant", "category": "c9", "popular": false, "badge": "", "price": 120, "desc": "", "image": "https://static.zyda.com/zyv7u88zgsr6g244jusdzm2p5qiw", "hasSizes": false, "sizes": [], "addons": []}, {"id": 126, "name": "Lotus Croissant", "category": "c9", "popular": false, "badge": "", "price": 120, "desc": "", "image": "https://static.zyda.com/1wha5qtqwiwt4bf6ij8odxy85v7t", "hasSizes": false, "sizes": [], "addons": []}, {"id": 127, "name": "Spicy Chicken & Beef Bowl", "category": "c10", "popular": false, "badge": "", "price": 315, "desc": "Brown rice topped with spicy Mexican chicken and beef steak, sweet corn, pico de gallo, shredded Parmesan, and pickled onion, finished with Caesar dre", "image": "https://static.zyda.com/variants/htwrctmcar40veqlj4lkwn1xzg9t/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 128, "name": "Make your own Bowl with protein", "category": "c10", "popular": false, "badge": "", "price": 380, "desc": "", "image": "https://static.zyda.com/4qlh387duwgsedog7ggp750qyetf", "hasSizes": false, "sizes": [], "addons": []}, {"id": 129, "name": "Make your own Bowl without protein", "category": "c10", "popular": false, "badge": "", "price": 215, "desc": "", "image": "https://static.zyda.com/8hagntx4sba29wgrcatxmdww8ph7", "hasSizes": false, "sizes": [], "addons": []}, {"id": 130, "name": "Shrimp Warm Bowls", "category": "c10", "popular": false, "badge": "", "price": 420, "desc": "\"Jasmine rice \nShrimp \nRed and yellow bell pepper\nPineapple\nShredded carrots\nFresh parsley & coriander & leek mix\nRoasted almonds \nSemi pickled onion", "image": "https://static.zyda.com/cuva8ixplxnqijafs0hfa5n1xhmn", "hasSizes": false, "sizes": [], "addons": []}, {"id": 131, "name": "Chicko de Gallo Bowl.", "category": "c10", "popular": false, "badge": "", "price": 290, "desc": "\"Brown rice\nSpicy chicken\nRed kidney beans\nGrilled bell peppers red and yellow\nPico de Gallo\nBBQ sauce\nBaked tortilla sticks\"", "image": "https://static.zyda.com/iblgqq8keu8sjejlvebs1cfdi5yk", "hasSizes": false, "sizes": [], "addons": []}, {"id": 132, "name": "Freek’n Chicken Bowl", "category": "c10", "popular": false, "badge": "", "price": 290, "desc": "Fereek 150, Red cabbage 30, Grated carrots 40, green pepper  40, red pepper 40, chicken 55, yogert with herbs dressing 40", "image": "https://static.zyda.com/q4u10x7vrf11uiggj36gedeiig7r", "hasSizes": false, "sizes": [], "addons": []}, {"id": 133, "name": "Better Beef Bowl", "category": "c10", "popular": false, "badge": "", "price": 350, "desc": "\"Jasmine rice \nShredded beef\nRed pickled cabbage\nPico de Gallo\nRed kidney beans\nMushroom sautéed.\nBroccoli\nTeriyaki sauce\"", "image": "https://static.zyda.com/mszik41g88uzkq7by4zo0628u7mx", "hasSizes": false, "sizes": [], "addons": []}, {"id": 134, "name": "Mixed Berries Protein Smoothie", "category": "c11", "popular": false, "badge": "", "price": 250, "desc": "A refreshing protein smoothie blended with mixed berries for a rich fruity flavor and a smooth creamy texture.", "image": "https://static.zyda.com/34ca9g7jgo0ovs53gsy3kgnqeyp3", "hasSizes": false, "sizes": [], "addons": []}, {"id": 135, "name": "ماتشا القوة الثابتة", "category": "c11", "popular": false, "badge": "", "price": 240, "desc": "ماتشا ممزوجة ببروتين Keep Going بالفراولة لمنحك دفعة سلسة ومتوازنة من الطاقة", "image": "https://static.zyda.com/variants/uj5t3fecog89iid9unnp6tmdwmqh/327db254c782280f8981701dd59d82fc59ea5221ea385e9afd00182eea055f79", "hasSizes": false, "sizes": [], "addons": []}, {"id": 136, "name": "موكا معزز بالطاقة", "category": "c11", "popular": false, "badge": "", "price": 200, "desc": "موكا ممزوجة ببروتين **Keep Going** بالشوكولاتة لتجربة غنية ومُرضية تمنحك طاقة متجددة.", "image": "https://static.zyda.com/1pmdx81eg05qkyiryg7y424fo6r6", "hasSizes": false, "sizes": [], "addons": []}, {"id": 137, "name": "هستلر لاتيه", "category": "c11", "popular": false, "badge": "", "price": 200, "desc": "إسبريسو ممزوج ببروتين فانيليا Keep Going لمزيج سلس ومنعش يمنحك طاقة.", "image": "https://static.zyda.com/prum0zz3njhbxsil6124nyr5v2qj", "hasSizes": false, "sizes": [], "addons": []}];
+
+const COMBO = { key: 'none', id: 0, name: '', price: 0 };
+
+const state = {
+  selectedCategory: 'all', searchQuery: '', orderMode: 'table', tableNumber: 'ترابيزة 3',
+  cart: [], activeModalItem: null, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1
+};
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON_PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+
+
+/* ---------- تعبئة الصفحة من SITE ---------- */
+function renderSite() {
+  document.title = SITE.brand + ' — اطلب من الموبايل';
+  $('brandName').textContent = SITE.brand;
+  $('brandTagline').textContent = SITE.tagline;
+  $('brandHours').textContent = SITE.hours;
+
+  $('tableNumberSelect').innerHTML = (SITE.tables || []).map((t, i) =>
+    `<option${i === 0 ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  state.tableNumber = (SITE.tables && SITE.tables[0]) || '';
+
+  const n = SITE.notice || {};
+  const showNotice = !!(n.title || n.text);
+  $('noticeBox').classList.toggle('hidden', !showNotice);
+  $('noticeLabel').textContent = n.label || '';
+  $('noticeTitle').textContent = n.title || '';
+  $('noticeText').textContent = n.text || '';
+
+  const f = SITE.footer || {};
+  $('footerTitle').textContent = f.title || SITE.brand;
+  $('footerLine').textContent = f.line || '';
+  $('footerCredit').textContent = f.credit || '';
+  $('footerCredit').classList.toggle('hidden', !f.credit);
+
+  if (!SITE.delivery) {
+    $('modeDeliveryBtn').classList.add('hidden');
+    $('modeTableBtn').style.gridColumn = 'span 2';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', renderSite);
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategories(); renderMenu(); updateCartUI();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  ['previewModal', 'cartDrawer', 'itemModal'].some(id => {
+    if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); syncLock(); return true; }
+  });
+});
+
+function syncLock() {
+  const open = ['itemModal', 'cartDrawer', 'previewModal'].some(id => !$(id).classList.contains('hidden'));
+  document.documentElement.classList.toggle('lock', open);
+}
+
+/* ---------- order mode ---------- */
+function setOrderMode(mode) {
+  state.orderMode = mode;
+  const isTable = mode === 'table';
+  $('modeTableBtn').setAttribute('aria-checked', isTable);
+  $('modeDeliveryBtn').setAttribute('aria-checked', !isTable);
+  $('tableSelectorBox').classList.toggle('hidden', !isTable);
+  $('deliveryHintBox').classList.toggle('hidden', isTable);
+}
+function updateTableNumber(val) { state.tableNumber = val; showToast(`تم اختيار ${val}`); }
+
+/* ---------- categories / search ---------- */
+function renderCategories() {
+  $('categoryTabs').innerHTML = CATEGORIES.map(c =>
+    `<button class="tab" role="tab" aria-selected="${state.selectedCategory === c.id}" onclick="selectCategory('${c.id}')">${c.name}</button>`
+  ).join('');
+}
+function selectCategory(id) { state.selectedCategory = id; renderCategories(); renderMenu(); }
+function handleSearch(val) {
+  state.searchQuery = val.trim();
+  $('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+  renderMenu();
+}
+function clearSearch() { $('searchInput').value = ''; handleSearch(''); }
+function resetFilters() { clearSearch(); selectCategory('all'); }
+
+/* ---------- menu ---------- */
+function renderMenu() {
+  const filtered = MENU_ITEMS.filter(item => {
+    const inCat = state.selectedCategory === 'all' ? true
+      : state.selectedCategory === 'popular' ? item.popular
+      : item.category === state.selectedCategory;
+    const q = state.searchQuery;
+    return inCat && (!q || item.name.includes(q) || item.desc.includes(q));
+  });
+
+  const cat = CATEGORIES.find(c => c.id === state.selectedCategory);
+  $('currentCategoryTitle').textContent = state.searchQuery ? `نتائج البحث عن "${state.searchQuery}"` : (cat ? cat.name : 'كل الأصناف');
+  $('itemsCountLabel').textContent = `${filtered.length} صنف`;
+
+  const empty = filtered.length === 0;
+  $('emptyState').classList.toggle('hidden', !empty);
+  $('menuContainer').innerHTML = empty ? '' : filtered.map(item => {
+    const qty = state.cart.filter(c => c.itemId === item.id).reduce((s, c) => s + c.qty, 0);
+    const control = qty > 0
+      ? `<div class="stepper">
+           <button class="round" onclick="quickDecreaseItem(${item.id})" aria-label="تقليل">${ICON_MINUS}</button>
+           <span class="n">${qty}</span>
+           <button class="round fill" onclick="openItemModal(${item.id})" aria-label="زيادة">${ICON_PLUS}</button>
+         </div>`
+      : `<button class="round fill" onclick="quickAddSimple(${item.id})" aria-label="أضف ${esc(item.name)}">${ICON_PLUS}</button>`;
+    return `
+      <li class="item">
+        <div class="item-body">
+          <button class="item-name" onclick="openItemModal(${item.id})">${esc(item.name)}</button>
+          ${item.badge ? `<span class="item-tag">${esc(item.badge)}</span>` : ''}
+          <p class="item-desc">${esc(item.desc)}</p>
+          <div class="item-foot">
+            <span class="item-price">${fmt(item.price)}<small>ج.م</small></span>
+            ${control}
+          </div>
+        </div>
+        <button class="thumb" onclick="openItemModal(${item.id})" aria-label="تفاصيل ${esc(item.name)}" tabindex="-1">
+          <img src="${item.image}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(item.name).charAt(0)}'))">
+        </button>
+      </li>`;
+  }).join('');
+}
+
+function addToCart(entry) {
+  const i = state.cart.findIndex(c => c.cartKey === entry.cartKey);
+  if (i > -1) state.cart[i].qty += entry.qty; else state.cart.push(entry);
+}
+function refresh() { renderMenu(); updateCartUI(); }
+
+function quickAddCombo() {
+  addToCart({ cartKey: COMBO.key, itemId: COMBO.id, name: COMBO.name, unitPrice: COMBO.price, qty: 1, sizeName: '', addonsNames: [], note: '' });
+  refresh(); showToast('تمت إضافة عرض اليوم');
+}
+function quickAddSimple(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  const size = item.hasSizes && item.sizes.length ? item.sizes[0] : null;
+  const sizeName = size ? size.name : '';
+  addToCart({ cartKey: `${item.id}_${sizeName}__`, itemId: item.id, name: item.name,
+    unitPrice: item.price + (size ? size.extraPrice : 0), qty: 1, sizeName, addonsNames: [], note: '' });
+  refresh(); showToast(`تمت إضافة ${item.name}`);
+}
+function quickDecreaseItem(itemId) {
+  for (let i = state.cart.length - 1; i >= 0; i--) {
+    if (state.cart[i].itemId === itemId) {
+      if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1);
+      break;
+    }
+  }
+  refresh();
+}
+
+/* ---------- item sheet ---------- */
+function openItemModal(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  Object.assign(state, { activeModalItem: item, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1 });
+
+  $('modalCover').innerHTML = `
+    <img src="${item.image}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'${esc(item.name).charAt(0)}'}))">
+    <button class="close" onclick="closeItemModal()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+
+  $('modalItemName').textContent = item.name;
+  $('modalItemDesc').textContent = item.desc;
+  $('modalBasePrice').textContent = fmt(item.price);
+  $('modalItemNote').value = '';
+  $('modalQtyValue').textContent = '1';
+
+  const hasSizes = item.hasSizes && item.sizes.length > 0;
+  $('modalSizesSection').classList.toggle('hidden', !hasSizes);
+  if (hasSizes) renderModalSizes();
+
+  const hasAddons = item.addons && item.addons.length > 0;
+  $('modalAddonsSection').classList.toggle('hidden', !hasAddons);
+  if (hasAddons) renderModalAddons();
+
+  updateModalButtonPrice();
+  $('itemModal').classList.remove('hidden'); syncLock();
+}
+
+function priceLabel(n, zeroText) {
+  if (n === 0) return zeroText;
+  return n > 0 ? `+${fmt(n)} ج.م` : `−${fmt(Math.abs(n))} ج.م`;
+}
+function renderModalSizes() {
+  const item = state.activeModalItem;
+  $('modalSizesContainer').innerHTML = item.sizes.map((s, i) => `
+    <label class="opt radio">
+      <input type="radio" name="size" ${i === state.modalSelectedSizeIndex ? 'checked' : ''} onchange="selectModalSize(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(s.name)}</span>
+      <span class="pr">${priceLabel(s.extraPrice, '')}</span>
+    </label>`).join('');
+}
+function selectModalSize(i) { state.modalSelectedSizeIndex = i; updateModalButtonPrice(); }
+
+function renderModalAddons() {
+  const item = state.activeModalItem;
+  $('modalAddonsContainer').innerHTML = item.addons.map((a, i) => `
+    <label class="opt check">
+      <input type="checkbox" onchange="toggleModalAddon(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(a.name)}</span>
+      <span class="pr">${priceLabel(a.price, 'مجاناً')}</span>
+    </label>`).join('');
+}
+function toggleModalAddon(i) {
+  const p = state.modalSelectedAddons.indexOf(i);
+  if (p > -1) state.modalSelectedAddons.splice(p, 1); else state.modalSelectedAddons.push(i);
+  updateModalButtonPrice();
+}
+function changeModalQty(d) {
+  state.modalQty = Math.max(1, state.modalQty + d);
+  $('modalQtyValue').textContent = state.modalQty;
+  updateModalButtonPrice();
+}
+function calculateModalUnitPrice() {
+  const item = state.activeModalItem; if (!item) return 0;
+  let unit = item.price;
+  if (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) unit += item.sizes[state.modalSelectedSizeIndex].extraPrice;
+  state.modalSelectedAddons.forEach(i => { if (item.addons[i]) unit += item.addons[i].price; });
+  return unit;
+}
+function updateModalButtonPrice() { $('modalTotalBtnPrice').textContent = fmt(calculateModalUnitPrice() * state.modalQty); }
+
+function confirmAddItemToCart() {
+  const item = state.activeModalItem; if (!item) return;
+  const sizeName = (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) ? item.sizes[state.modalSelectedSizeIndex].name : '';
+  const addonsNames = state.modalSelectedAddons.map(i => item.addons[i].name);
+  const note = $('modalItemNote').value.trim();
+  addToCart({ cartKey: `${item.id}_${sizeName}_${addonsNames.join(',')}_${note}`, itemId: item.id, name: item.name,
+    unitPrice: calculateModalUnitPrice(), qty: state.modalQty, sizeName, addonsNames, note });
+  const q = state.modalQty;
+  closeItemModal(); refresh();
+  showToast(`تمت إضافة ${q} × ${item.name}`);
+}
+function closeItemModal() { $('itemModal').classList.add('hidden'); syncLock(); }
+
+/* ---------- cart ---------- */
+function updateCartUI() {
+  const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+  const total = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  $('floatingCartBar').classList.toggle('hidden', qty === 0);
+  $('cartBadgeCount').textContent = qty;
+  $('cartBarTotal').textContent = fmt(total);
+}
+function openCartDrawer() {
+  if (!state.cart.length) return;
+  const isTable = state.orderMode === 'table';
+  $('cartOrderTypeSubtitle').textContent = isTable ? `داخل الكافيه، ${state.tableNumber}` : 'توصيل / تيك أواي';
+  $('deliveryAddressBox').classList.toggle('hidden', isTable);
+  renderCartItems();
+  $('cartDrawer').classList.remove('hidden'); syncLock();
+}
+function closeCartDrawer() { $('cartDrawer').classList.add('hidden'); syncLock(); }
+
+function renderCartItems() {
+  let subtotal = 0;
+  $('cartItemsList').innerHTML = state.cart.map((it, idx) => {
+    const t = it.unitPrice * it.qty; subtotal += t;
+    const det = [];
+    if (it.sizeName) det.push(`الحجم: ${esc(it.sizeName)}`);
+    if (it.addonsNames.length) det.push(`إضافات: ${it.addonsNames.map(esc).join('، ')}`);
+    if (it.note) det.push(`ملاحظة: ${esc(it.note)}`);
+    return `
+      <div class="line">
+        <div class="info">
+          <h4>${esc(it.name)}</h4>
+          ${det.length ? `<p class="det">${det.join(' | ')}</p>` : ''}
+          <p class="tot">${fmt(t)} ج.م</p>
+        </div>
+        <div class="stepper">
+          <button class="round" onclick="updateCartItemQty(${idx},-1)" aria-label="تقليل">${ICON_MINUS}</button>
+          <span class="n">${it.qty}</span>
+          <button class="round fill" onclick="updateCartItemQty(${idx},1)" aria-label="زيادة">${ICON_PLUS}</button>
+        </div>
+      </div>`;
+  }).join('');
+  $('summarySubtotal').textContent = fmt(subtotal);
+  $('summaryGrandTotal').textContent = fmt(subtotal);
+}
+function updateCartItemQty(i, d) {
+  state.cart[i].qty += d;
+  if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
+  refresh();
+  if (!state.cart.length) closeCartDrawer(); else renderCartItems();
+}
+function clearCart() { state.cart = []; refresh(); closeCartDrawer(); showToast('تم مسح السلة'); }
+
+/* ---------- WhatsApp ---------- */
+function buildWhatsAppMessage() {
+  const name = $('customerNameInput').value.trim();
+  const address = $('deliveryAddressInput').value.trim();
+  const note = $('generalOrderNote').value.trim();
+  const sep = '----------------';
+  let total = 0;
+  const L = [`*طلب جديد - ${CAFE_NAME}*`, sep];
+
+  if (state.orderMode === 'table') {
+    L.push(`نوع الطلب: داخل الكافيه (${state.tableNumber})`);
+  } else {
+    L.push('نوع الطلب: توصيل / تيك أواي');
+    if (address) L.push(`العنوان / الموبايل: ${address}`);
+  }
+  if (name) L.push(`الاسم: ${name}`);
+  L.push(sep, '*الأصناف:*');
+
+  state.cart.forEach((it, i) => {
+    const t = it.unitPrice * it.qty; total += t;
+    let s = `${i + 1}. ${it.name} (×${it.qty}) - ${fmt(t)} ج.م`;
+    if (it.sizeName) s += `\n   الحجم: ${it.sizeName}`;
+    if (it.addonsNames.length) s += `\n   إضافات: ${it.addonsNames.join('، ')}`;
+    if (it.note) s += `\n   ملاحظة: ${it.note}`;
+    L.push(s);
+  });
+
+  L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
+  L.push('', 'ملاحظة: الأسعار من منيو المطعم الرسمي وقابلة للتغيير.');
+  if (note) L.push(`ملاحظات: ${note}`);
+  return L.join('\n');
+}
+
+let lastGeneratedWhatsAppUrl = '';
+function submitOrderToWhatsApp(previewOnly) {
+  if (!CAFE_WHATSAPP_NUMBER && !SITE.phone) { showToast('رقم المطعم مش متظبط في الصفحة'); return; }
+  if (!previewOnly && state.orderMode === 'delivery' && !$('deliveryAddressInput').value.trim()) {
+    showToast('اكتب عنوان التوصيل أو رقم الموبايل');
+    $('deliveryAddressInput').focus();
+    return;
+  }
+  const msg = buildWhatsAppMessage();
+  lastGeneratedWhatsAppUrl = CAFE_WHATSAPP_NUMBER ? `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}` : `tel:${SITE.phone}`;
+  if (previewOnly) {
+    $('whatsappMessagePreviewText').textContent = msg;
+    $('previewModal').classList.remove('hidden'); syncLock();
+  } else {
+    window.open(lastGeneratedWhatsAppUrl, '_blank');
+  }
+}
+function openRealWhatsApp() { if (lastGeneratedWhatsAppUrl) window.open(lastGeneratedWhatsAppUrl, '_blank'); }
+function closePreview() { $('previewModal').classList.add('hidden'); syncLock(); }
+function copyPreviewMessage() {
+  const text = $('whatsappMessagePreviewText').textContent;
+  const done = () => showToast('تم نسخ الطلب');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallbackCopy);
+  } else { fallbackCopy(); }
+  function fallbackCopy() {
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+  }
+}
+
+function closeModalOnBackdrop(e, id) {
+  if (e.target.id === id) { $(id).classList.add('hidden'); syncLock(); }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  $('toastText').textContent = msg;
+  $('toastNotification').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toastNotification').classList.add('hidden'), 2200);
+}
+</script>
+</body>
+</html>
