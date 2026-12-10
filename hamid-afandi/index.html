@@ -1,276 +1,934 @@
-<!doctype html>
+<!DOCTYPE html>
+
+
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>حميد أفندي · المنيو</title>
-<meta name="description" content="منيو كافيه حميد أفندي في المنصورة: الإسبريسو والقهوة التركية والساخنة والباردة، العصائر، الميلك شيك، البوبا، الماتشا والحلويات.">
-<meta name="theme-color" content="#1b1008">
-<meta property="og:title" content="حميد أفندي · المنيو">
-<meta property="og:description" content="قهوة مصرية بتراث من ١٩٧٥">
-<meta property="og:type" content="restaurant.menu">
+<meta name="theme-color" content="#4B2E1E">
+<meta name="description" content="">
+<title id="pageTitle"></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#FBF7F1; --band:#F3EBDF; --ink:#191411; --muted:#7B6E60;
-  --line:#E7DBCB; --brand:#AC130D; --brand-dk:#7C0E09; --white:#fff;
-  --maxw:1000px;
-  --font-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --font-display:'Amiri','IBM Plex Sans Arabic',serif;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-bottom:78px;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;font-weight:700}
-button{font:inherit}
-
-/* ---------- top bar ---------- */
-.topbar{position:fixed;inset-inline:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);
-  background:linear-gradient(to bottom,rgba(10,8,6,.55),rgba(10,8,6,0));transition:background .25s ease,border-color .25s ease}
-.topbar.on{background:rgba(251,247,241,.95);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);
-  box-shadow:0 6px 24px -18px rgba(25,20,17,.5)}
-.tb-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;transition:color .25s}
-.topbar.on .brand{color:var(--ink)}
-.brand img{width:30px;height:30px;border-radius:8px;object-fit:cover}
-.brand span{font-family:var(--font-display);font-size:21px;line-height:1;padding-top:2px}
-.icon-btn{background:rgba(255,255,255,.14);border:0;color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:.2s}
-.topbar.on .icon-btn{background:rgba(25,20,17,.06);color:var(--ink)}
-.rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 18px;scroll-snap-type:x proximity;height:0;opacity:0;overflow-y:hidden;transition:height .2s ease,opacity .2s ease,padding .2s ease}
-.topbar.on .rail{height:46px;opacity:1;padding:4px 18px 10px}
-.rail::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;scroll-snap-align:center;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap;
-  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:.2s}
-.topbar.on .chip{color:var(--ink);background:#fff;border-color:var(--line)}
-.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-.topbar.on .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:min(80vh,640px);display:flex;align-items:flex-end;background:#0f0c0a;overflow:hidden}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.hero-grad{position:absolute;inset:0;background:
-  linear-gradient(to top,rgba(12,9,7,.96) 0%,rgba(12,9,7,.78) 30%,rgba(12,9,7,.18) 62%,rgba(12,9,7,.55) 100%)}
-.hero-in{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px 30px}
-.kicker{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);margin-bottom:10px}
-.hero h1{font-family:var(--font-display);color:#fff;font-size:clamp(54px,17vw,104px);line-height:.95;letter-spacing:0}
-.hero .tag{color:rgba(255,255,255,.86);font-size:15px;margin:10px 0 0;max-width:26ch}
-.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:rgba(255,255,255,.6);font-size:12.5px;margin-top:14px}
-.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
-  border:1px solid transparent;transition:.2s}
-.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px -14px rgba(172,19,13,.9)}
-.btn.primary:hover{background:var(--brand-dk)}
-.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
-.btn.ghost:hover{background:rgba(255,255,255,.18)}
-
-/* ---------- sections ---------- */
-.sec{background:var(--paper);scroll-margin-top:108px}
-.sec.alt{background:var(--band)}
-.sec-in{max-width:var(--maxw);margin:0 auto;padding:34px 20px 8px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.num{display:block;font-family:var(--font-display);font-size:13px;letter-spacing:.16em;color:var(--brand);margin-bottom:2px}
-.sec-head h2{font-family:var(--font-display);font-size:clamp(27px,7.4vw,38px);line-height:1.15}
-.cnt{font-size:12px;color:var(--muted);white-space:nowrap;padding-bottom:5px}
-.items{list-style:none;margin:0;padding:0}
-.item{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgba(231,219,203,.75);height:100%}
-.sec.alt .item{border-bottom-color:rgba(214,199,178,.7)}
-.item:last-child{border-bottom:0}
-.thumb{flex:0 0 92px;width:92px;height:92px;border-radius:17px;overflow:hidden;background:#e8ddcd;position:relative;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 16px -12px rgba(25,20,17,.6)}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb.empty{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#efe4d3,#efe4d3 6px,#e9ddca 6px,#e9ddca 12px)}
-.thumb.empty span{font-family:var(--font-display);font-size:26px;color:#b9a88f}
-.ibody{flex:1;min-width:0}
-.irow{display:flex;align-items:baseline;gap:8px}
-.irow h3{font-size:16.5px;font-weight:600;line-height:1.5}
-.lead{flex:1;min-width:10px;border-bottom:1px dotted #d8c8b1;transform:translateY(-5px)}
-.price{font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
-.price i{font-style:normal;font-weight:400;font-size:11px;color:var(--muted);margin-inline-start:3px}
-.price.from{font-size:13.5px;color:var(--brand)}
-.price.from i{color:var(--brand);opacity:.7}
-.idesc{margin:3px 0 0;font-size:13px;line-height:1.75;color:var(--muted);overflow-wrap:break-word}
-.vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.vars span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--muted)}
-.vars b{font-weight:600;color:var(--ink)}
-.vars em{font-style:normal;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
-.items.dense .item{padding:11px 0}
-.items.dense .thumb{flex-basis:56px;width:56px;height:56px;border-radius:13px}
-.items.dense .irow h3{font-size:15px}
-
-/* ---------- photo band ---------- */
-.band{margin:14px 0 0;position:relative;background:#e8ddcd;overflow:hidden}
-.band img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.band figcaption{position:absolute;inset-inline-start:16px;bottom:14px;padding:7px 14px;border-radius:999px;
-  background:rgba(12,9,7,.62);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:600}
-@media(min-width:760px){
-  .band{max-width:var(--maxw);margin:18px auto 0;border-radius:20px}
-  .band img{aspect-ratio:21/9}
+:root {
+  --paper: #FBFAF7;
+  --ink: #26201B;
+  --ink-2: #6B635B;
+  --line: #E7E2DA;
+  --fill: #F2EEE8;
+  --brand: #4B2E1E;
+  --wa: #1F8F4C;
+  --danger: #B3261E;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
 }
 
-/* ---------- footer ---------- */
-.foot{background:#12100e;color:#f6efe6;margin-top:34px;padding:38px 20px 100px}
-.foot-in{max-width:var(--maxw);margin:0 auto}
-.foot h2{font-family:var(--font-display);font-size:clamp(28px,8vw,40px);line-height:1.1;margin-bottom:4px}
-.foot .sub{color:rgba(246,239,230,.55);font-size:13.5px;margin:0 0 22px}
-.branches{display:grid;gap:10px}
-@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
-.branch{display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 16px 14px;transition:.2s}
-.branch:hover{background:rgba(255,255,255,.09)}
-.b-name{display:block;font-weight:600;font-size:15px}
-.b-addr{display:block;color:rgba(246,239,230,.58);font-size:13px;margin-top:2px}
-.b-cta{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13px;font-weight:600;color:#fff;
-  background:var(--brand);padding:9px 14px;border-radius:11px}
-.note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:rgba(246,239,230,.42);font-size:11.5px;line-height:1.8}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: 130px; }
+html.lock { overflow: hidden; }
 
-/* ---------- order bar ---------- */
-.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;align-items:center;gap:8px;justify-content:center;
-  padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(18,16,14,.94);backdrop-filter:blur(14px);
-  border-top:1px solid rgba(255,255,255,.08)}
-.orderbar .lbl{color:rgba(246,239,230,.6);font-size:12px;white-space:nowrap}
-.orderbar a{flex:1;max-width:180px;text-align:center;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;padding:11px 10px;border-radius:12px}
-.orderbar a:last-child{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
-
-/* ---------- search ---------- */
-.searchwrap{position:fixed;inset-inline:0;top:0;z-index:70;background:rgba(251,247,241,.98);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:8px;
-  transform:translateY(-105%);transition:transform .22s ease}
-.searchwrap.open{transform:translateY(0)}
-.searchwrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
-.searchwrap input:focus{outline:2px solid rgba(172,19,13,.35);outline-offset:1px}
-.searchwrap button{border:0;background:rgba(25,20,17,.06);border-radius:12px;padding:0 14px;font-size:13px;color:var(--ink);cursor:pointer}
-.empty{display:none;text-align:center;color:var(--muted);padding:56px 20px;font-size:14px}
-.empty.on{display:block}
-
-/* ---------- motion ---------- */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .searchwrap{transition:none}
+body {
+  margin: 0;
+  background: #E9E5DE;
+  color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- wide ---------- */
-@media(min-width:760px){
-  .sec-in{padding:44px 28px 10px}
-  .items{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
-  .thumb{flex-basis:104px;width:104px;height:104px;border-radius:18px}
-  .irow h3{font-size:17.5px}
-  .idesc{font-size:13.5px}
-  .strip{gap:12px;padding:0 28px}
-  .hero-in{padding:0 28px 44px}
-  .hero .tag{font-size:17px}
-}
-@media(min-width:1100px){
-  .hero{min-height:600px}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+.hidden { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin-inline: auto;
+  background: var(--paper);
+  padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
 }
 
-.hero.nophoto{min-height:min(58vh,440px);align-items:flex-end}
-.hero.nophoto .hero-in{padding-top:96px}
+/* ---------- Header ---------- */
+.top { padding: 28px 20px 20px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.2px; }
+.top .sub { margin-top: 4px; color: var(--ink-2); }
+.top .hours { margin-top: 2px; color: var(--ink-2); font-size: 13px; }
+
+.mode {
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 20px; padding: 3px;
+  background: var(--fill); border-radius: var(--r-md);
+}
+.mode button {
+  padding: 9px 8px; border-radius: 9px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  transition: background .15s, color .15s;
+}
+.mode button[aria-checked="true"] {
+  background: #fff; color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 2px rgba(38,32,27,.12);
+}
+
+#tableSelectorBox{display:none!important}
+.mode-extra {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 12px; font-size: 14px; color: var(--ink-2);
+}
+.select {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: var(--r-sm); padding: 7px 10px; font-size: 14px; font-weight: 500;
+}
+
+/* ---------- Sticky search + tabs ---------- */
+.sticky {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(251,250,247,.96);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.search { position: relative; padding: 12px 20px 4px; }
+.search input {
+  width: 100%; height: 42px;
+  border: 1px solid var(--line); background: #fff; border-radius: var(--r-md);
+  padding-inline: 40px 38px; font-size: 14px;
+}
+.search input::placeholder { color: #9A9188; }
+.search input:focus { outline: none; border-color: var(--brand); }
+.search .ico-search { position: absolute; inset-inline-start: 32px; top: 33px; transform: translateY(-50%); color: var(--ink-2); }
+.search .clear {
+  position: absolute; inset-inline-end: 24px; top: 33px; transform: translateY(-50%);
+  width: 28px; height: 28px; display: grid; place-items: center; color: var(--ink-2);
+}
+
+.tabs { display: flex; gap: 22px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; padding: 10px 0 11px;
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+}
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--brand); }
+
+/* ---------- Offer ---------- */
+.offer {
+  margin: 20px 20px 0; padding: 16px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.offer-label { font-size: 12px; color: var(--ink-2); }
+.offer h2 { font-size: 15px; font-weight: 600; line-height: 1.5; margin-top: 2px; }
+.offer .price { margin-top: 4px; font-size: 14px; }
+.offer .price strong { font-weight: 700; font-size: 17px; }
+.offer .price s { color: var(--ink-2); margin-inline-start: 8px; font-size: 13px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: var(--r-md);
+  font-size: 15px; font-weight: 600; transition: opacity .15s, background .15s;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { opacity: .92; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { opacity: .92; }
+.btn-line { border: 1px solid var(--line); background: #fff; }
+.btn-line:hover { background: var(--fill); }
+.btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; flex: none; }
+.btn-block { width: 100%; }
+
+/* ---------- List ---------- */
+.list-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 26px 20px 6px;
+}
+.list-head h2 { font-size: 18px; font-weight: 600; }
+.list-head span { font-size: 13px; color: var(--ink-2); }
+
+.items { padding: 0 20px; }
+.item {
+  display: flex; gap: 14px; padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; }
+.item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-name { text-align: start; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.item-tag { font-size: 12px; color: var(--brand); font-weight: 500; margin-top: 1px; }
+.item-desc {
+  margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.item-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.item-price { font-size: 15px; font-weight: 600; }
+.item-price small { font-size: 12px; font-weight: 400; color: var(--ink-2); margin-inline-start: 3px; }
+
+.thumb {
+  flex: none; width: 96px; height: 96px; border-radius: var(--r-md);
+  background: var(--fill); overflow: hidden; display: grid; place-items: center;
+  font-size: 26px; font-weight: 600; color: var(--ink-2);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.round {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+}
+.round:hover { background: var(--fill); }
+.round.fill { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper .n { min-width: 20px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.empty { text-align: center; padding: 56px 20px; color: var(--ink-2); }
+.empty h3 { color: var(--ink); font-size: 16px; font-weight: 600; }
+.empty p { margin: 4px 0 18px; font-size: 14px; }
+
+.foot { margin-top: 24px; padding: 20px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-2); }
+.foot strong { display: block; color: var(--ink); font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.foot .credit { margin-top: 10px; font-size: 12px; }
+
+/* ---------- Cart bar ---------- */
+.cartbar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  max-width: 480px; margin-inline: auto;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--paper) 70%, rgba(251,250,247,0));
+}
+.cartbar button {
+  width: 100%; min-height: 54px; padding: 0 18px;
+  background: var(--brand); color: #fff; border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; box-shadow: 0 4px 14px rgba(38,32,27,.22);
+}
+.cartbar .count {
+  min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px;
+  background: rgba(255,255,255,.18); display: inline-grid; place-items: center;
+  font-size: 13px; margin-inline-end: 10px; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sheets ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(38,32,27,.5);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fade .2s ease-out;
+}
+.sheet {
+  width: 100%; max-width: 480px; max-height: 92vh;
+  background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: rise .28s cubic-bezier(.2,.8,.2,1);
+}
+.sheet-scroll { overflow-y: auto; flex: 1; }
+.sheet-foot {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line); background: var(--paper);
+}
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line);
+}
+.sheet-head h3 { font-size: 18px; font-weight: 600; }
+.sheet-head p { font-size: 13px; color: var(--ink-2); }
+
+.cover { position: relative; height: 190px; background: var(--fill); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover .noimg { height: 100%; display: grid; place-items: center; font-size: 44px; font-weight: 600; color: var(--ink-2); }
+.cover .close {
+  position: absolute; top: 12px; inset-inline-start: 12px;
+  width: 36px; height: 36px; border-radius: 50%; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+
+.pad { padding: 20px; }
+.m-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.m-title h3 { font-size: 21px; font-weight: 700; line-height: 1.4; }
+.m-title .p { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.m-title .p small { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.m-desc { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+
+.group { margin-top: 24px; }
+.group h4 { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+.group h4 span { font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.opts { margin-top: 6px; }
+
+.opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 14px;
+}
+.opts .opt:last-child { border-bottom: 0; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.mark {
+  flex: none; width: 20px; height: 20px; border: 1.5px solid #B9B1A6; background: #fff;
+  display: grid; place-items: center;
+}
+.opt.radio .mark { border-radius: 50%; }
+.opt.check .mark { border-radius: 5px; }
+.opt input:checked + .mark { border-color: var(--brand); background: var(--brand); }
+.opt input:checked + .mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.opt.check input:checked + .mark::after { width: 5px; height: 9px; border-radius: 0; background: none; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.opt input:focus-visible + .mark { outline: 2px solid var(--brand); outline-offset: 2px; }
+.opt .nm { flex: 1; }
+.opt .pr { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.field label { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.field input {
+  width: 100%; height: 44px; border: 1px solid var(--line); background: #fff;
+  border-radius: var(--r-md); padding: 0 14px; font-size: 14px;
+}
+.field input:focus { outline: none; border-color: var(--brand); }
+.field + .field { margin-top: 14px; }
+
+.add-row { display: flex; align-items: center; gap: 14px; }
+.add-row .btn { flex: 1; justify-content: space-between; }
+
+/* ---------- Cart ---------- */
+.line { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.line:last-child { border-bottom: 0; }
+.line .info { flex: 1; min-width: 0; }
+.line h4 { font-size: 15px; font-weight: 600; }
+.line .det { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.line .tot { font-size: 14px; font-weight: 600; margin-top: 4px; }
+.line .stepper { align-self: center; }
+
+.panel { margin-top: 20px; }
+.panel h4 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.sum { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.sum div { display: flex; justify-content: space-between; padding: 3px 0; color: var(--ink-2); }
+.sum .grand { color: var(--ink); font-size: 17px; font-weight: 700; padding-top: 10px; }
+.link-danger { color: var(--danger); font-size: 14px; font-weight: 500; }
+.stack { display: grid; gap: 8px; }
+
+.preview {
+  background: var(--fill); border-radius: var(--r-md); padding: 16px;
+  font-size: 14px; line-height: 1.8; white-space: pre-line;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  z-index: 70; max-width: calc(100% - 32px);
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 10px;
+  font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (min-width: 560px) {
+  .overlay { align-items: center; }
+  .sheet { border-radius: var(--r-lg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
-<div class="topbar" id="topbar">
-  <div class="tb-in">
-    <a class="brand" href="#top"><span>حميد أفندي</span></a>
-    <button class="icon-btn" id="searchBtn" aria-label="ابحث في المنيو">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+
+<div class="app">
+
+  <header class="top">
+    <h1 id="brandName"></h1>
+    <p class="sub" id="brandTagline"></p>
+    <p class="hours" id="brandHours"></p>
+
+    <div class="mode" role="radiogroup" aria-label="نوع الطلب">
+      <button id="modeTableBtn" role="radio" aria-checked="true" onclick="setOrderMode('table')">استلام من الفرع</button>
+      <button id="modeDeliveryBtn" role="radio" aria-checked="false" onclick="setOrderMode('delivery')">توصيل / تيك أواي</button>
+    </div>
+
+    <div id="tableSelectorBox" class="mode-extra">
+      <label for="tableNumberSelect">رقم الترابيزة</label>
+      <select id="tableNumberSelect" class="select" onchange="updateTableNumber(this.value)"></select>
+    </div>
+    <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، وبعدها كمّل الطلب من موقع المحل.</p>
+  </header>
+
+<section id="noticeBox" class="offer" aria-label="ملاحظة" style="display:block">
+    <p class="offer-label" id="noticeLabel"></p>
+    <h2 id="noticeTitle"></h2>
+    <p class="price" id="noticeText" style="font-size:13px;color:var(--ink-2);line-height:1.6"></p>
+  </section>
+
+  <div class="sticky">
+    <div class="search">
+      <svg class="ico-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="ابحث في المنيو" oninput="handleSearch(this.value)" aria-label="بحث في المنيو">
+      <button id="clearSearchBtn" class="clear hidden" onclick="clearSearch()" aria-label="مسح البحث">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="categoryTabs" class="tabs" role="tablist" aria-label="الأقسام"></div>
+  </div>
+
+
+  <main>
+    <div class="list-head">
+      <h2 id="currentCategoryTitle">كل الأصناف</h2>
+      <span id="itemsCountLabel"></span>
+    </div>
+    <ul id="menuContainer" class="items"></ul>
+
+    <div id="emptyState" class="empty hidden">
+      <h3>مفيش نتائج</h3>
+      <p>جرّب كلمة تانية أو اختار قسم مختلف.</p>
+      <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
+    </div>
+
+  
+
+
+  </main>
+
+  <footer class="foot">
+    <strong id="footerTitle"></strong>
+    <span id="footerLine"></span>
+    <p class="credit" id="footerCredit"></p>
+  </footer>
+
+  <div id="floatingCartBar" class="cartbar hidden">
+    <button onclick="openCartDrawer()">
+      <span><span class="count" id="cartBadgeCount">0</span>مراجعة الطلب</span>
+      <span><span id="cartBarTotal">0</span> ج.م</span>
     </button>
   </div>
-  <nav class="rail" id="rail" aria-label="أقسام المنيو"><a class="chip" href="#s1">اسبريسو وقهوة</a><a class="chip" href="#s2">مشروبات ساخنة</a><a class="chip" href="#s3">قهوة تركي</a><a class="chip" href="#s4">قهوة باردة</a><a class="chip" href="#s5">عصائر طازجة</a><a class="chip" href="#s6">كوكتيلات</a><a class="chip" href="#s7">كوكتيل حميد</a><a class="chip" href="#s8">ميلك شيك</a><a class="chip" href="#s9">سموذي</a><a class="chip" href="#s10">مشروبات غازية</a><a class="chip" href="#s11">بوبا</a><a class="chip" href="#s12">ماتشا</a><a class="chip" href="#s13">إضافات</a><a class="chip" href="#s14">حبوب القهوة</a><a class="chip" href="#s15">بان كيك</a><a class="chip" href="#s16">وافل</a></nav>
 </div>
 
-<div class="searchwrap" id="searchwrap">
-  <input id="q" type="search" inputmode="search" placeholder="ابحث عن صنف…" aria-label="ابحث في المنيو">
-  <button id="qclose">إلغاء</button>
-</div>
+<!-- Item sheet -->
+<div id="itemModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'itemModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalItemName">
+    <div class="sheet-scroll">
+      <div class="cover" id="modalCover"></div>
+      <div class="pad">
+        <div class="m-title">
+          <h3 id="modalItemName"></h3>
+          <div class="p"><span id="modalBasePrice"></span> <small>ج.م</small></div>
+        </div>
+        <p id="modalItemDesc" class="m-desc"></p>
 
-<header class="hero nophoto" id="top">
-  
-  <div class="hero-grad"></div>
-  <div class="hero-in">
-    <span class="kicker">المنيو</span>
-    <h1>حميد أفندي</h1>
-    <p class="tag">قهوة مصرية بتراث من ١٩٧٥</p>
-    <div class="hero-meta"><span>133 صنفًا في 16 قسمًا</span><span>قهوة مختصة وحلويات</span><span>الحجز والطلب على فيسبوك وإنستجرام</span></div>
-    <div class="hero-cta"><a class="btn primary" href="https://www.facebook.com/hameedafandy/" target="_blank" rel="noopener">اطلب من فيسبوك</a><a class="btn ghost" href="https://www.instagram.com/hamidafandi.cafe/" target="_blank" rel="noopener">اطلب من إنستجرام</a></div>
+        <div id="modalSizesSection" class="group">
+          <h4>الحجم <span>اختيار واحد</span></h4>
+          <div class="opts" id="modalSizesContainer"></div>
+        </div>
+
+        <div id="modalAddonsSection" class="group">
+          <h4>إضافات <span>اختياري</span></h4>
+          <div class="opts" id="modalAddonsContainer"></div>
+        </div>
+
+        <div class="group field">
+          <label for="modalItemNote">ملاحظات على الصنف</label>
+          <input id="modalItemNote" type="text" placeholder="مثال: سكر زيادة، بدون ثلج">
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <div class="stepper">
+          <button class="round" onclick="changeModalQty(-1)" aria-label="تقليل الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <span class="n" id="modalQtyValue">1</span>
+          <button class="round fill" onclick="changeModalQty(1)" aria-label="زيادة الكمية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+        <button class="btn btn-primary" onclick="confirmAddItemToCart()">
+          <span>أضف للسلة</span><span><span id="modalTotalBtnPrice">0</span> ج.م</span>
+        </button>
+      </div>
+    </div>
   </div>
-</header>
-
-<main id="menu">
-<section class="sec" id="s1" data-sec="اسبريسو وقهوة"><div class="sec-in"><div class="sec-head"><div><span class="num">01</span><h2>اسبريسو وقهوة</h2></div><span class="cnt">11 أصناف</span></div><ul class="items"><li class="item" data-k="اسبريسو "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>اسبريسو</h3><span class="lead"></span><span class="price from">من 35<i>ج.م</i></span></div><div class="vars"><span><b>سنجل</b><em>35</em></span><span><b>دبل</b><em>45</em></span></div></div></li><li class="item" data-k="بوبا فراولة "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بوبا فراولة</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="نسكافيه "><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نسكافيه</h3><span class="lead"></span><span class="price">40<i>ج.م</i></span></div></div></li><li class="item" data-k="كابتشينو "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كابتشينو</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="كابتشينو نكهات "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كابتشينو نكهات</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item" data-k="اميريكان كوفي "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>اميريكان كوفي</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="موكا كراميل "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>موكا كراميل</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="كافي لاتيه "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كافي لاتيه</h3><span class="lead"></span><span class="price from">من 50<i>ج.م</i></span></div><div class="vars"><span><b>وسط</b><em>50</em></span><span><b>كبير</b><em>60</em></span></div></div></li><li class="item" data-k="ميكاتو "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>ميكاتو</h3><span class="lead"></span><span class="price from">من 45<i>ج.م</i></span></div><div class="vars"><span><b>سنجل</b><em>45</em></span><span><b>دبل</b><em>55</em></span></div></div></li><li class="item" data-k="فلات وايت "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فلات وايت</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="كورتادو "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كورتادو</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s2" data-sec="مشروبات ساخنة"><div class="sec-in"><div class="sec-head"><div><span class="num">02</span><h2>مشروبات ساخنة</h2></div><span class="cnt">13 أصناف</span></div><ul class="items"><li class="item" data-k="شاي "><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شاي</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="أعشاب "><div class="thumb empty" aria-hidden="true"><span>أ</span></div><div class="ibody"><div class="irow"><h3>أعشاب</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="شاي بنكهة "><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شاي بنكهة</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item" data-k="شاي لاتيه "><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شاي لاتيه</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="حليب بالقرفة "><div class="thumb empty" aria-hidden="true"><span>ح</span></div><div class="ibody"><div class="irow"><h3>حليب بالقرفة</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكولاتة ساخنة "><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شوكولاتة ساخنة</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="سايدر ساخن "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سايدر ساخن</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="كراميل ساخن "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كراميل ساخن</h3><span class="lead"></span><span class="price">40<i>ج.م</i></span></div></div></li><li class="item" data-k="أوريو ساخن "><div class="thumb empty" aria-hidden="true"><span>أ</span></div><div class="ibody"><div class="irow"><h3>أوريو ساخن</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div></div></li><li class="item" data-k="سحلب "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سحلب</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="شاى اخضر "><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شاى اخضر</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="كركديه "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كركديه</h3><span class="lead"></span><span class="price">20<i>ج.م</i></span></div></div></li><li class="item" data-k="كوفي مكس "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كوفي مكس</h3><span class="lead"></span><span class="price">25<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s3" data-sec="قهوة تركي"><div class="sec-in"><div class="sec-head"><div><span class="num">03</span><h2>قهوة تركي</h2></div><span class="cnt">6 أصناف</span></div><ul class="items"><li class="item" data-k="قهوة حميد سادة "><div class="thumb empty" aria-hidden="true"><span>ق</span></div><div class="ibody"><div class="irow"><h3>قهوة حميد سادة</h3><span class="lead"></span><span class="price from">من 25<i>ج.م</i></span></div><div class="vars"><span><b>وسط</b><em>25</em></span><span><b>كبير</b><em>30</em></span></div></div></li><li class="item" data-k="قهوة حميد محوج "><div class="thumb empty" aria-hidden="true"><span>ق</span></div><div class="ibody"><div class="irow"><h3>قهوة حميد محوج</h3><span class="lead"></span><span class="price from">من 25<i>ج.م</i></span></div><div class="vars"><span><b>وسط</b><em>25</em></span><span><b>كبير</b><em>30</em></span></div></div></li><li class="item" data-k="قهوة كولومبي بيور سادة "><div class="thumb empty" aria-hidden="true"><span>ق</span></div><div class="ibody"><div class="irow"><h3>قهوة كولومبي بيور سادة</h3><span class="lead"></span><span class="price from">من 40<i>ج.م</i></span></div><div class="vars"><span><b>وسط</b><em>40</em></span><span><b>كبير</b><em>50</em></span></div></div></li><li class="item" data-k="قهوة فرنسي كلاسيك "><div class="thumb empty" aria-hidden="true"><span>ق</span></div><div class="ibody"><div class="irow"><h3>قهوة فرنسي كلاسيك</h3><span class="lead"></span><span class="price from">من 35<i>ج.م</i></span></div><div class="vars"><span><b>وسط</b><em>35</em></span><span><b>كبير</b><em>40</em></span></div></div></li><li class="item" data-k="قهوة فرنسي بندق "><div class="thumb empty" aria-hidden="true"><span>ق</span></div><div class="ibody"><div class="irow"><h3>قهوة فرنسي بندق</h3><span class="lead"></span><span class="price from">من 40<i>ج.م</i></span></div><div class="vars"><span><b>وسط</b><em>40</em></span><span><b>كبير</b><em>45</em></span></div></div></li><li class="item" data-k="قهوة فرنسي مكسرات "><div class="thumb empty" aria-hidden="true"><span>ق</span></div><div class="ibody"><div class="irow"><h3>قهوة فرنسي مكسرات</h3><span class="lead"></span><span class="price from">من 45<i>ج.م</i></span></div><div class="vars"><span><b>وسط</b><em>45</em></span><span><b>كبير</b><em>50</em></span></div></div></li></ul></div></section><section class="sec alt" id="s4" data-sec="قهوة باردة"><div class="sec-in"><div class="sec-head"><div><span class="num">04</span><h2>قهوة باردة</h2></div><span class="cnt">9 أصناف</span></div><ul class="items"><li class="item" data-k="آيس كوفي "><div class="thumb empty" aria-hidden="true"><span>آ</span></div><div class="ibody"><div class="irow"><h3>آيس كوفي</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="آيس لاتيه "><div class="thumb empty" aria-hidden="true"><span>آ</span></div><div class="ibody"><div class="irow"><h3>آيس لاتيه</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="آيس كابتشينو "><div class="thumb empty" aria-hidden="true"><span>آ</span></div><div class="ibody"><div class="irow"><h3>آيس كابتشينو</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="آيس موكا "><div class="thumb empty" aria-hidden="true"><span>آ</span></div><div class="ibody"><div class="irow"><h3>آيس موكا</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="آيس موكا كراميل "><div class="thumb empty" aria-hidden="true"><span>آ</span></div><div class="ibody"><div class="irow"><h3>آيس موكا كراميل</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="فرابي "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فرابي</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="افتكاسة حميد "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>افتكاسة حميد</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="سبانش لاتيه "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سبانش لاتيه</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="أيس امريكانو "><div class="thumb empty" aria-hidden="true"><span>أ</span></div><div class="ibody"><div class="irow"><h3>أيس امريكانو</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s5" data-sec="عصائر طازجة"><div class="sec-in"><div class="sec-head"><div><span class="num">05</span><h2>عصائر طازجة</h2></div><span class="cnt">18 أصناف</span></div><ul class="items"><li class="item" data-k="مانجو "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مانجو</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="فراولة "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فراولة</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="جوافة "><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جوافة</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="موز باللبن "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>موز باللبن</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="بطيخ "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بطيخ</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="كنتالوب "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كنتالوب</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="ليمون "><div class="thumb empty" aria-hidden="true"><span>ل</span></div><div class="ibody"><div class="irow"><h3>ليمون</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="ليمون نعناع "><div class="thumb empty" aria-hidden="true"><span>ل</span></div><div class="ibody"><div class="irow"><h3>ليمون نعناع</h3><span class="lead"></span><span class="price">40<i>ج.م</i></span></div></div></li><li class="item" data-k="برتقال "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>برتقال</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div></div></li><li class="item" data-k="زبادي مانجا "><div class="thumb empty" aria-hidden="true"><span>ز</span></div><div class="ibody"><div class="irow"><h3>زبادي مانجا</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="زبادي خوخ "><div class="thumb empty" aria-hidden="true"><span>ز</span></div><div class="ibody"><div class="irow"><h3>زبادي خوخ</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="زبادي فراوله "><div class="thumb empty" aria-hidden="true"><span>ز</span></div><div class="ibody"><div class="irow"><h3>زبادي فراوله</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="زبادي توت "><div class="thumb empty" aria-hidden="true"><span>ز</span></div><div class="ibody"><div class="irow"><h3>زبادي توت</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="زبادي موز "><div class="thumb empty" aria-hidden="true"><span>ز</span></div><div class="ibody"><div class="irow"><h3>زبادي موز</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="عناب "><div class="thumb empty" aria-hidden="true"><span>ع</span></div><div class="ibody"><div class="irow"><h3>عناب</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="سوبيا "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوبيا</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="بلح بلبن "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بلح بلبن</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="افوكادو "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>افوكادو</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s6" data-sec="كوكتيلات"><div class="sec-in"><div class="sec-head"><div><span class="num">06</span><h2>كوكتيلات</h2></div><span class="cnt">10 أصناف</span></div><ul class="items"><li class="item" data-k="فلوريدا "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فلوريدا</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="هاواي "><div class="thumb empty" aria-hidden="true"><span>ه</span></div><div class="ibody"><div class="irow"><h3>هاواي</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="صن شاين "><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صن شاين</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="شيري كولا "><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شيري كولا</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="باور موخيتو "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>باور موخيتو</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item" data-k="موخيتو "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>موخيتو</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item" data-k="توتي فروتي "><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>توتي فروتي</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li><li class="item" data-k="كوكتيل صودا "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كوكتيل صودا</h3><span class="lead"></span><span class="price">90<i>ج.م</i></span></div></div></li><li class="item" data-k="كوكتيل حميد "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كوكتيل حميد</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item" data-k="افوكادو ميكس "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>افوكادو ميكس</h3><span class="lead"></span><span class="price">110<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s7" data-sec="كوكتيل حميد"><div class="sec-in"><div class="sec-head"><div><span class="num">07</span><h2>كوكتيل حميد</h2></div><span class="cnt">10 أصناف</span></div><ul class="items"><li class="item" data-k="سوبيا مانجو "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوبيا مانجو</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="سوبيا فراولة "><div class="thumb empty" aria-hidden="true"><span>س</span></div><div class="ibody"><div class="irow"><h3>سوبيا فراولة</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="جوافة ليمون "><div class="thumb empty" aria-hidden="true"><span>ج</span></div><div class="ibody"><div class="irow"><h3>جوافة ليمون</h3><span class="lead"></span><span class="price">55<i>ج.م</i></span></div></div></li><li class="item" data-k="مانجو موز "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مانجو موز</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="مانجو فراولة "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مانجو فراولة</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="موز فراولة "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>موز فراولة</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="مانجو كيوي "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مانجو كيوي</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="مانجو خوخ "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مانجو خوخ</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="مانجو باشون "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مانجو باشون</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="بلح موز "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بلح موز</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s8" data-sec="ميلك شيك"><div class="sec-in"><div class="sec-head"><div><span class="num">08</span><h2>ميلك شيك</h2></div><span class="cnt">9 أصناف</span></div><ul class="items"><li class="item" data-k="فانيليا "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فانيليا</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="شوكليت "><div class="thumb empty" aria-hidden="true"><span>ش</span></div><div class="ibody"><div class="irow"><h3>شوكليت</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="فراولة "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فراولة</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="مانجو "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مانجو</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="اوريو "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>اوريو</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="توت "><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>توت</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="كراميل "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كراميل</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="لوتس "><div class="thumb empty" aria-hidden="true"><span>ل</span></div><div class="ibody"><div class="irow"><h3>لوتس</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="نوتيلا "><div class="thumb empty" aria-hidden="true"><span>ن</span></div><div class="ibody"><div class="irow"><h3>نوتيلا</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s9" data-sec="سموذي"><div class="sec-in"><div class="sec-head"><div><span class="num">09</span><h2>سموذي</h2></div><span class="cnt">11 أصناف</span></div><ul class="items"><li class="item" data-k="فراولة "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فراولة</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="مانجو "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مانجو</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="بطيخ "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بطيخ</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="ليمون "><div class="thumb empty" aria-hidden="true"><span>ل</span></div><div class="ibody"><div class="irow"><h3>ليمون</h3><span class="lead"></span><span class="price">45<i>ج.م</i></span></div></div></li><li class="item" data-k="ليمون نعناع "><div class="thumb empty" aria-hidden="true"><span>ل</span></div><div class="ibody"><div class="irow"><h3>ليمون نعناع</h3><span class="lead"></span><span class="price">50<i>ج.م</i></span></div></div></li><li class="item" data-k="باشن فروت "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>باشن فروت</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="بلوبيري "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بلوبيري</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="خوخ "><div class="thumb empty" aria-hidden="true"><span>خ</span></div><div class="ibody"><div class="irow"><h3>خوخ</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="كيوي "><div class="thumb empty" aria-hidden="true"><span>ك</span></div><div class="ibody"><div class="irow"><h3>كيوي</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="اناناس "><div class="thumb empty" aria-hidden="true"><span>ا</span></div><div class="ibody"><div class="irow"><h3>اناناس</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li><li class="item" data-k="مكس بيري "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مكس بيري</h3><span class="lead"></span><span class="price">60<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s10" data-sec="مشروبات غازية"><div class="sec-in"><div class="sec-head"><div><span class="num">10</span><h2>مشروبات غازية</h2></div><span class="cnt">7 أصناف</span></div><ul class="items"><li class="item" data-k="V7 (كولا+رمان+بينا كولادا+جوز هند) "><div class="thumb empty" aria-hidden="true"><span>V</span></div><div class="ibody"><div class="irow"><h3>V7 (كولا+رمان+بينا كولادا+جوز هند)</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item" data-k="بريل "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بريل</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="فيروز "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فيروز</h3><span class="lead"></span><span class="price">35<i>ج.م</i></span></div></div></li><li class="item" data-k="فولت "><div class="thumb empty" aria-hidden="true"><span>ف</span></div><div class="ibody"><div class="irow"><h3>فولت</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li><li class="item" data-k="ريدبول "><div class="thumb empty" aria-hidden="true"><span>ر</span></div><div class="ibody"><div class="irow"><h3>ريدبول</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li><li class="item" data-k="مياه معدنية "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مياه معدنية</h3><span class="lead"></span><span class="price">10<i>ج.م</i></span></div></div></li><li class="item" data-k="تويست "><div class="thumb empty" aria-hidden="true"><span>ت</span></div><div class="ibody"><div class="irow"><h3>تويست</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s11" data-sec="بوبا"><div class="sec-in"><div class="sec-head"><div><span class="num">11</span><h2>بوبا</h2></div><span class="cnt">7 أصناف</span></div><ul class="items"><li class="item" data-k="بوبا لاتى "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بوبا لاتى</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="بوبا شوكلت "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بوبا شوكلت</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="بوبا لوتس "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بوبا لوتس</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="بوبا مانجو "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بوبا مانجو</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="بوبا خوخ "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بوبا خوخ</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="بوبا شيري كولا "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بوبا شيري كولا</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="بوبا موخيتو باشون فروت "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بوبا موخيتو باشون فروت</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s12" data-sec="ماتشا"><div class="sec-in"><div class="sec-head"><div><span class="num">12</span><h2>ماتشا</h2></div><span class="cnt">3 أصناف</span></div><ul class="items"><li class="item" data-k="ماتشا "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>ماتشا</h3><span class="lead"></span><span class="price">70<i>ج.م</i></span></div></div></li><li class="item" data-k="ماتشا لاتى "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>ماتشا لاتى</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="ماتشا نكهات "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>ماتشا نكهات</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s13" data-sec="إضافات"><div class="sec-in"><div class="sec-head"><div><span class="num">13</span><h2>إضافات</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="بولة آيس كريم "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بولة آيس كريم</h3><span class="lead"></span><span class="price">15<i>ج.م</i></span></div></div></li><li class="item" data-k="صوص "><div class="thumb empty" aria-hidden="true"><span>ص</span></div><div class="ibody"><div class="irow"><h3>صوص</h3><span class="lead"></span><span class="price">10<i>ج.م</i></span></div></div></li><li class="item" data-k="مكسرات "><div class="thumb empty" aria-hidden="true"><span>م</span></div><div class="ibody"><div class="irow"><h3>مكسرات</h3><span class="lead"></span><span class="price">15<i>ج.م</i></span></div></div></li><li class="item" data-k="لبن "><div class="thumb empty" aria-hidden="true"><span>ل</span></div><div class="ibody"><div class="irow"><h3>لبن</h3><span class="lead"></span><span class="price">10<i>ج.م</i></span></div></div></li><li class="item" data-k="لوتس "><div class="thumb empty" aria-hidden="true"><span>ل</span></div><div class="ibody"><div class="irow"><h3>لوتس</h3><span class="lead"></span><span class="price">15<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s14" data-sec="حبوب القهوة"><div class="sec-in"><div class="sec-head"><div><span class="num">14</span><h2>حبوب القهوة</h2></div><span class="cnt">5 أصناف</span></div><ul class="items"><li class="item" data-k="بن حميد سادة "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بن حميد سادة</h3><span class="lead"></span><span class="price">599<i>ج.م</i></span></div></div></li><li class="item" data-k="بن حميد محوج "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بن حميد محوج</h3><span class="lead"></span><span class="price">700<i>ج.م</i></span></div></div></li><li class="item" data-k="بن حميد غامق سادة "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بن حميد غامق سادة</h3><span class="lead"></span><span class="price">699<i>ج.م</i></span></div></div></li><li class="item" data-k="بن حميد غامق محوج "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بن حميد غامق محوج</h3><span class="lead"></span><span class="price">899<i>ج.م</i></span></div></div></li><li class="item" data-k="بن كولومبي ORGANIC "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بن كولومبي ORGANIC</h3><span class="lead"></span><span class="price">1099<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec" id="s15" data-sec="بان كيك"><div class="sec-in"><div class="sec-head"><div><span class="num">15</span><h2>بان كيك</h2></div><span class="cnt">صنف واحد</span></div><ul class="items"><li class="item" data-k="بان كيك "><div class="thumb empty" aria-hidden="true"><span>ب</span></div><div class="ibody"><div class="irow"><h3>بان كيك</h3><span class="lead"></span><span class="price">30<i>ج.م</i></span></div></div></li></ul></div></section><section class="sec alt" id="s16" data-sec="وافل"><div class="sec-in"><div class="sec-head"><div><span class="num">16</span><h2>وافل</h2></div><span class="cnt">8 أصناف</span></div><ul class="items"><li class="item" data-k="وافل نوتيلا "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل نوتيلا</h3><span class="lead"></span><span class="price">65<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل اوريو "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل اوريو</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل موز "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل موز</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل فواكه "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل فواكه</h3><span class="lead"></span><span class="price">100<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل ايس كريم (4 أنواع) "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل ايس كريم (4 أنواع)</h3><span class="lead"></span><span class="price">85<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل حميد (4 حشوات + 4 صوص) "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل حميد (4 حشوات + 4 صوص)</h3><span class="lead"></span><span class="price">120<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل لوتس "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل لوتس</h3><span class="lead"></span><span class="price">80<i>ج.م</i></span></div></div></li><li class="item" data-k="وافل وايت شوكليت "><div class="thumb empty" aria-hidden="true"><span>و</span></div><div class="ibody"><div class="irow"><h3>وافل وايت شوكليت</h3><span class="lead"></span><span class="price">75<i>ج.م</i></span></div></div></li></ul></div></section>
-<div class="empty" id="emptyState">مفيش صنف بالاسم ده. جرّب كلمة تانية.</div>
-</main>
-
-<footer class="foot" id="order">
-  <div class="foot-in">
-    <h2>اطلب من فرعك</h2>
-    <p class="sub">الحجز والطلب والاستفسار على حسابات الكافيه الرسمية.</p>
-    <div class="branches"><a class="branch" href="https://www.facebook.com/hameedafandy/" target="_blank" rel="noopener"><span class="b-name">فرع فيسبوك</span><span class="b-addr">فرع المنصورة — شارع أحمد ماهر، تقسيم خطاب</span><span class="b-cta">اطلب من فيسبوك <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a><a class="branch" href="https://www.instagram.com/hamidafandi.cafe/" target="_blank" rel="noopener"><span class="b-name">فرع إنستجرام</span><span class="b-addr">فرع المنصورة — شارع أحمد ماهر، تقسيم خطاب</span><span class="b-cta">اطلب من إنستجرام <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span></a></div>
-    <p class="note">الأسعار وأسماء الأصناف منقولة كما هي من منيو حميد أفندي الرسمي على hamidafandi.com. الأسعار بالجنيه المصري وقابلة للتغيير من الكافيه. الكافيه لا ينشر رقم تليفون أو واتساب، والطلب والاستفسار عن طريق صفحته الرسمية على فيسبوك أو إنستجرام.</p>
-  </div>
-</footer>
-
-<div class="orderbar">
-  <span class="lbl">اطلب من فيسبوك أو إنستجرام</span>
-  <a href="https://www.facebook.com/hameedafandy/" target="_blank" rel="noopener">فيسبوك</a><a href="https://www.instagram.com/hamidafandi.cafe/" target="_blank" rel="noopener">إنستجرام</a>
 </div>
+
+<!-- Cart sheet -->
+<div id="cartDrawer" class="overlay hidden" onclick="closeModalOnBackdrop(event,'cartDrawer')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="sheet-head">
+      <div>
+        <h3 id="cartTitle">مراجعة الطلب</h3>
+        <p id="cartOrderTypeSubtitle"></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="link-danger" onclick="clearCart()">مسح الكل</button>
+        <button class="round" onclick="closeCartDrawer()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+
+    <div class="sheet-scroll pad">
+      <div id="cartItemsList"></div>
+
+      <div class="panel">
+        <h4>بيانات الطلب</h4>
+        <div class="field">
+          <label for="customerNameInput">الاسم (اختياري)</label>
+          <input id="customerNameInput" type="text" placeholder="اكتب اسمك">
+        </div>
+        <div id="deliveryAddressBox" class="field hidden">
+          <label for="deliveryAddressInput">العنوان ورقم الموبايل</label>
+          <input id="deliveryAddressInput" type="text" placeholder="العنوان بالتفصيل ورقم للتواصل">
+        </div>
+        <div class="field">
+          <label for="generalOrderNote">ملاحظات على الطلب (اختياري)</label>
+          <input id="generalOrderNote" type="text" placeholder="مثال: استعجال الطلب">
+        </div>
+      </div>
+
+      <div class="sum">
+        <div><span>المجموع</span><span><span id="summarySubtotal">0</span> ج.م</span></div>
+        
+        <div class="grand"><span>الإجمالي</span><span><span id="summaryGrandTotal">0</span> ج.م</span></div>
+      </div>
+    </div>
+
+    <div class="sheet-foot stack">
+      <button class="btn btn-wa btn-block" onclick="submitOrderToWhatsApp(false)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span>اطلب من موقع المحل</span>
+      </button>
+      <button class="btn btn-line btn-block" onclick="submitOrderToWhatsApp(true)">معاينة الرسالة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message preview -->
+<div id="previewModal" class="overlay hidden" onclick="closeModalOnBackdrop(event,'previewModal')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="sheet-head">
+      <h3 id="previewTitle">معاينة الرسالة</h3>
+      <button class="round" onclick="closePreview()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-scroll pad">
+      <div class="preview" id="whatsappMessagePreviewText"></div>
+    </div>
+    <div class="sheet-foot">
+      <div class="add-row">
+        <button class="btn btn-line" style="flex:none" onclick="copyPreviewMessage()">نسخ</button>
+        <button class="btn btn-wa" style="justify-content:center" onclick="openRealWhatsApp()">فتح واتساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toastNotification" class="toast hidden" role="status"><span id="toastText"></span></div>
 
 <script>
-document.body.classList.add('js');
-const topbar=document.getElementById('topbar');
-const hero=document.querySelector('.hero');
-const chips=[...document.querySelectorAll('.chip')];
-const secs=[...document.querySelectorAll('.sec')];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* =========================================================================
+   قالب منيو أوردر — عدّل SITE والمنيو بس، والباقي بيشتغل لوحده.
+   السطور اللي لازم تتغير لكل مطعم:
+     1) SITE: الاسم، الوصف، المواعيد، رقم الواتساب (دولي بدون +)، ملاحظة الأسعار، الفوتر.
+     2) MENU_ITEMS: الأصناف (name / category / price / desc / image / sizes / addons).
+     3) CATEGORIES: الأقسام.
+   رقم واتساب فاضي = زرار الإرسال بيقف ويقول إن الرقم مش متظبط (مافيش أوردر بيروح لمكان غلط).
+   ========================================================================= */
 
-function onScroll(){
-  const past=window.scrollY>hero.offsetHeight-90;
-  topbar.classList.toggle('on',past);
+const SITE = {"brand": "حميد أفندي", "tagline": "قهوة مصرية بتراث من ١٩٧٥", "hours": "المنصورة · الطلب من موقع المحل", "whatsapp": "", "currency": "ج.م", "tables": [], "delivery": true, "notice": {"label": "ملاحظة", "title": "الصفحة غير رسمية", "text": "الأسعار منقولة من المنيو المنشور على hamidafandi.com وقد تتغير. الصفحة غير تابعة للمحل ولا تتبع إدارته."}, "footer": {"title": "حميد أفندي — المنصورة", "line": "المنصورة · الطلب من موقع المحل", "credit": "صفحة غير تابعة للمحل وغير رسمية. الأسعار منقولة من المنيو المنشور على hamidafandi.com وقد تتغير."}, "mode": "site", "tel": "", "orderSite": "https://hamidafandi.com/"};
+
+const CAFE_WHATSAPP_NUMBER = SITE.whatsapp;   // محتاجه buildWhatsAppMessage
+const CAFE_NAME = SITE.brand;
+
+const CATEGORIES = [{"id": "all", "name": "الكل"}, {"id": "c1", "name": "اسبريسو وقهوة"}, {"id": "c2", "name": "مشروبات ساخنة"}, {"id": "c3", "name": "قهوة تركي"}, {"id": "c4", "name": "قهوة باردة"}, {"id": "c5", "name": "عصائر طازجة"}, {"id": "c6", "name": "كوكتيلات"}, {"id": "c7", "name": "كوكتيل حميد"}, {"id": "c8", "name": "ميلك شيك"}, {"id": "c9", "name": "سموذي"}, {"id": "c10", "name": "مشروبات غازية"}, {"id": "c11", "name": "بوبا"}, {"id": "c12", "name": "ماتشا"}, {"id": "c13", "name": "إضافات"}, {"id": "c14", "name": "حبوب القهوة"}, {"id": "c15", "name": "بان كيك"}, {"id": "c16", "name": "وافل"}];
+
+
+/* مثال بسيط: صنفين. انسخ الشكل ده لكل صنف في منيو المطعم. */
+const MENU_ITEMS = [{"id": 1, "name": "اسبريسو", "category": "c1", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": true, "sizes": [{"name": "صغير", "extraPrice": 0}, {"name": "كبير", "extraPrice": 10}], "addons": []}, {"id": 2, "name": "بوبا فراولة", "category": "c1", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 3, "name": "نسكافيه", "category": "c1", "popular": false, "badge": "", "price": 40, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 4, "name": "كابتشينو", "category": "c1", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 5, "name": "كابتشينو نكهات", "category": "c1", "popular": false, "badge": "", "price": 55, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 6, "name": "اميريكان كوفي", "category": "c1", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 7, "name": "موكا كراميل", "category": "c1", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 8, "name": "كافي لاتيه", "category": "c1", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": true, "sizes": [{"name": "صغير", "extraPrice": 0}, {"name": "كبير", "extraPrice": 10}], "addons": []}, {"id": 9, "name": "ميكاتو", "category": "c1", "popular": false, "badge": "", "price": 45, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": true, "sizes": [{"name": "صغير", "extraPrice": 0}, {"name": "كبير", "extraPrice": 10}], "addons": []}, {"id": 10, "name": "فلات وايت", "category": "c1", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 11, "name": "كورتادو", "category": "c1", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 12, "name": "شاي", "category": "c2", "popular": false, "badge": "", "price": 20, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 13, "name": "أعشاب", "category": "c2", "popular": false, "badge": "", "price": 20, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 14, "name": "شاي بنكهة", "category": "c2", "popular": false, "badge": "", "price": 30, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 15, "name": "شاي لاتيه", "category": "c2", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 16, "name": "حليب بالقرفة", "category": "c2", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 17, "name": "شوكولاتة ساخنة", "category": "c2", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 18, "name": "سايدر ساخن", "category": "c2", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 19, "name": "كراميل ساخن", "category": "c2", "popular": false, "badge": "", "price": 40, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 20, "name": "أوريو ساخن", "category": "c2", "popular": false, "badge": "", "price": 45, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 21, "name": "سحلب", "category": "c2", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 22, "name": "شاى اخضر", "category": "c2", "popular": false, "badge": "", "price": 20, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 23, "name": "كركديه", "category": "c2", "popular": false, "badge": "", "price": 20, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 24, "name": "كوفي مكس", "category": "c2", "popular": false, "badge": "", "price": 25, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 25, "name": "قهوة حميد سادة", "category": "c3", "popular": false, "badge": "", "price": 25, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": true, "sizes": [{"name": "صغير", "extraPrice": 0}, {"name": "كبير", "extraPrice": 5}], "addons": []}, {"id": 26, "name": "قهوة حميد محوج", "category": "c3", "popular": false, "badge": "", "price": 25, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": true, "sizes": [{"name": "صغير", "extraPrice": 0}, {"name": "كبير", "extraPrice": 5}], "addons": []}, {"id": 27, "name": "قهوة كولومبي بيور سادة", "category": "c3", "popular": false, "badge": "", "price": 40, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": true, "sizes": [{"name": "صغير", "extraPrice": 0}, {"name": "كبير", "extraPrice": 10}], "addons": []}, {"id": 28, "name": "قهوة فرنسي كلاسيك", "category": "c3", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": true, "sizes": [{"name": "صغير", "extraPrice": 0}, {"name": "كبير", "extraPrice": 5}], "addons": []}, {"id": 29, "name": "قهوة فرنسي بندق", "category": "c3", "popular": false, "badge": "", "price": 40, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": true, "sizes": [{"name": "صغير", "extraPrice": 0}, {"name": "كبير", "extraPrice": 5}], "addons": []}, {"id": 30, "name": "قهوة فرنسي مكسرات", "category": "c3", "popular": false, "badge": "", "price": 45, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": true, "sizes": [{"name": "صغير", "extraPrice": 0}, {"name": "كبير", "extraPrice": 5}], "addons": []}, {"id": 31, "name": "آيس كوفي", "category": "c4", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 32, "name": "آيس لاتيه", "category": "c4", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 33, "name": "آيس كابتشينو", "category": "c4", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 34, "name": "آيس موكا", "category": "c4", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 35, "name": "آيس موكا كراميل", "category": "c4", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 36, "name": "فرابي", "category": "c4", "popular": false, "badge": "", "price": 75, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 37, "name": "افتكاسة حميد", "category": "c4", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 38, "name": "سبانش لاتيه", "category": "c4", "popular": false, "badge": "", "price": 75, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 39, "name": "أيس امريكانو", "category": "c4", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 40, "name": "مانجو", "category": "c5", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 41, "name": "فراولة", "category": "c5", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 42, "name": "جوافة", "category": "c5", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 43, "name": "موز باللبن", "category": "c5", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 44, "name": "بطيخ", "category": "c5", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 45, "name": "كنتالوب", "category": "c5", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 46, "name": "ليمون", "category": "c5", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 47, "name": "ليمون نعناع", "category": "c5", "popular": false, "badge": "", "price": 40, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 48, "name": "برتقال", "category": "c5", "popular": false, "badge": "", "price": 45, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 49, "name": "زبادي مانجا", "category": "c5", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 50, "name": "زبادي خوخ", "category": "c5", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 51, "name": "زبادي فراوله", "category": "c5", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 52, "name": "زبادي توت", "category": "c5", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 53, "name": "زبادي موز", "category": "c5", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 54, "name": "عناب", "category": "c5", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 55, "name": "سوبيا", "category": "c5", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 56, "name": "بلح بلبن", "category": "c5", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 57, "name": "افوكادو", "category": "c5", "popular": false, "badge": "", "price": 90, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 58, "name": "فلوريدا", "category": "c6", "popular": false, "badge": "", "price": 75, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 59, "name": "هاواي", "category": "c6", "popular": false, "badge": "", "price": 75, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 60, "name": "صن شاين", "category": "c6", "popular": false, "badge": "", "price": 75, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 61, "name": "شيري كولا", "category": "c6", "popular": false, "badge": "", "price": 75, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 62, "name": "باور موخيتو", "category": "c6", "popular": false, "badge": "", "price": 100, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 63, "name": "موخيتو", "category": "c6", "popular": false, "badge": "", "price": 55, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 64, "name": "توتي فروتي", "category": "c6", "popular": false, "badge": "", "price": 90, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 65, "name": "كوكتيل صودا", "category": "c6", "popular": false, "badge": "", "price": 90, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 66, "name": "كوكتيل حميد", "category": "c6", "popular": false, "badge": "", "price": 100, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 67, "name": "افوكادو ميكس", "category": "c6", "popular": false, "badge": "", "price": 110, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 68, "name": "سوبيا مانجو", "category": "c7", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 69, "name": "سوبيا فراولة", "category": "c7", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 70, "name": "جوافة ليمون", "category": "c7", "popular": false, "badge": "", "price": 55, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 71, "name": "مانجو موز", "category": "c7", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 72, "name": "مانجو فراولة", "category": "c7", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 73, "name": "موز فراولة", "category": "c7", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 74, "name": "مانجو كيوي", "category": "c7", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 75, "name": "مانجو خوخ", "category": "c7", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 76, "name": "مانجو باشون", "category": "c7", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 77, "name": "بلح موز", "category": "c7", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 78, "name": "فانيليا", "category": "c8", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 79, "name": "شوكليت", "category": "c8", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 80, "name": "فراولة", "category": "c8", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 81, "name": "مانجو", "category": "c8", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 82, "name": "اوريو", "category": "c8", "popular": false, "badge": "", "price": 70, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 83, "name": "توت", "category": "c8", "popular": false, "badge": "", "price": 70, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 84, "name": "كراميل", "category": "c8", "popular": false, "badge": "", "price": 70, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 85, "name": "لوتس", "category": "c8", "popular": false, "badge": "", "price": 75, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 86, "name": "نوتيلا", "category": "c8", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 87, "name": "فراولة", "category": "c9", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 88, "name": "مانجو", "category": "c9", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 89, "name": "بطيخ", "category": "c9", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 90, "name": "ليمون", "category": "c9", "popular": false, "badge": "", "price": 45, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 91, "name": "ليمون نعناع", "category": "c9", "popular": false, "badge": "", "price": 50, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 92, "name": "باشن فروت", "category": "c9", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 93, "name": "بلوبيري", "category": "c9", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 94, "name": "خوخ", "category": "c9", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 95, "name": "كيوي", "category": "c9", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 96, "name": "اناناس", "category": "c9", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 97, "name": "مكس بيري", "category": "c9", "popular": false, "badge": "", "price": 60, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 98, "name": "V7 (كولا+رمان+بينا كولادا+جوز هند)", "category": "c10", "popular": false, "badge": "", "price": 30, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 99, "name": "بريل", "category": "c10", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 100, "name": "فيروز", "category": "c10", "popular": false, "badge": "", "price": 35, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 101, "name": "فولت", "category": "c10", "popular": false, "badge": "", "price": 30, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 102, "name": "ريدبول", "category": "c10", "popular": false, "badge": "", "price": 75, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 103, "name": "مياه معدنية", "category": "c10", "popular": false, "badge": "", "price": 10, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 104, "name": "تويست", "category": "c10", "popular": false, "badge": "", "price": 30, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 105, "name": "بوبا لاتى", "category": "c11", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 106, "name": "بوبا شوكلت", "category": "c11", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 107, "name": "بوبا لوتس", "category": "c11", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 108, "name": "بوبا مانجو", "category": "c11", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 109, "name": "بوبا خوخ", "category": "c11", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 110, "name": "بوبا شيري كولا", "category": "c11", "popular": false, "badge": "", "price": 85, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 111, "name": "بوبا موخيتو باشون فروت", "category": "c11", "popular": false, "badge": "", "price": 85, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 112, "name": "ماتشا", "category": "c12", "popular": false, "badge": "", "price": 70, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 113, "name": "ماتشا لاتى", "category": "c12", "popular": false, "badge": "", "price": 85, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 114, "name": "ماتشا نكهات", "category": "c12", "popular": false, "badge": "", "price": 85, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 115, "name": "بولة آيس كريم", "category": "c13", "popular": false, "badge": "", "price": 15, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 116, "name": "صوص", "category": "c13", "popular": false, "badge": "", "price": 10, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 117, "name": "مكسرات", "category": "c13", "popular": false, "badge": "", "price": 15, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 118, "name": "لبن", "category": "c13", "popular": false, "badge": "", "price": 10, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 119, "name": "لوتس", "category": "c13", "popular": false, "badge": "", "price": 15, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 120, "name": "بن حميد سادة", "category": "c14", "popular": false, "badge": "", "price": 599, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 121, "name": "بن حميد محوج", "category": "c14", "popular": false, "badge": "", "price": 700, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 122, "name": "بن حميد غامق سادة", "category": "c14", "popular": false, "badge": "", "price": 699, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 123, "name": "بن حميد غامق محوج", "category": "c14", "popular": false, "badge": "", "price": 899, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 124, "name": "بن كولومبي ORGANIC", "category": "c14", "popular": false, "badge": "", "price": 1099, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 125, "name": "بان كيك", "category": "c15", "popular": false, "badge": "", "price": 30, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 126, "name": "وافل نوتيلا", "category": "c16", "popular": false, "badge": "", "price": 65, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 127, "name": "وافل اوريو", "category": "c16", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 128, "name": "وافل موز", "category": "c16", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 129, "name": "وافل فواكه", "category": "c16", "popular": false, "badge": "", "price": 100, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 130, "name": "وافل ايس كريم (4 أنواع)", "category": "c16", "popular": false, "badge": "", "price": 85, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 131, "name": "وافل حميد (4 حشوات + 4 صوص)", "category": "c16", "popular": false, "badge": "", "price": 120, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 132, "name": "وافل لوتس", "category": "c16", "popular": false, "badge": "", "price": 80, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}, {"id": 133, "name": "وافل وايت شوكليت", "category": "c16", "popular": false, "badge": "", "price": 75, "desc": "", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VmZTRkMiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjOWE5N2EiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjkiIGZpbGw9IiNjOWE5N2EiLz48L3N2Zz4=", "hasSizes": false, "sizes": [], "addons": []}];
+
+const COMBO = { key: 'none', id: 0, name: '', price: 0 };
+
+const state = {
+  selectedCategory: 'all', searchQuery: '', orderMode: 'table', tableNumber: 'ترابيزة 3',
+  cart: [], activeModalItem: null, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1
+};
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ICON_PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+
+
+/* ---------- تعبئة الصفحة من SITE ---------- */
+function renderSite() {
+  document.title = SITE.brand + ' — اطلب من الموبايل';
+  $('brandName').textContent = SITE.brand;
+  $('brandTagline').textContent = SITE.tagline;
+  $('brandHours').textContent = SITE.hours;
+
+  $('tableNumberSelect').innerHTML = (SITE.tables || []).map((t, i) =>
+    `<option${i === 0 ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  state.tableNumber = (SITE.tables && SITE.tables[0]) || '';
+
+  const n = SITE.notice || {};
+  const showNotice = !!(n.title || n.text);
+  $('noticeBox').classList.toggle('hidden', !showNotice);
+  $('noticeLabel').textContent = n.label || '';
+  $('noticeTitle').textContent = n.title || '';
+  $('noticeText').textContent = n.text || '';
+
+  const f = SITE.footer || {};
+  $('footerTitle').textContent = f.title || SITE.brand;
+  $('footerLine').textContent = f.line || '';
+  $('footerCredit').textContent = f.credit || '';
+  $('footerCredit').classList.toggle('hidden', !f.credit);
+
+  if (!SITE.delivery) {
+    $('modeDeliveryBtn').classList.add('hidden');
+    $('modeTableBtn').style.gridColumn = 'span 2';
+  }
 }
-onScroll();window.addEventListener('scroll',onScroll,{passive:true});
 
-// scroll spy
-if('IntersectionObserver' in window){
-  const spy=new IntersectionObserver(es=>{
-    es.forEach(e=>{
-      if(!e.isIntersecting)return;
-      const id=e.target.id;
-      chips.forEach(c=>{
-        const on=c.getAttribute('href')==='#'+id;
-        c.classList.toggle('active',on);
-        if(on){const r=c.getBoundingClientRect(),rr=document.getElementById('rail').getBoundingClientRect();
-          if(r.left<rr.left||r.right>rr.right)c.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});}
-      });
-    });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  secs.forEach(s=>spy.observe(s));
-}
+document.addEventListener('DOMContentLoaded', renderSite);
 
-// search
-const wrap=document.getElementById('searchwrap'),q=document.getElementById('q'),empty=document.getElementById('emptyState');
-document.getElementById('searchBtn').onclick=()=>{wrap.classList.add('open');setTimeout(()=>q.focus(),120);};
-document.getElementById('qclose').onclick=()=>{wrap.classList.remove('open');q.value='';filter('');};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');q.value='';filter('');}});
-function filter(t){
-  t=t.trim();
-  let hits=0;
-  secs.forEach(s=>{
-    let n=0;
-    s.querySelectorAll('.item').forEach(it=>{
-      const hit=!t||it.dataset.k.includes(t);
-      it.style.display=hit?'':'none';
-      if(hit)n++;
-    });
-    s.style.display=n?'':'none';
-    hits+=n;
+document.addEventListener('DOMContentLoaded', () => {
+  renderCategories(); renderMenu(); updateCartUI();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  ['previewModal', 'cartDrawer', 'itemModal'].some(id => {
+    if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); syncLock(); return true; }
   });
-  document.querySelectorAll('.band').forEach(x=>x.style.display=t?'none':'');
-  empty.classList.toggle('on',t&&hits===0);
+});
+
+function syncLock() {
+  const open = ['itemModal', 'cartDrawer', 'previewModal'].some(id => !$(id).classList.contains('hidden'));
+  document.documentElement.classList.toggle('lock', open);
 }
-q.addEventListener('input',e=>filter(e.target.value));
+
+/* ---------- order mode ---------- */
+function setOrderMode(mode) {
+  state.orderMode = mode;
+  const isTable = mode === 'table';
+  $('modeTableBtn').setAttribute('aria-checked', isTable);
+  $('modeDeliveryBtn').setAttribute('aria-checked', !isTable);
+  $('tableSelectorBox').classList.add('hidden');
+  $('deliveryHintBox').classList.toggle('hidden', isTable);
+}
+function updateTableNumber(val) { state.tableNumber = val; showToast(`تم اختيار ${val}`); }
+
+/* ---------- categories / search ---------- */
+function renderCategories() {
+  $('categoryTabs').innerHTML = CATEGORIES.map(c =>
+    `<button class="tab" role="tab" aria-selected="${state.selectedCategory === c.id}" onclick="selectCategory('${c.id}')">${c.name}</button>`
+  ).join('');
+}
+function selectCategory(id) { state.selectedCategory = id; renderCategories(); renderMenu(); }
+function handleSearch(val) {
+  state.searchQuery = val.trim();
+  $('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+  renderMenu();
+}
+function clearSearch() { $('searchInput').value = ''; handleSearch(''); }
+function resetFilters() { clearSearch(); selectCategory('all'); }
+
+/* ---------- menu ---------- */
+function renderMenu() {
+  const filtered = MENU_ITEMS.filter(item => {
+    const inCat = state.selectedCategory === 'all' ? true
+      : state.selectedCategory === 'popular' ? item.popular
+      : item.category === state.selectedCategory;
+    const q = state.searchQuery;
+    return inCat && (!q || item.name.includes(q) || item.desc.includes(q));
+  });
+
+  const cat = CATEGORIES.find(c => c.id === state.selectedCategory);
+  $('currentCategoryTitle').textContent = state.searchQuery ? `نتائج البحث عن "${state.searchQuery}"` : (cat ? cat.name : 'كل الأصناف');
+  $('itemsCountLabel').textContent = `${filtered.length} صنف`;
+
+  const empty = filtered.length === 0;
+  $('emptyState').classList.toggle('hidden', !empty);
+  $('menuContainer').innerHTML = empty ? '' : filtered.map(item => {
+    const qty = state.cart.filter(c => c.itemId === item.id).reduce((s, c) => s + c.qty, 0);
+    const control = qty > 0
+      ? `<div class="stepper">
+           <button class="round" onclick="quickDecreaseItem(${item.id})" aria-label="تقليل">${ICON_MINUS}</button>
+           <span class="n">${qty}</span>
+           <button class="round fill" onclick="openItemModal(${item.id})" aria-label="زيادة">${ICON_PLUS}</button>
+         </div>`
+      : `<button class="round fill" onclick="quickAddSimple(${item.id})" aria-label="أضف ${esc(item.name)}">${ICON_PLUS}</button>`;
+    return `
+      <li class="item">
+        <div class="item-body">
+          <button class="item-name" onclick="openItemModal(${item.id})">${esc(item.name)}</button>
+          ${item.badge ? `<span class="item-tag">${esc(item.badge)}</span>` : ''}
+          <p class="item-desc">${esc(item.desc)}</p>
+          <div class="item-foot">
+            <span class="item-price">${fmt(item.price)}<small>ج.م</small></span>
+            ${control}
+          </div>
+        </div>
+        <button class="thumb" onclick="openItemModal(${item.id})" aria-label="تفاصيل ${esc(item.name)}" tabindex="-1">
+          <img src="${item.image}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(item.name).charAt(0)}'))">
+        </button>
+      </li>`;
+  }).join('');
+}
+
+function addToCart(entry) {
+  const i = state.cart.findIndex(c => c.cartKey === entry.cartKey);
+  if (i > -1) state.cart[i].qty += entry.qty; else state.cart.push(entry);
+}
+function refresh() { renderMenu(); updateCartUI(); }
+
+function quickAddCombo() {
+  addToCart({ cartKey: COMBO.key, itemId: COMBO.id, name: COMBO.name, unitPrice: COMBO.price, qty: 1, sizeName: '', addonsNames: [], note: '' });
+  refresh(); showToast('تمت إضافة عرض اليوم');
+}
+function quickAddSimple(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  const size = item.hasSizes && item.sizes.length ? item.sizes[0] : null;
+  const sizeName = size ? size.name : '';
+  addToCart({ cartKey: `${item.id}_${sizeName}__`, itemId: item.id, name: item.name,
+    unitPrice: item.price + (size ? size.extraPrice : 0), qty: 1, sizeName, addonsNames: [], note: '' });
+  refresh(); showToast(`تمت إضافة ${item.name}`);
+}
+function quickDecreaseItem(itemId) {
+  for (let i = state.cart.length - 1; i >= 0; i--) {
+    if (state.cart[i].itemId === itemId) {
+      if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1);
+      break;
+    }
+  }
+  refresh();
+}
+
+/* ---------- item sheet ---------- */
+function openItemModal(itemId) {
+  const item = MENU_ITEMS.find(i => i.id === itemId); if (!item) return;
+  Object.assign(state, { activeModalItem: item, modalSelectedSizeIndex: 0, modalSelectedAddons: [], modalQty: 1 });
+
+  $('modalCover').innerHTML = `
+    <img src="${item.image}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'${esc(item.name).charAt(0)}'}))">
+    <button class="close" onclick="closeItemModal()" aria-label="إغلاق"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+
+  $('modalItemName').textContent = item.name;
+  $('modalItemDesc').textContent = item.desc;
+  $('modalBasePrice').textContent = fmt(item.price);
+  $('modalItemNote').value = '';
+  $('modalQtyValue').textContent = '1';
+
+  const hasSizes = item.hasSizes && item.sizes.length > 0;
+  $('modalSizesSection').classList.toggle('hidden', !hasSizes);
+  if (hasSizes) renderModalSizes();
+
+  const hasAddons = item.addons && item.addons.length > 0;
+  $('modalAddonsSection').classList.toggle('hidden', !hasAddons);
+  if (hasAddons) renderModalAddons();
+
+  updateModalButtonPrice();
+  $('itemModal').classList.remove('hidden'); syncLock();
+}
+
+function priceLabel(n, zeroText) {
+  if (n === 0) return zeroText;
+  return n > 0 ? `+${fmt(n)} ج.م` : `−${fmt(Math.abs(n))} ج.م`;
+}
+function renderModalSizes() {
+  const item = state.activeModalItem;
+  $('modalSizesContainer').innerHTML = item.sizes.map((s, i) => `
+    <label class="opt radio">
+      <input type="radio" name="size" ${i === state.modalSelectedSizeIndex ? 'checked' : ''} onchange="selectModalSize(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(s.name)}</span>
+      <span class="pr">${priceLabel(s.extraPrice, '')}</span>
+    </label>`).join('');
+}
+function selectModalSize(i) { state.modalSelectedSizeIndex = i; updateModalButtonPrice(); }
+
+function renderModalAddons() {
+  const item = state.activeModalItem;
+  $('modalAddonsContainer').innerHTML = item.addons.map((a, i) => `
+    <label class="opt check">
+      <input type="checkbox" onchange="toggleModalAddon(${i})">
+      <span class="mark"></span>
+      <span class="nm">${esc(a.name)}</span>
+      <span class="pr">${priceLabel(a.price, 'مجاناً')}</span>
+    </label>`).join('');
+}
+function toggleModalAddon(i) {
+  const p = state.modalSelectedAddons.indexOf(i);
+  if (p > -1) state.modalSelectedAddons.splice(p, 1); else state.modalSelectedAddons.push(i);
+  updateModalButtonPrice();
+}
+function changeModalQty(d) {
+  state.modalQty = Math.max(1, state.modalQty + d);
+  $('modalQtyValue').textContent = state.modalQty;
+  updateModalButtonPrice();
+}
+function calculateModalUnitPrice() {
+  const item = state.activeModalItem; if (!item) return 0;
+  let unit = item.price;
+  if (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) unit += item.sizes[state.modalSelectedSizeIndex].extraPrice;
+  state.modalSelectedAddons.forEach(i => { if (item.addons[i]) unit += item.addons[i].price; });
+  return unit;
+}
+function updateModalButtonPrice() { $('modalTotalBtnPrice').textContent = fmt(calculateModalUnitPrice() * state.modalQty); }
+
+function confirmAddItemToCart() {
+  const item = state.activeModalItem; if (!item) return;
+  const sizeName = (item.hasSizes && item.sizes[state.modalSelectedSizeIndex]) ? item.sizes[state.modalSelectedSizeIndex].name : '';
+  const addonsNames = state.modalSelectedAddons.map(i => item.addons[i].name);
+  const note = $('modalItemNote').value.trim();
+  addToCart({ cartKey: `${item.id}_${sizeName}_${addonsNames.join(',')}_${note}`, itemId: item.id, name: item.name,
+    unitPrice: calculateModalUnitPrice(), qty: state.modalQty, sizeName, addonsNames, note });
+  const q = state.modalQty;
+  closeItemModal(); refresh();
+  showToast(`تمت إضافة ${q} × ${item.name}`);
+}
+function closeItemModal() { $('itemModal').classList.add('hidden'); syncLock(); }
+
+/* ---------- cart ---------- */
+function updateCartUI() {
+  const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+  const total = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  $('floatingCartBar').classList.toggle('hidden', qty === 0);
+  $('cartBadgeCount').textContent = qty;
+  $('cartBarTotal').textContent = fmt(total);
+}
+function openCartDrawer() {
+  if (!state.cart.length) return;
+  const isTable = state.orderMode === 'table';
+  $('cartOrderTypeSubtitle').textContent = isTable ? 'استلام من الفرع' : 'توصيل';
+  $('deliveryAddressBox').classList.toggle('hidden', isTable);
+  renderCartItems();
+  $('cartDrawer').classList.remove('hidden'); syncLock();
+}
+function closeCartDrawer() { $('cartDrawer').classList.add('hidden'); syncLock(); }
+
+function renderCartItems() {
+  let subtotal = 0;
+  $('cartItemsList').innerHTML = state.cart.map((it, idx) => {
+    const t = it.unitPrice * it.qty; subtotal += t;
+    const det = [];
+    if (it.sizeName) det.push(`الحجم: ${esc(it.sizeName)}`);
+    if (it.addonsNames.length) det.push(`إضافات: ${it.addonsNames.map(esc).join('، ')}`);
+    if (it.note) det.push(`ملاحظة: ${esc(it.note)}`);
+    return `
+      <div class="line">
+        <div class="info">
+          <h4>${esc(it.name)}</h4>
+          ${det.length ? `<p class="det">${det.join(' | ')}</p>` : ''}
+          <p class="tot">${fmt(t)} ج.م</p>
+        </div>
+        <div class="stepper">
+          <button class="round" onclick="updateCartItemQty(${idx},-1)" aria-label="تقليل">${ICON_MINUS}</button>
+          <span class="n">${it.qty}</span>
+          <button class="round fill" onclick="updateCartItemQty(${idx},1)" aria-label="زيادة">${ICON_PLUS}</button>
+        </div>
+      </div>`;
+  }).join('');
+  $('summarySubtotal').textContent = fmt(subtotal);
+  $('summaryGrandTotal').textContent = fmt(subtotal);
+}
+function updateCartItemQty(i, d) {
+  state.cart[i].qty += d;
+  if (state.cart[i].qty <= 0) state.cart.splice(i, 1);
+  refresh();
+  if (!state.cart.length) closeCartDrawer(); else renderCartItems();
+}
+function clearCart() { state.cart = []; refresh(); closeCartDrawer(); showToast('تم مسح السلة'); }
+
+/* ---------- WhatsApp ---------- */
+function buildWhatsAppMessage() {
+  const name = $('customerNameInput').value.trim();
+  const address = $('deliveryAddressInput').value.trim();
+  const note = $('generalOrderNote').value.trim();
+  const sep = '----------------';
+  let total = 0;
+  const L = [`*طلب جديد - ${CAFE_NAME}*`, sep];
+
+  if (state.orderMode === 'table') {
+    L.push('نوع الطلب: استلام من الفرع');
+  } else {
+    L.push('نوع الطلب: توصيل / تيك أواي');
+    if (address) L.push(`العنوان / الموبايل: ${address}`);
+  }
+  if (name) L.push(`الاسم: ${name}`);
+  L.push(sep, '*الأصناف:*');
+
+  state.cart.forEach((it, i) => {
+    const t = it.unitPrice * it.qty; total += t;
+    let s = `${i + 1}. ${it.name} (×${it.qty}) - ${fmt(t)} ج.م`;
+    if (it.sizeName) s += `\n   الحجم: ${it.sizeName}`;
+    if (it.addonsNames.length) s += `\n   إضافات: ${it.addonsNames.join('، ')}`;
+    if (it.note) s += `\n   ملاحظة: ${it.note}`;
+    L.push(s);
+  });
+
+  L.push(sep, `*الإجمالي: ${fmt(total)} ج.م*`);
+  if (note) L.push(`ملاحظات: ${note}`);
+  return L.join('\n');
+}
+
+let lastGeneratedWhatsAppUrl = '';
+function submitOrderToWhatsApp(previewOnly) {
+  if (!CAFE_WHATSAPP_NUMBER) { showToast('رقم واتساب المطعم مش متظبط في الصفحة'); return; }
+  if (!previewOnly && state.orderMode === 'delivery' && !$('deliveryAddressInput').value.trim()) {
+    showToast('اكتب عنوان التوصيل أو رقم الموبايل');
+    $('deliveryAddressInput').focus();
+    return;
+  }
+  const msg = buildWhatsAppMessage();
+  lastGeneratedWhatsAppUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  if (previewOnly) {
+    $('whatsappMessagePreviewText').textContent = msg;
+    $('previewModal').classList.remove('hidden'); syncLock();
+  } else {
+    window.open(lastGeneratedWhatsAppUrl, '_blank');
+  }
+}
+function openRealWhatsApp() { if (lastGeneratedWhatsAppUrl) window.open(lastGeneratedWhatsAppUrl, '_blank'); }
+function closePreview() { $('previewModal').classList.add('hidden'); syncLock(); }
+function copyPreviewMessage() {
+  const text = $('whatsappMessagePreviewText').textContent;
+  const done = () => showToast('تم نسخ الطلب');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallbackCopy);
+  } else { fallbackCopy(); }
+  function fallbackCopy() {
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+  }
+}
+
+function closeModalOnBackdrop(e, id) {
+  if (e.target.id === id) { $(id).classList.add('hidden'); syncLock(); }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  $('toastText').textContent = msg;
+  $('toastNotification').classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toastNotification').classList.add('hidden'), 2200);
+}
+</script>
+
+<script>
+(function(){
+  const TARGET = "https://hamidafandi.com/";
+  const KEEP = false;
+  submitOrderToWhatsApp = function(previewOnly){
+    if (previewOnly) {
+      const msg = buildWhatsAppMessage();
+      $('whatsappMessagePreviewText').textContent = msg;
+      $('previewModal').classList.remove('hidden'); syncLock();
+      return;
+    }
+    if (state.orderMode === 'delivery' && !$('deliveryAddressInput').value.trim()) {
+      showToast('اكتب عنوان التوصيل أو رقم الموبايل'); $('deliveryAddressInput').focus(); return;
+    }
+    const msg = buildWhatsAppMessage();
+    try { navigator.clipboard.writeText(msg); } catch(e) {}
+    showToast(KEEP ? 'الطلب اتنسخ — ابعته للمحل' : 'جاري فتح المحل');
+    window.location.href = TARGET;
+  };
+  const b = document.querySelector('.btn.btn-wa.btn-block');
+  if (b) b.querySelector('span').textContent = "اطلب من موقع المحل";
+})();
 </script>
 </body>
 </html>
